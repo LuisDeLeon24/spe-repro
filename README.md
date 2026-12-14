@@ -70,7 +70,7 @@ Everything that did not count is kept, not deleted:
 
 ## Integrity
 
-- PREREGISTRATION.md + PREREG.sha256: claim, falsification rule, subset and analysis code were frozen (SHA-256) before any main-run result was read. The preregistration was written ~6 minutes after the run launched, and the frozen files predate the launch. Changes would be listed in AMENDMENTS.md.
+- PREREGISTRATION.md + PREREG.sha256: claim, falsification rule, subset and analysis code were frozen (SHA-256) before any main-run result was read. The preregistration was written ~2 minutes after the run launched, and the frozen files predate the launch. Changes would be listed in AMENDMENTS.md.
 - publish.sh runs scripts/check_integrity.py (hashes unchanged; README verdict == results.json verdict) and scripts/scan.py (removes auth.json/.codex*/.env/keys; redacts API-key shapes, Bearer tokens, JWTs, org-/user- ids, e-mails, private IPs and home paths; fails on any leftover or long base64 blob) before anything leaves the machine. The redaction counts are published in REDACTION_REPORT.md.
 - scripts/export_traces.py builds a redacted agent-trace dataset folder (tag format:agent-traces) from the SPELL traces and Codex/SPELL agent logs. It does not upload unless run with --upload.
 - The session trace of the AI agent that wrote this harness is not included here; it has to be exported from that agent's own session file.

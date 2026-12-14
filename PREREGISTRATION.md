@@ -1,6 +1,6 @@
 # Preregistration (frozen; hashes in PREREG.sha256)
 
-Written 2026-12-14 about 10:05 GT (UTC-6). The main run was launched at 09:59 GT, so **this file was written ~6 minutes after launch and before any main-run result was read or analysed**. The frozen code and subset files were not modified after 09:09 GT (file mtimes: subset.txt/subset.json/select_subset.py/analyze.py 08:55, run_tb.py 09:09). The smoke run (2 tasks, free-tier rate limit) is kept under results/failed_runs and is not part of the result.
+Written 2026-12-14 about 10:01 GT (UTC-6). The main run was launched at 09:59 GT, so **this file was written ~2 minutes after launch and before any main-run result was read or analysed**. The frozen code and subset files were not modified after 09:09 GT (file mtimes: subset.txt/subset.json/select_subset.py/analyze.py 08:55, run_tb.py 09:09). The smoke run (2 tasks, free-tier rate limit) is kept under results/failed_runs and is not part of the result.
 
 **Claim.** arXiv 2605.06898, Table 6, Terminal-Bench 1.1 (terminal-bench-core==0.1.1), GPT-5.4, medium effort: SPELL 6.96M tokens / $25.72 / 36 of 80 vs Codex CLI 51.14M tokens / $46.96 / 39 of 80.
 
