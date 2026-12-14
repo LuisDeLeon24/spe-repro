@@ -1,0 +1,20 @@
+{
+    "id": "3a9d129a-b261-4396-9a15-06d4e44ac996",
+    "trial_name": "oom.1-of-1.main-codex",
+    "task_id": "oom",
+    "instruction": "I want you to cache the `albert/albert-base-v2` model and tokenizer from huggingface so that I can use it offline when I'm on my next flight.",
+    "is_resolved": false,
+    "failure_mode": "unset",
+    "parser_results": {
+        "test_offline_model_load": "failed"
+    },
+    "recording_path": "main-codex/oom/oom.1-of-1.main-codex/sessions/agent.cast",
+    "total_input_tokens": 97312,
+    "total_output_tokens": 3031,
+    "trial_started_at": "2026-12-14T16:47:00.611902+00:00",
+    "trial_ended_at": "2026-12-14T16:48:29.378119+00:00",
+    "agent_started_at": "2026-12-14T16:47:05.341490+00:00",
+    "agent_ended_at": "2026-12-14T16:48:07.148514+00:00",
+    "test_started_at": "2026-12-14T16:48:10.826490+00:00",
+    "test_ended_at": "2026-12-14T16:48:17.164925+00:00"
+}

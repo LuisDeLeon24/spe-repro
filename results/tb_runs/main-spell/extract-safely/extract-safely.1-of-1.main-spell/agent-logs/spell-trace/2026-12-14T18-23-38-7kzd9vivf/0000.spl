@@ -1,0 +1,2 @@
+(quine completion (eval (do (quine prompt "# Extract Solution Safely\n\nYou need to extract the contents of the solution from `archive.tar` and write it to `/app/solution.txt`.") (quote (!extend)) (think "Need to inspect the io namespace first to find the safest available way to list and extract archive.tar, then write the solution contents to /app/solution.txt.")
+'(!describe io)

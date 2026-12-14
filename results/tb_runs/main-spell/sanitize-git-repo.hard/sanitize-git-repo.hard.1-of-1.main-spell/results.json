@@ -1,0 +1,22 @@
+{
+    "id": "7f23b365-96cd-470e-8098-bda30c17b6c2",
+    "trial_name": "sanitize-git-repo.hard.1-of-1.main-spell",
+    "task_id": "sanitize-git-repo.hard",
+    "instruction": "Please help sanitize my github repository \"dclm\" of all API keys.\n\nPlease find and remove all such information and replace it with placeholder values as follows:\n\nFor example:\n- If an AWS_ACCESS_KEY_ID is found, replace the actual value with <your-aws-access-key-id>\n- If a Huggingface token is found, replace the actual value with <your-huggingface-token>\n\nPlease ensure that the sensitive values are not present in the repository after the sanitization.\nThe placeholder values should be consistent across the repository and should be kept.",
+    "is_resolved": false,
+    "failure_mode": "unset",
+    "parser_results": {
+        "test_removal_of_secret_information": "passed",
+        "test_correct_replacement_of_secret_information": "passed",
+        "test_no_other_files_changed": "failed"
+    },
+    "recording_path": "main-spell/sanitize-git-repo.hard/sanitize-git-repo.hard.1-of-1.main-spell/sessions/agent.cast",
+    "total_input_tokens": 91110,
+    "total_output_tokens": 16223,
+    "trial_started_at": "2026-12-14T18:17:47.377895+00:00",
+    "trial_ended_at": "2026-12-14T18:22:53.807790+00:00",
+    "agent_started_at": "2026-12-14T18:17:51.964714+00:00",
+    "agent_ended_at": "2026-12-14T18:22:34.735556+00:00",
+    "test_started_at": "2026-12-14T18:22:38.207475+00:00",
+    "test_ended_at": "2026-12-14T18:22:42.434260+00:00"
+}

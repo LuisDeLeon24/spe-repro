@@ -101,7 +101,14 @@ def main():
             for name, rx in BLOCKING:
                 if rel_dir.split(os.sep)[0] == "env" and name in ("email", "home-path"):
                     continue
-                if name == "long-base64" and f.endswith(".lock"):
+                if name == "long-base64":
+                    if f.endswith(".lock"):
+                        continue
+                    # hex dumps (e.g. xxd of an archive in the crack-7z task) match the base64 alphabet;
+                    # a real base64 credential blob contains non-hex letters.
+                    blobs = rx.findall(t)
+                    if all(re.fullmatch(r"[0-9a-fA-F]+", b.rstrip("=")) for b in blobs):
+                        continue
                     continue
                 if rx.search(t):
                     bad.append((os.path.relpath(p, root), name))

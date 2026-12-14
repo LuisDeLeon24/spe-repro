@@ -1,0 +1,9 @@
+{"version": 2, "width": 160, "height": 40, "timestamp": 1797266102, "env": {"SHELL": "/bin/bash", "TERM": "tmux-256color"}}
+[0.003365, "o", "\u001b[?2004hroot@369f6d49c410:/app/dclm# "]
+[2.943899, "i", "clear\r"]
+[2.943984, "o", "clear\r\n\u001b[?2004l\r"]
+[2.945125, "o", "\u001b[H\u001b[J\u001b[3J"]
+[2.945165, "o", "\u001b[?2004h"]
+[2.945174, "o", "root@369f6d49c410:/app/dclm# "]
+[185.310529, "i", "\u0004"]
+[185.311878, "o", "\u001b[?2004l\r\r\nexit\r\n"]

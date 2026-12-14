@@ -1,0 +1,2 @@
+0 (quine completion (eval (do (quine promp... → {:ok "hello.txt"}
+└─ 1 (quine completion (eval (do (quine promp... → {:ok "hello.txt"}

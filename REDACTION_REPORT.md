@@ -6,7 +6,14 @@ Files removed: none
 
 | rule | replacements |
 |---|---|
-| home-path | 16 |
+| aws-akia | 237 |
+| email | 242 |
+| exact-env-secret | 9 |
+| github-token | 161 |
+| hf-token | 387 |
+| home-path | 519 |
 | openai-org-id | 40 |
+| openai-style-key | 4 |
+| private-ip | 206 |
 
-Files modified: 20
+Files modified: 118

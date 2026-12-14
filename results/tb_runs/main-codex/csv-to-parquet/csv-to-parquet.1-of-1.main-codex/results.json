@@ -1,0 +1,21 @@
+{
+    "id": "f2a72baf-2571-4e76-a0d6-26a4e450caf4",
+    "trial_name": "csv-to-parquet.1-of-1.main-codex",
+    "task_id": "csv-to-parquet",
+    "instruction": "Convert the file '/app/data.csv' into a Parquet file named '/app/data.parquet'. The CSV file contains sample data with headers.",
+    "is_resolved": true,
+    "failure_mode": "unset",
+    "parser_results": {
+        "test_parquet_exists": "passed",
+        "test_data_matches": "passed"
+    },
+    "recording_path": "main-codex/csv-to-parquet/csv-to-parquet.1-of-1.main-codex/sessions/agent.cast",
+    "total_input_tokens": 312066,
+    "total_output_tokens": 3635,
+    "trial_started_at": "2026-12-14T16:51:18.240173+00:00",
+    "trial_ended_at": "2026-12-14T16:53:18.206874+00:00",
+    "agent_started_at": "2026-12-14T16:51:30.969247+00:00",
+    "agent_ended_at": "2026-12-14T16:52:55.266478+00:00",
+    "test_started_at": "2026-12-14T16:52:58.836090+00:00",
+    "test_ended_at": "2026-12-14T16:53:05.509674+00:00"
+}

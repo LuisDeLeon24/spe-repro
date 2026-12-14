@@ -1,0 +1,199 @@
+(quine completion (eval (do (quine prompt "You are given the output file of a Raman Setup. We used it to measure some graphene sample.\nFit the G and 2D Peak of the spectrum and return the x0, gamma, amplitude and offset of the peaks and write them to a file called \"results.json\".\n\nThe file should have the following format:\n{\n  \"G\": {\n    \"x0\": <x0_value>,\n    \"gamma\": <gamma_value>,\n    \"amplitude\": <amplitude_value>,\n    \"offset\": <offset_value>\n  },\n  \"2D\": {\n    \"x0\": <x0_value>,\n    \"gamma\": <gamma_value>,\n    \"amplitude\": <amplitude_value>,\n    \"offset\": <offset_value>\"\n  }\n}") (quote (!extend)) (think "Need to locate the Raman output file, inspect its format, fit the G and 2D peaks, and write results.json. First step: inspect the io namespace so I can use the available file operations correctly.") (quote (!describe io)) "IO — File operations, read-only exploration, shell commands, process execution and file watching.\n\n  (io/read-lines path)                      — read file as vector of line strings with first-line metadata\n  (io/read-lines path start end)             — line range [start, end) Python-style half-open\n  (io/read-file path)                        — read file as numbered-lines string\n  (io/read-file path start end)\n  (io/grep pattern path)           — recursive grep with line numbers (ERE by default; supports |, +, ?, {n,m}, and (...) groups)\n  (io/grep pattern path {:ignore-case true :include \"*.clj\" :context 20 :max-count 50})\n  ;; :context N returns N lines around each match — one call gets both the hit and the surrounding code\n  (io/glob pattern)\n  (io/glob pattern path {:type \"f\" :max-depth 5})\n  (io/git \"status\")                         — run an allowlisted read-only git subcommand\n  (io/str-replace path old new)              — replace string in file (must appear exactly once)\n  (io/str-replace path old new {:all true})\n  (io/replace-lines path start end content)  — deletes lines in half-open range [start, end)\n  (io/replace-lines path start start content) — inserts content before line start\n  (io/replace-lines path [[s e c] ...])      — multi-edit (line numbers refer to original file)\n  (io/sh command)                            — execute shell command, returns {:exit :out :err}\n  (io/sh command {:timeout 10})\n  (io/sh-test command)                       — build a zero-arg shell-backed fix-loop test thunk\n  (io/exec [cmd arg1 ...])                   — execute command directly (no shell)\n  (io/watch-send path handle)                — watch directory, send events as message to handle\n\nFunctions identical to Clojure: slurp, spit, write-file, exists?, directory?, stat, delete, copy, move, mkdir, mkdirs, cwd, env, temp-file.\n`ls` returns structured entries with `:name` and `:size`; directory names end with `/`.\n\nUse (!describe io :fn-name) for detailed docs on any function.\nAll io/ calls are effect functions — quote them in the trailing expression.\nRecommended functions: read-lines, grep, glob, replace-lines.\n\nCommon mistakes:\n\n1. calling io/* outside the quoted trailing expression\n2. forgetting !call-now when you need the result: '(io/read-file \"x\") evaluates but the result is lost\n3. using io/sh for everything — use io/str-replace to patch files, io/read-file to read them, io/grep to search them\n4. grep-then-read in two turns when one grep with :context N would suffice — prefer `(io/grep pat path {:context 20})` for \"find + see context\"\n\nIn examples, ▌ marks cursor position in a completion.\n\nRecommended usage pattern: Patch a file with io/str-replace.\n\nUse io/str-replace when you know the exact text to change. It avoids shell escaping issues entirely.\n  ...▌'(!call-now _ (io/str-replace \"/testbed/module.py\"\n        \"        for t in diophantine(eq, param)}\"\n        \"        for t in diophantine(eq, param, permute=permute)}\"))\n\nRecommended usage pattern: Write a script to a temp file and run it in one turn.\n\nWhen you need to run a multi-line Python script, write it to a file first to avoid shell heredoc escaping errors.\n  ...(def verify-script \"import sys\\nfrom pathlib import Path\\n...\")\n  ▌'(!call-now _ (io/write-file \"/tmp/verify.py\" verify-script) result (io/sh \"python /tmp/verify.py\"))\n\nDo NOT embed multi-line Python in io/sh heredocs — nested quoting between Spell strings, shell heredocs, and Python strings is fragile and causes SyntaxError.\n\nRecommended usage pattern: Read and replace by line number.\n\n1. Read the file to see current contents.\n  ...▌'(!call-now code (io/read-lines \"main.py\"))\n\n2. Next turn: code is bound. Identify the line range, replace it.\n  ...(def code [\"def greet():\" \"    print('hello')\" ...])\n  ▌(think \"Line 2 needs updating.\")\n  '(io/replace-lines \"main.py\" 2 3 \"    print('goodbye')\")\n\nRecommended usage pattern: Explore multiple files and persist relevant snippets.\n\n1. Peek full file with one-turn lifetime.\n  ...▌'(!peek-now file-lines (io/read-lines \"main.py\"))\n\n2. Next turn: file-lines is available. Persist relevant snippets and peek another file.\n  ...(def file-lines [\"... many lines ...\"])\n  (rethink 2 \"!peek-now call and binding(s) disappear unless you persist what you need.\")\n  ▌(persist fn-defn (subvec file-lines 99 111))\n  '(!peek-now test-lines (io/read-lines \"test_main.py\"))\n\n3. Next turn: fn-defn stays in context while the prior !peek-now call and file-lines disappear. test-lines is now available.\n  ...\n  (persist fn-defn [\"def target_fn(...):\" \"    ...\"])\n  '(!peek-now test-lines (io/read-lines \"test_main.py\"))\n  (def test-lines [\"... many lines ...\"])\n  (rethink 2 \"!peek-now call and binding(s) disappear unless you persist what you need.\")\n  ▌...\n\nRecommended usage pattern: Grep through large files.\n\n1. Read the file.\n  ...▌'(!call-now code (io/read-file \"big-module.py\"))\n\n2. Next turn: file was too large and got truncated. Rethink to discard it, then grep for what you need.\n  ...(def code \"1: import os\\n2: import sys\\n...\\n... [truncated, 58302 chars total]\")\n  ▌(rethink \"File too large to scan inline. Grep for the target instead.\")\n  '(!call-now matches (io/grep \"def handle_request\" \"big-module.py\"))\n" (think "The io namespace is documented. Next I need to locate the Raman output file and see the project layout before choosing how to read and fit the data.") (quote (!call-now cwd (io/cwd) root-files (io/ls "."))) (def cwd "/app") (def root-files [{:name "graphene.dat", :size 88805}]) (think "The project root contains a single likely Raman data file, graphene.dat. I should inspect an initial chunk of the file to determine its format, whether it has headers, and which columns correspond to Raman shift and intensity before fitting the G and 2D peaks.") (quote (!peek data-head (io/read-lines "graphene.dat" 1 120))) (def data-head (first-line 1 [
+ "47183,554644\t19261,547207" ;   1
+ "46588,360019\t19266,089699" ;   2
+ "46008,191298\t19077,996963" ;   3
+ "45442,488736\t19173,287322" ;   4
+ "44890,718036\t19501,518253" ;   5
+ "44352,368927\t19506,586203" ;   6
+ "43826,959593\t19752,431144" ;   7
+ "43314,029137\t19812,863021" ;   8
+ "42813,138290\t19678,348151" ;   9
+ "42323,866373\t19764,871128" ;  10
+ "41845,813826\t19360,099292" ;  11
+ "41378,600916\t19413,554878" ;  12
+ "40921,863181\t19626,191780" ;  13
+ "40475,250679\t19704,066336" ;  14
+ "40038,430487\t19495,727898" ;  15
+ "39611,084116\t19672,573559" ;  16
+ "39192,908278\t19538,763458" ;  17
+ "38783,609488\t19344,943112" ;  18
+ "38382,908122\t19510,307527" ;  19
+ "37990,536178\t19552,152695" ;  20
+ "37606,236678\t19568,884582" ;  21
+ "37229,764497\t19605,714542" ;  22
+ "36860,880256\t19652,302102" ;  23
+ "36499,358232\t19518,303269" ;  24
+ "36144,980263\t19684,212843" ;  25
+ "35797,536721\t19599,237174" ;  26
+ "35456,826102\t19666,264313" ;  27
+ "35122,653398\t19895,771042" ;  28
+ "34794,833482\t19781,231391" ;  29
+ "34473,186962\t19931,483503" ;  30
+ "34157,541138\t20285,381465" ;  31
+ "33847,728547\t20523,239756" ;  32
+ "33543,589022\t21041,170567" ;  33
+ "33244,969313\t21252,731073" ;  34
+ "32951,720556\t21063,536782" ;  35
+ "32663,698124\t20547,110114" ;  36
+ "32380,763586\t20339,907615" ;  37
+ "32102,783353\t19883,117751" ;  38
+ "31829,629489\t19630,215111" ;  39
+ "31561,176433\t19007,346911" ;  40
+ "31297,303919\t18787,398139" ;  41
+ "31037,895750\t18572,941601" ;  42
+ "30782,840573\t18641,459921" ;  43
+ "30532,027914\t18252,903219" ;  44
+ "30285,354669\t18084,091054" ;  45
+ "30042,717440\t17987,028918" ;  46
+ "29804,018905\t17844,333233" ;  47
+ "29569,163975\t17541,066496" ;  48
+ "29338,060595\t17468,865956" ;  49
+ "29110,619627\t17434,460788" ;  50
+ "28886,753901\t17184,171806" ;  51
+ "28666,380634\t17163,614181" ;  52
+ "28449,418768\t17100,569643" ;  53
+ "28235,789739\t16993,807087" ;  54
+ "28025,415801\t16827,649805" ;  55
+ "27818,225478\t16763,433695" ;  56
+ "27614,145556\t16577,391459" ;  57
+ "27413,106552\t16505,458481" ;  58
+ "27215,041775\t16260,299421" ;  59
+ "27019,885014\t16360,987535" ;  60
+ "26827,572725\t16094,629563" ;  61
+ "26638,043201\t16289,396290" ;  62
+ "26451,237210\t16288,782128" ;  63
+ "26267,095808\t15819,449677" ;  64
+ "26085,562419\t15668,553468" ;  65
+ "25906,582057\t15792,470243" ;  66
+ "25730,101272\t15544,401180" ;  67
+ "25556,068097\t15587,085720" ;  68
+ "25384,431992\t15352,437323" ;  69
+ "25215,143802\t15313,230201" ;  70
+ "25048,155706\t15135,753200" ;  71
+ "24883,421172\t15124,807735" ;  72
+ "24720,894305\t15111,172752" ;  73
+ "24560,531653\t14990,314470" ;  74
+ "24402,290301\t15091,123486" ;  75
+ "24246,127875\t15024,152247" ;  76
+ "24092,004281\t14746,201990" ;  77
+ "23939,879875\t14876,857371" ;  78
+ "23789,715473\t14618,106241" ;  79
+ "23641,473461\t14777,798416" ;  80
+ "23495,117738\t14590,949706" ;  81
+ "23350,612008\t14669,950492" ;  82
+ "23207,921978\t14588,578256" ;  83
+ "23067,013133\t14453,272791" ;  84
+ "22927,852354\t14385,324554" ;  85
+ "22790,407335\t14129,636834" ;  86
+ "22654,647078\t13832,511599" ;  87
+ "22520,539802\t13547,323735" ;  88
+ "22388,056527\t13250,680063" ;  89
+ "22257,167459\t12978,507769" ;  90
+ "22127,843527\t12863,078189" ;  91
+ "22000,057816\t12627,408745" ;  92
+ "21873,782109\t12597,187634" ;  93
+ "21748,990765\t12330,578000" ;  94
+ "21625,656852\t12463,445026" ;  95
+ "21503,755470\t12210,634432" ;  96
+ "21383,261824\t12430,004687" ;  97
+ "21264,151239\t12286,150327" ;  98
+ "21146,400506\t12443,697758" ;  99
+ "21029,986489\t12385,383357" ; 100
+ "20914,886139\t12557,289506" ; 101
+ "20801,077795\t12670,749838" ; 102
+ "20688,539418\t12812,782624" ; 103
+ "20577,249887\t12982,822271" ; 104
+ "20467,188967\t13238,311101" ; 105
+ "20358,336445\t13783,695563" ; 106
+ "20250,671725\t14352,193497" ; 107
+ "20144,176302\t15190,003953" ; 108
+ "20038,830846\t17059,352078" ; 109
+ "19934,617246\t19658,818994" ; 110
+ "19831,516591\t24480,441467" ; 111
+ "19729,511943\t32649,627563" ; 112
+ "19628,585164\t46667,598310" ; 113
+ "19528,720039\t67902,852608" ; 114
+ "19429,899168\t78849,112582" ; 115
+ "19332,107020\t79083,274479" ; 116
+ "19235,326894\t78815,242369" ; 117
+ "19139,543541\t79400,095085" ; 118
+ "19044,741659\t78843,436812" ; 119
+])) (prune 2) (think "The file is a two-column tab-delimited spectrum using decimal commas, and the x axis appears to be scaled by 10 relative to the usual Raman shift units. I can fit the G and 2D peaks robustly with a small Python script that parses the data, rescales x if needed, performs a Lorentzian-plus-offset least-squares grid search, writes results.json, and prints the fitted parameters so I can verify them next turn.")
+(def fit-script
+  (strings/join "\n"
+    [
+      "import json"
+      "import numpy as np"
+      "from pathlib import Path"
+      ""
+      "def parse_data(path):"
+      "    xs = []"
+      "    ys = []"
+      "    for raw in Path(path).read_text().splitlines():"
+      "        raw = raw.strip()"
+      "        if not raw:"
+      "            continue"
+      "        parts = raw.split('\\t')"
+      "        if len(parts) < 2:"
+      "            continue"
+      "        try:"
+      "            x = float(parts[0].replace(',', '.'))"
+      "            y = float(parts[1].replace(',', '.'))"
+      "        except ValueError:"
+      "            continue"
+      "        xs.append(x)"
+      "        ys.append(y)"
+      "    x = np.array(xs, dtype=float)"
+      "    y = np.array(ys, dtype=float)"
+      "    order = np.argsort(x)"
+      "    x = x[order]"
+      "    y = y[order]"
+      "    scale = 10.0 if np.nanmax(x) > 10000 else 1.0"
+      "    return x / scale, y"
+      ""
+      "def fit_peak(x, y, lo, hi, gamma_bounds):"
+      "    mask = (x >= lo) & (x <= hi)"
+      "    xw = x[mask]"
+      "    yw = y[mask]"
+      "    if len(xw) < 5:"
+      "        raise RuntimeError(f'Not enough data in window {lo}-{hi}')"
+      "    peak_x = float(xw[np.argmax(yw)])"
+      "    x0_lo = max(lo, peak_x - 60.0)"
+      "    x0_hi = min(hi, peak_x + 60.0)"
+      "    if x0_hi <= x0_lo:"
+      "        x0_lo, x0_hi = lo, hi"
+      "    best = None"
+      "    for width in [20.0, 8.0, 3.0]:"
+      "        if best is None:"
+      "            x0_grid = np.linspace(x0_lo, x0_hi, 401)"
+      "            g_grid = np.linspace(gamma_bounds[0], gamma_bounds[1], 401)"
+      "        else:"
+      "            bx0, bg, _, _, _ = best"
+      "            x0_grid = np.linspace(max(lo, bx0 - width), min(hi, bx0 + width), 401)"
+      "            g_grid = np.linspace(max(gamma_bounds[0], bg - width), min(gamma_bounds[1], bg + width), 401)"
+      "        for x0 in x0_grid:"
+      "            dx2 = (xw - x0) ** 2"
+      "            for gamma in g_grid:"
+      "                basis = (gamma ** 2) / (dx2 + gamma ** 2)"
+      "                A = np.column_stack([basis, np.ones_like(basis)])"
+      "                coeffs, _, _, _ = np.linalg.lstsq(A, yw, rcond=None)"
+      "                amp, offset = coeffs"
+      "                if amp <= 0:"
+      "                    continue"
+      "                rss = float(np.sum((yw - (amp * basis + offset)) ** 2))"
+      "                cand = (float(x0), float(gamma), float(amp), float(offset), rss)"
+      "                if best is None or rss < best[4]:"
+      "                    best = cand"
+      "    x0, gamma, amp, offset, _ = best"
+      "    return {'x0': x0, 'gamma': gamma, 'amplitude': amp, 'offset': offset}"
+      ""
+      "x, y = parse_data('graphene.dat')"
+      "result = {"
+      "    'G': fit_peak(x, y, 1450.0, 1700.0, (5.0, 80.0)),"
+      "    '2D': fit_peak(x, y, 2500.0, 2900.0, (5.0, 120.0)),"
+      "}"
+      "Path('results.json').write_text(json.dumps(result, indent=2))"
+      "print(json.dumps(result))"
+    ]))
+'(!call-now _ (io/write-file "/tmp/fit_graphene.py" fit-script)
+             fit-run (io/sh "python /tmp/fit_graphene.py"))

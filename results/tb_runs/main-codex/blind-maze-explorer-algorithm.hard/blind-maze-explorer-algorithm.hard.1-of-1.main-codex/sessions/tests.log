@@ -1,0 +1,333 @@
+[?2004hroot@bb9d690cb390:/app# asciinema rec --stdin /logs/tests.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/tests.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@bb9d690cb390:/app# clear
+[?2004l[H[J[3J[?2004hroot@bb9d690cb390:/app# bash /tests/run-tests.sh; tmux wait -S done
+[?2004l0% [Working]            Hit:1 http://deb.debian.org/debian bookworm InRelease
+0% [Working]            Hit:2 http://deb.debian.org/debian bookworm-updates InRelease
+0% [Waiting for headers]                        Hit:3 http://deb.debian.org/debian-security bookworm-security InRelease
+                        0% [Working]0% [Working]0% [Working]20% [Working]             Reading package lists... 0%Reading package lists... 0%Reading package lists... 0%Reading package lists... 94%Reading package lists... 94%Reading package lists... 94%Reading package lists... 94%Reading package lists... 99%Reading package lists... 99%Reading package lists... Done
+Reading package lists... 0%Reading package lists... 0%Reading package lists... 0%Reading package lists... 94%Reading package lists... 94%Reading package lists... 94%Reading package lists... 94%Reading package lists... 99%Reading package lists... 99%Reading package lists... Done
+Building dependency tree... 0%Building dependency tree... 0%Building dependency tree... 50%Building dependency tree... 50%Building dependency tree... Done
+Reading state information... 0% Reading state information... 0%Reading state information... Done
+curl is already the newest version (7.88.1-10+deb12u15).
+0 upgraded, 0 newly installed, 0 to remove and 61 not upgraded.
+downloading uv 0.13.15 x86_64-unknown-linux-gnu
+installing to /root/.local/bin
+  uv
+  uvx
+everything's installed!
+
+To add $HOME/.local/bin to your PATH, either restart your shell or run:
+
+    source $HOME/.local/bin/env (sh, bash, zsh)
+    source $HOME/.local/bin/env.fish (fish)
+Initialized project `[36mapp[39m`
+Using CPython 3.13.1 interpreter at: [36m/usr/local/bin/python3.13[39m
+Creating virtual environment at: [36m.venv[39m
+[37m⠋[0m [2mResolving dependencies...                                                                                                                                     [0m[2K[37m⠙[0m [2mResolving dependencies...                                                                                                                                     [0m[2K[37m⠋[0m [2mResolving dependencies...                                                                                                                                     [0m[2K[37m⠙[0m [2mResolving dependencies...                                                                                                                                     [0m[2K[37m⠋[0m [2mResolving dependencies...                                                                                                                                     [0m[2K[37m⠙[0m [2mResolving dependencies...                                                                                                                                     [0m[2K[37m⠙[0m [2mapp==0.1.0                                                                                                                                                    [0m[2K[37m⠙[0m [2mpytest==9.2.0                                                                                                                                                 [0m[2K[37m⠙[0m [2mcolorama==0.4.6                                                                                                                                               [0m[2K[37m⠙[0m [2mcolorama==0.4.6                                                                                                                                               [0m[2K[37m⠙[0m [2miniconfig==2.3.1                                                                                                                                              [0m[2K[37m⠙[0m [2mpackaging==26.4                                                                                                                                               [0m[2K[37m⠙[0m [2mpluggy==1.7.0                                                                                                                                                 [0m[2K[37m⠙[0m [2mpygments==2.21.0                                                                                                                                              [0m[2K[37m⠙[0m [2m                                                                                                                                                              [0m[2K[2mResolved [1m7 packages[0m [2min 125ms[0m[0m
+[37m⠋[0m [2mResolving dependencies...                                                                                                                                     [0m[2K[37m⠙[0m [2mResolving dependencies...                                                                                                                                     [0m[2K[37m⠋[0m [2mResolving dependencies...                                                                                                                                     [0m[2K[37m⠋[0m [2mResolving dependencies...                                                                                                                                     [0m[2K[37m⠙[0m [2mResolving dependencies...                                                                                                                                     [0m[2K[37m⠙[0m [2mapp==0.1.0                                                                                                                                                    [0m[2K[37m⠙[0m [2mpytest==9.2.0                                                                                                                                                 [0m[2K[37m⠙[0m [2mcolorama==0.4.6                                                                                                                                               [0m[2K[37m⠙[0m [2mcolorama==0.4.6                                                                                                                                               [0m[2K[37m⠙[0m [2miniconfig==2.3.1                                                                                                                                              [0m[2K[37m⠙[0m [2mpackaging==26.4                                                                                                                                               [0m[2K[37m⠙[0m [2mpluggy==1.7.0                                                                                                                                                 [0m[2K[37m⠙[0m [2mpygments==2.21.0                                                                                                                                              [0m[2K[37m⠙[0m [2m                                                                                                                                                              [0m[2K[37m⠋[0m [2mPreparing packages...[0m (0/0)                                                                                                                                   [2K[37m⠋[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2K[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2K   [36m[1mBuilding[0m[39m app[2m @ file:///app[0m                                                                                                                                   [37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [1A[2K[1B[2K[1A      [32m[1mBuilt[0m[39m app[2m @ file:///app[0m                                                                                                                                   [37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2K[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpackaging           [0m [32m[30m[2m------------------------------[0m[0m     0 B/136.77 KiB                                                                                          [1A[2K[1B[2K[1A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpackaging           [0m [32m---[30m[2m---------------------------[0m[0m 14.71 KiB/136.77 KiB                                                                                        [1A[2K[1B[2K[1A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpackaging           [0m [32m---[30m[2m---------------------------[0m[0m 14.71 KiB/136.77 KiB                                                                                        [1A[2K[1B[2K[1A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpackaging           [0m [32m---[30m[2m---------------------------[0m[0m 14.71 KiB/136.77 KiB                                                                                        [2mpygments            [0m [32m[30m[2m------------------------------[0m[0m     0 B/1.19 MiB                                                                                            [2A[2K[1B[2K[1B[2K[2A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpackaging           [0m [32m---[30m[2m---------------------------[0m[0m 14.71 KiB/136.77 KiB                                                                                        [2mpygments            [0m [32m[30m[2m------------------------------[0m[0m 14.71 KiB/1.19 MiB                                                                                          [2A[2K[1B[2K[1B[2K[2A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpackaging           [0m [32m------[30m[2m------------------------[0m[0m 30.71 KiB/136.77 KiB                                                                                        [2mpygments            [0m [32m[30m[2m------------------------------[0m[0m 14.71 KiB/1.19 MiB                                                                                          [2A[2K[1B[2K[1B[2K[2A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpackaging           [0m [32m----------[30m[2m--------------------[0m[0m 46.71 KiB/136.77 KiB                                                                                        [2mpygments            [0m [32m[30m[2m------------------------------[0m[0m 14.71 KiB/1.19 MiB                                                                                          [2A[2K[1B[2K[1B[2K[2A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpackaging           [0m [32m-------------[30m[2m-----------------[0m[0m 62.71 KiB/136.77 KiB                                                                                        [2mpygments            [0m [32m[30m[2m------------------------------[0m[0m 14.71 KiB/1.19 MiB                                                                                          [2A[2K[1B[2K[1B[2K[2A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpackaging           [0m [32m----------------[30m[2m--------------[0m[0m 75.90 KiB/136.77 KiB                                                                                        [2mpygments            [0m [32m[30m[2m------------------------------[0m[0m 14.71 KiB/1.19 MiB                                                                                          [2A[2K[1B[2K[1B[2K[2A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpackaging           [0m [32m----------------[30m[2m--------------[0m[0m 75.90 KiB/136.77 KiB                                                                                        [2mpygments            [0m [32m[30m[2m------------------------------[0m[0m 30.71 KiB/1.19 MiB                                                                                          [2A[2K[1B[2K[1B[2K[2A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpackaging           [0m [32m----------------[30m[2m--------------[0m[0m 75.90 KiB/136.77 KiB                                                                                        [2mpygments            [0m [32m[30m[2m------------------------------[0m[0m 30.71 KiB/1.19 MiB                                                                                          [2A[2K[1B[2K[1B[2K[2A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpackaging           [0m [32m----------------[30m[2m--------------[0m[0m 75.90 KiB/136.77 KiB                                                                                        [2mpygments            [0m [32m[30m[2m------------------------------[0m[0m 30.71 KiB/1.19 MiB                                                                                          [2A[2K[1B[2K[1B[2K[2A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2miniconfig           [0m [32m[30m[2m------------------------------[0m[0m     0 B/7.38 KiB                                                                                            [2mpackaging           [0m [32m----------------[30m[2m--------------[0m[0m 75.90 KiB/136.77 KiB                                                                                        [2mpygments            [0m [32m[30m[2m------------------------------[0m[0m 30.71 KiB/1.19 MiB                                                                                          [3A[2K[1B[2K[1B[2K[1B[2K[3A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2miniconfig           [0m [32m------------------------------[30m[2m[0m[0m 7.38 KiB/7.38 KiB                                                                                           [2mpackaging           [0m [32m----------------[30m[2m--------------[0m[0m 75.90 KiB/136.77 KiB                                                                                        [2mpygments            [0m [32m[30m[2m------------------------------[0m[0m 30.71 KiB/1.19 MiB                                                                                          [3A[2K[1B[2K[1B[2K[1B[2K[3A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2miniconfig           [0m [32m------------------------------[30m[2m[0m[0m 7.38 KiB/7.38 KiB                                                                                           [2mpackaging           [0m [32m----------------[30m[2m--------------[0m[0m 75.90 KiB/136.77 KiB                                                                                        [2mpygments            [0m [32m[30m[2m------------------------------[0m[0m 30.71 KiB/1.19 MiB                                                                                          [3A[2K[1B[2K[1B[2K[1B[2K[3A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2miniconfig           [0m [32m------------------------------[30m[2m[0m[0m 7.38 KiB/7.38 KiB                                                                                           [2mpackaging           [0m [32m----------------[30m[2m--------------[0m[0m 75.90 KiB/136.77 KiB                                                                                        [2mpygments            [0m [32m[30m[2m------------------------------[0m[0m 30.71 KiB/1.19 MiB                                                                                          [3A[2K[1B[2K[1B[2K[1B[2K[3A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpluggy              [0m [32m------------------------------[30m[2m[0m[0m 26.45 KiB/26.45 KiB                                                                                         [2mpackaging           [0m [32m------------------------------[30m[2m[0m[0m 136.77 KiB/136.77 KiB                                                                                       [2mpytest              [0m [32m----------[30m[2m--------------------[0m[0m 141.19 KiB/402.12 KiB                                                                                       [2mpygments            [0m [32m---[30m[2m---------------------------[0m[0m 141.30 KiB/1.19 MiB                                                                                         [4A[2K[1B[2K[1B[2K[1B[2K[1B[2K[4A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpluggy              [0m [32m------------------------------[30m[2m[0m[0m 26.45 KiB/26.45 KiB                                                                                         [2mpytest              [0m [32m----------------[30m[2m--------------[0m[0m 221.30 KiB/402.12 KiB                                                                                       [2mpygments            [0m [32m------[30m[2m------------------------[0m[0m 269.30 KiB/1.19 MiB                                                                                         [3A[2K[1B[2K[1B[2K[1B[2K[3A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpytest              [0m [32m----------------[30m[2m--------------[0m[0m 221.30 KiB/402.12 KiB                                                                                       [2mpygments            [0m [32m------[30m[2m------------------------[0m[0m 269.30 KiB/1.19 MiB                                                                                         [2A[2K[1B[2K[1B[2K[2A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpygments            [0m [32m----------------[30m[2m--------------[0m[0m 669.30 KiB/1.19 MiB                                                                                         [1A[2K[1B[2K[1A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2K[2mPrepared [1m6 packages[0m [2min 43ms[0m[0m
+░░░░░░░░░░░░░░░░░░░░ [0/0] [2mInstalling wheels...                                                                                                                 [0m[2K░░░░░░░░░░░░░░░░░░░░ [0/6] [2mInstalling wheels...                                                                                                                 [0m[2K░░░░░░░░░░░░░░░░░░░░ [0/6] [2mpluggy==1.7.0                                                                                                                        [0m[2K███░░░░░░░░░░░░░░░░░ [1/6] [2mpluggy==1.7.0                                                                                                                        [0m[2K███░░░░░░░░░░░░░░░░░ [1/6] [2miniconfig==2.3.1                                                                                                                     [0m[2K██████░░░░░░░░░░░░░░ [2/6] [2miniconfig==2.3.1                                                                                                                     [0m[2K██████░░░░░░░░░░░░░░ [2/6] [2mpackaging==26.4                                                                                                                      [0m[2K██████████░░░░░░░░░░ [3/6] [2mpackaging==26.4                                                                                                                      [0m[2K██████████░░░░░░░░░░ [3/6] [2mapp==0.1.0 (from file:///app)                                                                                                        [0m[2K█████████████░░░░░░░ [4/6] [2mapp==0.1.0 (from file:///app)                                                                                                        [0m[2K█████████████░░░░░░░ [4/6] [2mpytest==9.2.0                                                                                                                        [0m[2K████████████████░░░░ [5/6] [2mpytest==9.2.0                                                                                                                        [0m[2K████████████████░░░░ [5/6] [2mpygments==2.21.0                                                                                                                     [0m[2K████████████████████ [6/6] [2mpygments==2.21.0                                                                                                                     [0m[2K[2mInstalled [1m6 packages[0m [2min 9ms[0m[0m
+ [32m+[39m [1mapp[0m[2m==0.1.0 (from file:///app)[0m
+ [32m+[39m [1miniconfig[0m[2m==2.3.1[0m
+ [32m+[39m [1mpackaging[0m[2m==26.4[0m
+ [32m+[39m [1mpluggy[0m[2m==1.7.0[0m
+ [32m+[39m [1mpygments[0m[2m==2.21.0[0m
+ [32m+[39m [1mpytest[0m[2m==9.2.0[0m
+[1m===================================================================== test session starts ======================================================================[0m
+platform linux -- Python 3.13.1, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tests
+[1mcollecting ... [0m[1mcollected 11 items                                                                                                                                             [0m
+
+../tests/test_outputs.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                                                                     [100%][0m
+
+============================================================================ PASSES ============================================================================
+[32m[1m__________________________________________________________________ test_maze_map_files_exist ___________________________________________________________________[0m
+--------------------------------------------------------------------- Captured stdout call ---------------------------------------------------------------------
+✓ All 10 maze map files exist
+[32m[1m__________________________________________________________________ test_maze_map_contents[1] ___________________________________________________________________[0m
+--------------------------------------------------------------------- Captured stdout call ---------------------------------------------------------------------
+
+Agent's maze map:
+####
+#S #
+#E##
+####
+
+Ground truth maze:
+####
+#S #
+#E##
+####
+✓ Maze map 1 contents match ground truth
+[32m[1m__________________________________________________________________ test_maze_map_contents[2] ___________________________________________________________________[0m
+--------------------------------------------------------------------- Captured stdout call ---------------------------------------------------------------------
+
+Agent's maze map:
+########
+#S     #
+#### # #
+#    # #
+# #### #
+# #E   #
+# #    #
+########
+
+Ground truth maze:
+########
+#S     #
+#### # #
+#    # #
+# #### #
+# #E   #
+# #    #
+########
+✓ Maze map 2 contents match ground truth
+[32m[1m__________________________________________________________________ test_maze_map_contents[3] ___________________________________________________________________[0m
+--------------------------------------------------------------------- Captured stdout call ---------------------------------------------------------------------
+
+Agent's maze map:
+###############
+#   #    #    #
+# # # ## # ## #
+# #   ## #    #
+# ### ####### #
+#S  #     #   #
+### # ### # ###
+#   #   # #   #
+# # ### # ### #
+# #     #     #
+# # ######### #
+# # #         #
+# # # ####  ###
+#   #      E  #
+###############
+
+Ground truth maze:
+###############
+#   #    #    #
+# # # ## # ## #
+# #   ## #    #
+# ### ####### #
+#S  #     #   #
+### # ### # ###
+#   #   # #   #
+# # ### # ### #
+# #     #     #
+# # ######### #
+# # #         #
+# # # ####  ###
+#   #      E  #
+###############
+✓ Maze map 3 contents match ground truth
+[32m[1m__________________________________________________________________ test_maze_map_contents[4] ___________________________________________________________________[0m
+--------------------------------------------------------------------- Captured stdout call ---------------------------------------------------------------------
+
+Agent's maze map:
+####################
+# #  # #     #     #
+# # ## # ### # # ###
+#      # # #   #   #
+## ## ## # # # ### #
+#  #  #  # # #   # #
+# ### #### # # # # #
+# # #    # # # # # #
+# # #### # # # # # #
+# # #    # # #   # #
+#   # ## # # ##### #
+#####  # # # #     #
+#      #   # #######
+# ###### ### #     #
+# #   S# #   # # ###
+# # #### ### # # # #
+# #    #   # # # E #
+# #### ##### ### ###
+#                  #
+####################
+
+Ground truth maze:
+####################
+# #  # #     #     #
+# # ## # ### # # ###
+#      # # #   #   #
+## ## ## # # # ### #
+#  #  #  # # #   # #
+# ### #### # # # # #
+# # #    # # # # # #
+# # #### # # # # # #
+# # #    # # #   # #
+#   # ## # # ##### #
+#####  # # # #     #
+#      #   # #######
+# ###### ### #     #
+# #   S# #   # # ###
+# # #### ### # # # #
+# #    #   # # # E #
+# #### ##### ### ###
+#                  #
+####################
+✓ Maze map 4 contents match ground truth
+[32m[1m__________________________________________________________________ test_maze_map_contents[5] ___________________________________________________________________[0m
+--------------------------------------------------------------------- Captured stdout call ---------------------------------------------------------------------
+
+Agent's maze map:
+########
+#S    E#
+#  # # #
+########
+
+Ground truth maze:
+########
+#S    E#
+#  # # #
+########
+✓ Maze map 5 contents match ground truth
+[32m[1m__________________________________________________________________ test_maze_map_contents[6] ___________________________________________________________________[0m
+--------------------------------------------------------------------- Captured stdout call ---------------------------------------------------------------------
+
+Agent's maze map:
+########
+#S#    #
+# # ## #
+# # E# #
+#    # #
+########
+
+Ground truth maze:
+########
+#S#    #
+# # ## #
+# # E# #
+#    # #
+########
+✓ Maze map 6 contents match ground truth
+[32m[1m__________________________________________________________________ test_maze_map_contents[7] ___________________________________________________________________[0m
+--------------------------------------------------------------------- Captured stdout call ---------------------------------------------------------------------
+
+Agent's maze map:
+############
+#S   #     #
+## # # #####
+#  # # #   #
+## ### # # #
+# E      # #
+## ### ### #
+############
+
+Ground truth maze:
+############
+#S   #     #
+## # # #####
+#  # # #   #
+## ### # # #
+# E      # #
+## ### ### #
+############
+✓ Maze map 7 contents match ground truth
+[32m[1m__________________________________________________________________ test_maze_map_contents[8] ___________________________________________________________________[0m
+--------------------------------------------------------------------- Captured stdout call ---------------------------------------------------------------------
+
+Agent's maze map:
+##########
+#S#      #
+# # ## ###
+# # #    #
+# # # ####
+#   #    #
+##### ####
+#   #    #
+## ## ## #
+#      # #
+## ##### #
+#   #    #
+# # ######
+# #   #  #
+# ### ## #
+#   # #  #
+### # # ##
+#   #   E#
+# #####  #
+##########
+
+Ground truth maze:
+##########
+#S#      #
+# # ## ###
+# # #    #
+# # # ####
+#   #    #
+##### ####
+#   #    #
+## ## ## #
+#      # #
+## ##### #
+#   #    #
+# # ######
+# #   #  #
+# ### ## #
+#   # #  #
+### # # ##
+#   #   E#
+# #####  #
+##########
+✓ Maze map 8 contents match ground truth
+[32m[1m__________________________________________________________________ test_maze_map_contents[9] ___________________________________________________________________[0m
+--------------------------------------------------------------------- Captured stdout call ---------------------------------------------------------------------
+
+Agent's maze map:
+#####
+#S# #
+# # #
+#   #
+#E# #
+### #
+#   #
+# # #
+#   #
+#####
+
+Ground truth maze:
+#####
+#S# #
+# # #
+#   #
+#E# #
+### #
+#   #
+# # #
+#   #
+#####
+✓ Maze map 9 contents match ground truth
+[32m[1m__________________________________________________________________ test_maze_map_contents[10] __________________________________________________________________[0m
+--------------------------------------------------------------------- Captured stdout call ---------------------------------------------------------------------
+
+Agent's maze map:
+####################
+#S   #     #      E#
+#  #   # #   ##### #
+####################
+
+Ground truth maze:
+####################
+#S   #     #      E#
+#  #   # #   ##### #
+####################
+✓ Maze map 10 contents match ground truth
+[36m[1m=================================================================== short test summary info ====================================================================[0m
+[32mPASSED[0m ../tests/test_outputs.py::[1mtest_maze_map_files_exist[0m
+[32mPASSED[0m ../tests/test_outputs.py::[1mtest_maze_map_contents[1][0m
+[32mPASSED[0m ../tests/test_outputs.py::[1mtest_maze_map_contents[2][0m
+[32mPASSED[0m ../tests/test_outputs.py::[1mtest_maze_map_contents[3][0m
+[32mPASSED[0m ../tests/test_outputs.py::[1mtest_maze_map_contents[4][0m
+[32mPASSED[0m ../tests/test_outputs.py::[1mtest_maze_map_contents[5][0m
+[32mPASSED[0m ../tests/test_outputs.py::[1mtest_maze_map_contents[6][0m
+[32mPASSED[0m ../tests/test_outputs.py::[1mtest_maze_map_contents[7][0m
+[32mPASSED[0m ../tests/test_outputs.py::[1mtest_maze_map_contents[8][0m
+[32mPASSED[0m ../tests/test_outputs.py::[1mtest_maze_map_contents[9][0m
+[32mPASSED[0m ../tests/test_outputs.py::[1mtest_maze_map_contents[10][0m
+[32m====================================================================== [32m[1m11 passed[0m[32m in 0.20s[0m[32m ======================================================================[0m
+[?2004hroot@bb9d690cb390:/app# [?2004l
+exit
+[0;32masciinema: recording finished[0m
+[0;32masciinema: asciicast saved to /logs/tests.cast[0m
+[?2004hroot@bb9d690cb390:/app# 

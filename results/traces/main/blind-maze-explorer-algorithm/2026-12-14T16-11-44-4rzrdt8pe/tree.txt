@@ -1,0 +1,6 @@
+0 (quine completion (eval (do (quine promp... → "done"
+└─ 1 (quine completion (eval (do (quine promp... → "done"
+   └─ 2 (quine completion (eval (do (quine promp... → "done"
+      └─ 3 (quine completion (eval (do (quine promp... → "done"
+         └─ 4 (quine completion (eval (do (quine promp... → "done"
+            └─ 5 (quine completion (eval (do (quine promp... → "done"

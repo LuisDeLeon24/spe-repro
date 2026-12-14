@@ -1,0 +1,119 @@
+=== 10:15:22
+spell  done 2/30  resolved 2  cost $0.53  tokens 0.16M
+codex  done 6/30  resolved 3  cost $4.02  tokens 4.48M
+total spend so far (finished tasks) $4.55
+projection (per-agent mean x 30) $28.11 vs budget $55 (too early to judge, <8 tasks/agent)
+/dev/vdb        125G   11G  109G   9% /workspace
+=== 10:22:22
+spell  done 3/30  resolved 3  cost $0.63  tokens 0.22M
+codex  done 11/30  resolved 5  cost $5.18  tokens 5.49M
+total spend so far (finished tasks) $5.81
+projection (per-agent mean x 30) $20.46 vs budget $55 (too early to judge, <8 tasks/agent)
+/dev/vdb        125G   11G  109G   9% /workspace
+=== 10:29:22
+spell  done 6/30  resolved 3  cost $1.03  tokens 0.35M
+codex  done 15/30  resolved 8  cost $6.18  tokens 6.20M
+total spend so far (finished tasks) $7.21
+projection (per-agent mean x 30) $17.53 vs budget $55 (too early to judge, <8 tasks/agent)
+/dev/vdb        125G   11G  109G   9% /workspace
+=== 10:36:22
+spell  done 8/30  resolved 4  cost $1.30  tokens 0.45M
+codex  done 16/30  resolved 8  cost $7.94  tokens 7.82M
+total spend so far (finished tasks) $9.25
+projection (per-agent mean x 30) $19.79 vs budget $55 ok
+/dev/vdb        125G   11G  109G   9% /workspace
+=== 10:43:22
+spell  done 10/30  resolved 4  cost $1.56  tokens 0.54M
+codex  done 16/30  resolved 8  cost $7.94  tokens 7.82M
+total spend so far (finished tasks) $9.50
+projection (per-agent mean x 30) $19.57 vs budget $55 ok
+/dev/vdb        125G   11G  109G   9% /workspace
+=== 10:50:22
+spell  done 11/30  resolved 4  cost $1.67  tokens 0.59M
+codex  done 20/30  resolved 9  cost $13.02  tokens 12.93M
+total spend so far (finished tasks) $14.69
+projection (per-agent mean x 30) $24.08 vs budget $55 ok
+/dev/vdb        125G   11G  109G   9% /workspace
+=== 10:57:22
+spell  done 11/30  resolved 4  cost $1.67  tokens 0.59M
+codex  done 27/30  resolved 13  cost $17.34  tokens 17.54M
+total spend so far (finished tasks) $19.01
+projection (per-agent mean x 30) $23.81 vs budget $55 ok
+/dev/vdb        125G   11G  109G   9% /workspace
+=== 11:04:22
+spell  done 12/30  resolved 4  cost $1.67  tokens 0.59M
+codex  done 29/30  resolved 14  cost $18.14  tokens 18.51M
+total spend so far (finished tasks) $19.81
+projection (per-agent mean x 30) $22.93 vs budget $55 ok
+/dev/vdb        125G   11G  109G   9% /workspace
+=== 11:11:22
+spell  done 13/30  resolved 4  cost $1.99  tokens 0.66M
+codex  done 29/30  resolved 14  cost $18.14  tokens 18.51M
+total spend so far (finished tasks) $20.13
+projection (per-agent mean x 30) $23.37 vs budget $55 ok
+/dev/vdb        125G   11G  109G   9% /workspace
+=== 11:18:22
+spell  done 15/30  resolved 5  cost $2.42  tokens 0.76M
+codex  done 29/30  resolved 14  cost $18.14  tokens 18.51M
+total spend so far (finished tasks) $20.56
+projection (per-agent mean x 30) $23.61 vs budget $55 ok
+/dev/vdb        125G   11G  109G   9% /workspace
+=== 11:25:23
+spell  done 15/30  resolved 5  cost $2.42  tokens 0.76M
+codex  done 29/30  resolved 14  cost $18.14  tokens 18.51M
+total spend so far (finished tasks) $20.56
+projection (per-agent mean x 30) $23.61 vs budget $55 ok
+/dev/vdb        125G   11G  109G   9% /workspace
+=== 11:32:23
+spell  done 18/30  resolved 5  cost $3.17  tokens 1.01M
+codex  done 29/30  resolved 14  cost $18.14  tokens 18.51M
+total spend so far (finished tasks) $21.31
+projection (per-agent mean x 30) $24.05 vs budget $55 ok
+/dev/vdb        125G   11G  109G   9% /workspace
+=== 11:39:23
+spell  done 19/30  resolved 6  cost $3.28  tokens 1.04M
+codex  done 29/30  resolved 14  cost $18.14  tokens 18.51M
+total spend so far (finished tasks) $21.42
+projection (per-agent mean x 30) $23.95 vs budget $55 ok
+/dev/vdb        125G   11G  109G   9% /workspace
+=== 11:46:23
+spell  done 20/30  resolved 6  cost $3.69  tokens 1.11M
+codex  done 29/30  resolved 14  cost $18.14  tokens 18.51M
+total spend so far (finished tasks) $21.83
+projection (per-agent mean x 30) $24.30 vs budget $55 ok
+/dev/vdb        125G   11G  109G   9% /workspace
+=== 11:53:23
+spell  done 20/30  resolved 6  cost $3.69  tokens 1.11M
+codex  done 29/30  resolved 14  cost $18.14  tokens 18.51M
+total spend so far (finished tasks) $21.83
+projection (per-agent mean x 30) $24.30 vs budget $55 ok
+/dev/vdb        125G   11G  109G   9% /workspace
+=== 12:00:23
+spell  done 20/30  resolved 6  cost $3.69  tokens 1.11M
+codex  done 29/30  resolved 14  cost $18.14  tokens 18.51M
+total spend so far (finished tasks) $21.83
+projection (per-agent mean x 30) $24.30 vs budget $55 ok
+/dev/vdb        125G   11G  109G   9% /workspace
+=== 12:07:23
+spell  done 22/30  resolved 7  cost $3.72  tokens 1.13M
+codex  done 29/30  resolved 14  cost $18.14  tokens 18.51M
+total spend so far (finished tasks) $21.85
+projection (per-agent mean x 30) $23.83 vs budget $55 ok
+/dev/vdb        125G   11G  109G   9% /workspace
+=== 12:14:23
+spell  done 24/30  resolved 9  cost $5.90  tokens 1.97M
+codex  done 29/30  resolved 14  cost $18.14  tokens 18.51M
+total spend so far (finished tasks) $24.04
+projection (per-agent mean x 30) $26.14 vs budget $55 ok
+/dev/vdb        125G   11G  109G   9% /workspace
+=== 12:21:23
+spell  done 26/30  resolved 10  cost $6.32  tokens 2.12M
+codex  done 29/30  resolved 14  cost $18.14  tokens 18.51M
+total spend so far (finished tasks) $24.45
+projection (per-agent mean x 30) $26.05 vs budget $55 ok
+/dev/vdb        125G   11G  109G   9% /workspace
+=== 12:28:23 RUN FINISHED
+spell  done 29/30  resolved 12  cost $7.09  tokens 2.35M
+codex  done 29/30  resolved 14  cost $18.14  tokens 18.51M
+total spend so far (finished tasks) $25.23
+projection (per-agent mean x 30) $26.10 vs budget $55 ok

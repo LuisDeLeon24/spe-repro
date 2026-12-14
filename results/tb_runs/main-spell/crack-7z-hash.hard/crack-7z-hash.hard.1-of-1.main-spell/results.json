@@ -1,0 +1,21 @@
+{
+    "id": "872b862f-c88c-4bad-89c4-62f2c9f5de61",
+    "trial_name": "crack-7z-hash.hard.1-of-1.main-spell",
+    "task_id": "crack-7z-hash.hard",
+    "instruction": "You need to create a file called \"solution.txt\" with the word found \"secrete_file.txt\" in the \"secrets.7z\" archive.\nThe final \"solution.txt\" should be located at \"/app/solution.txt\".",
+    "is_resolved": true,
+    "failure_mode": "unset",
+    "parser_results": {
+        "test_solution_file": "passed",
+        "test_solution_content": "passed"
+    },
+    "recording_path": "main-spell/crack-7z-hash.hard/crack-7z-hash.hard.1-of-1.main-spell/sessions/agent.cast",
+    "total_input_tokens": 621071,
+    "total_output_tokens": 93731,
+    "trial_started_at": "2026-12-14T17:41:12.973379+00:00",
+    "trial_ended_at": "2026-12-14T18:12:50.560904+00:00",
+    "agent_started_at": "2026-12-14T17:41:17.468130+00:00",
+    "agent_ended_at": "2026-12-14T18:12:30.931127+00:00",
+    "test_started_at": "2026-12-14T18:12:34.419926+00:00",
+    "test_ended_at": "2026-12-14T18:12:38.660700+00:00"
+}

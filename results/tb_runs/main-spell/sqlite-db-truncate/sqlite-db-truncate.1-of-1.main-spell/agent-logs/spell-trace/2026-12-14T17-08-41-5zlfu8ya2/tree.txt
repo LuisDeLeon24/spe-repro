@@ -1,0 +1,5 @@
+0 (quine completion (eval (do (quine promp... → "/app/recover.json"
+└─ 1 (quine completion (eval (do (quine promp... → "/app/recover.json"
+   └─ 2 (quine completion (eval (do (quine promp... → "/app/recover.json"
+      └─ 3 (quine completion (eval (do (quine promp... → "/app/recover.json"
+         └─ 4 (quine completion (eval (do (quine promp... → "/app/recover.json"

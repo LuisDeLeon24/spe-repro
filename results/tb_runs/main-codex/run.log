@@ -1,0 +1,1324 @@
+Processing tasks in duration order (longest first):
++-----+------------------------------------+------------+------------+
+|   # | Task Name                          | Duration   | Source     |
++=====+====================================+============+============+
+|   1 | super-benchmark-upet               | 22m 0s     | calculated |
++-----+------------------------------------+------------+------------+
+|   2 | eval-mteb.hard                     | 17m 0s     | calculated |
++-----+------------------------------------+------------+------------+
+|   3 | blind-maze-explorer-algorithm      | 8m 30s     | calculated |
++-----+------------------------------------+------------+------------+
+|   4 | blind-maze-explorer-algorithm.hard | 8m 30s     | calculated |
++-----+------------------------------------+------------+------------+
+|   5 | qemu-alpine-ssh                    | 5m 30s     | calculated |
++-----+------------------------------------+------------+------------+
+|   6 | git-multibranch                    | 4m 45s     | calculated |
++-----+------------------------------------+------------+------------+
+|   7 | cron-broken-network                | 4m 0s      | calculated |
++-----+------------------------------------+------------+------------+
+|   8 | path-tracing                       | 3m 30s     | calculated |
++-----+------------------------------------+------------+------------+
+|   9 | organization-json-generator        | 3m 30s     | calculated |
++-----+------------------------------------+------------+------------+
+|  10 | reshard-c4-data                    | 3m 30s     | calculated |
++-----+------------------------------------+------------+------------+
+|  11 | nginx-request-logging              | 3m 30s     | calculated |
++-----+------------------------------------+------------+------------+
+|  12 | write-compressor                   | 3m 30s     | calculated |
++-----+------------------------------------+------------+------------+
+|  13 | fibonacci-server                   | 3m 30s     | calculated |
++-----+------------------------------------+------------+------------+
+|  14 | openssl-selfsigned-cert            | 3m 30s     | calculated |
++-----+------------------------------------+------------+------------+
+|  15 | intrusion-detection                | 3m 30s     | calculated |
++-----+------------------------------------+------------+------------+
+|  16 | raman-fitting                      | 3m 30s     | calculated |
++-----+------------------------------------+------------+------------+
+|  17 | hello-world                        | 3m 30s     | calculated |
++-----+------------------------------------+------------+------------+
+|  18 | gpt2-codegolf                      | 3m 30s     | calculated |
++-----+------------------------------------+------------+------------+
+|  19 | crack-7z-hash                      | 3m 30s     | calculated |
++-----+------------------------------------+------------+------------+
+|  20 | sanitize-git-repo                  | 3m 30s     | calculated |
++-----+------------------------------------+------------+------------+
+|  21 | crack-7z-hash.hard                 | 3m 30s     | calculated |
++-----+------------------------------------+------------+------------+
+|  22 | oom                                | 3m 30s     | calculated |
++-----+------------------------------------+------------+------------+
+|  23 | processing-pipeline                | 3m 30s     | calculated |
++-----+------------------------------------+------------+------------+
+|  24 | security-vulhub-minio              | 3m 30s     | calculated |
++-----+------------------------------------+------------+------------+
+|  25 | sanitize-git-repo.hard             | 3m 30s     | calculated |
++-----+------------------------------------+------------+------------+
+|  26 | csv-to-parquet                     | 3m 30s     | calculated |
++-----+------------------------------------+------------+------------+
+|  27 | sqlite-db-truncate                 | 3m 30s     | calculated |
++-----+------------------------------------+------------+------------+
+|  28 | password-recovery                  | 3m 30s     | calculated |
++-----+------------------------------------+------------+------------+
+|  29 | hf-model-inference                 | 3m 30s     | calculated |
++-----+------------------------------------+------------+------------+
+|  30 | extract-safely                     | 2m 40s     | calculated |
++-----+------------------------------------+------------+------------+
+Total tasks: 30
+Starting harness run
+Run ID: main-codex
+Running task: super-benchmark-upet
+Running task: eval-mteb.hard
+Running docker compose command: docker compose -p super-benchmark-upet-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/super-benchmark-upet/docker-compose.yaml build
+Running docker compose command: docker compose -p eval-mteb-hard-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/eval-mteb.hard/docker-compose.yaml build
+Running docker compose command: docker compose -p eval-mteb-hard-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/eval-mteb.hard/docker-compose.yaml up -d
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p super-benchmark-upet-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/super-benchmark-upet/docker-compose.yaml up -d
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/tests.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['bash ', '/tests/run-tests.sh', '; tmux wait -S done', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 600.0
+Blocking command completed in 2.95s.
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p eval-mteb-hard-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/eval-mteb.hard/docker-compose.yaml down
+Running docker compose command: docker compose -p eval-mteb-hard-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/eval-mteb.hard/docker-compose.yaml down --rmi all --volumes
+Docker buildx is not available. For better build cache cleanup, consider installing Docker buildx: https://docs.docker.com/buildx/working-with-buildx/
+Resolved task eval-mteb.hard
+Running task: blind-maze-explorer-algorithm
+Running docker compose command: docker compose -p blind-maze-explorer-algorithm-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/blind-maze-explorer-algorithm/docker-compose.yaml build
+Running docker compose command: docker compose -p blind-maze-explorer-algorithm-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/blind-maze-explorer-algorithm/docker-compose.yaml up -d
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/tests.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['bash ', '/tests/run-tests.sh', '; tmux wait -S done', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 600.0
+Blocking command completed in 3.79s.
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p super-benchmark-upet-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/super-benchmark-upet/docker-compose.yaml down
+Running docker compose command: docker compose -p super-benchmark-upet-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/super-benchmark-upet/docker-compose.yaml down --rmi all --volumes
+Docker buildx is not available. For better build cache cleanup, consider installing Docker buildx: https://docs.docker.com/buildx/working-with-buildx/
+Unresolved task super-benchmark-upet
+Running task: blind-maze-explorer-algorithm.hard
+Running docker compose command: docker compose -p blind-maze-explorer-algorithm-hard-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/blind-maze-explorer-algorithm.hard/docker-compose.yaml build
+Running docker compose command: docker compose -p blind-maze-explorer-algorithm-hard-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/blind-maze-explorer-algorithm.hard/docker-compose.yaml up -d
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/tests.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['bash ', '/tests/run-tests.sh', '; tmux wait -S done', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 600.0
+Blocking command completed in 3.18s.
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p blind-maze-explorer-algorithm-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/blind-maze-explorer-algorithm/docker-compose.yaml down
+Running docker compose command: docker compose -p blind-maze-explorer-algorithm-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/blind-maze-explorer-algorithm/docker-compose.yaml down --rmi all --volumes
+Docker buildx is not available. For better build cache cleanup, consider installing Docker buildx: https://docs.docker.com/buildx/working-with-buildx/
+Resolved task blind-maze-explorer-algorithm
+Running task: qemu-alpine-ssh
+Running docker compose command: docker compose -p qemu-alpine-ssh-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/qemu-alpine-ssh/docker-compose.yaml build
+Docker compose command failed with exit code 17
+Command: docker compose -p qemu-alpine-ssh-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/qemu-alpine-ssh/docker-compose.yaml build
+STDOUT: #0 building with "default" instance using docker driver
+
+#1 [client internal] load build definition from Dockerfile
+#1 transferring dockerfile: 764B done
+#1 DONE 0.0s
+
+#2 [client internal] load metadata for docker.io/library/debian:bullseye-slim
+#2 DONE 0.3s
+
+#3 [client internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [client 1/7] FROM docker.io/library/debian:bullseye-slim@sha256:e5b6442dd2e9684cf5e87d8338b5968f3b348636fc0be6d7850a381e3731a2bd
+#4 resolve docker.io/library/debian:bullseye-slim@sha256:e5b6442dd2e9684cf5e87d8338b5968f3b348636fc0be6d7850a381e3731a2bd done
+#4 sha256:d38033c65c2a9d9b288116787724b5bae6667f79d6e2592154042ba312759ff8 453B / 453B done
+#4 sha256:4705738e5e0492efae5d2523aa791e06c852e2e1acb5e70a365cc08f9da0c556 0B / 30.26MB 0.1s
+#4 sha256:e5b6442dd2e9684cf5e87d8338b5968f3b348636fc0be6d7850a381e3731a2bd 4.54kB / 4.54kB done
+#4 sha256:70509c95d1857a3704c0a5d92ee2e0adac95f612a9386889d70760bfd7c1ebba 1.02kB / 1.02kB done
+#4 sha256:4705738e5e0492efae5d2523aa791e06c852e2e1acb5e70a365cc08f9da0c556 27.26MB / 30.26MB 0.3s
+#4 sha256:4705738e5e0492efae5d2523aa791e06c852e2e1acb5e70a365cc08f9da0c556 30.26MB / 30.26MB 0.4s done
+#4 extracting sha256:4705738e5e0492efae5d2523aa791e06c852e2e1acb5e70a365cc08f9da0c556 0.1s
+#4 extracting sha256:4705738e5e0492efae5d2523aa791e06c852e2e1acb5e70a365cc08f9da0c556 1.2s done
+#4 DONE 1.6s
+
+#5 [client 2/7] RUN apt-get update && apt-get install -y     qemu-system-x86     qemu-utils     wget     ca-certificates     openssh-client     && rm -rf /var/lib/apt/lists/*
+#5 0.195 Get:1 http://deb.debian.org/debian bullseye InRelease [75.1 kB]
+#5 0.205 Get:2 http://deb.debian.org/debian-security bullseye-security InRelease [27.1 kB]
+#5 0.211 Get:3 http://deb.debian.org/debian bullseye-updates InRelease [44.0 kB]
+#5 0.314 Get:4 http://deb.debian.org/debian bullseye/main amd64 Packages [8066 kB]
+#5 0.387 Get:5 http://deb.debian.org/debian-security bullseye-security/main amd64 Packages [475 kB]
+#5 0.464 Get:6 http://deb.debian.org/debian bullseye-updates/main amd64 Packages [18.8 kB]
+#5 1.301 Fetched 8706 kB in 1s (7785 kB/s)
+#5 1.301 Reading package lists...
+#5 1.734 Reading package lists...
+#5 2.207 Building dependency tree...
+#5 2.313 Reading state information...
+#5 2.447 The following additional packages will be installed:
+#5 2.447   adwaita-icon-theme alsa-topology-conf alsa-ucm-conf at-spi2-core dbus
+#5 2.447   dbus-user-session dconf-gsettings-backend dconf-service dmsetup fontconfig
+#5 2.447   fontconfig-config fonts-dejavu-core glib-networking glib-networking-common
+#5 2.447   glib-networking-services gsettings-desktop-schemas gstreamer1.0-libav
+#5 2.447   gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-x
+#5 2.447   gtk-update-icon-cache hicolor-icon-theme i965-va-driver ibverbs-providers
+#5 2.447   intel-media-va-driver ipxe-qemu iso-codes libaa1 libaacs0 libaio1 libaom0
+#5 2.447   libapparmor1 libargon2-1 libasound2 libasound2-data libass9 libasyncns0
+#5 2.447   libatk-bridge2.0-0 libatk1.0-0 libatk1.0-data libatspi2.0-0 libavahi-client3
+#5 2.447   libavahi-common-data libavahi-common3 libavc1394-0 libavcodec58 libavfilter7
+#5 2.447   libavformat58 libavutil56 libbdplus0 libblas3 libbluray2 libbrlapi0.8
+#5 2.447   libbrotli1 libbs2b0 libbsd0 libcaca0 libcacard0 libcairo-gobject2 libcairo2
+#5 2.447   libcap2 libcap2-bin libcapstone4 libcbor0 libcdparanoia0 libchromaprint1
+#5 2.447   libcodec2-0.9 libcolord2 libcryptsetup12 libcups2 libdatrie1 libdav1d4
+#5 2.447   libdaxctl1 libdbus-1-3 libdconf1 libdeflate0 libdevmapper1.02.1
+#5 2.447   libdrm-amdgpu1 libdrm-common libdrm-intel1 libdrm-nouveau2 libdrm-radeon1
+#5 2.447   libdrm2 libdv4 libdw1 libedit2 libelf1 libepoxy0 libexecs0 libexpat1 libfdt1
+#5 2.447   libfftw3-double3 libfido2-1 libflac8 libflite1 libfontconfig1 libfreetype6
+#5 2.447   libfribidi0 libgbm1 libgdk-pixbuf-2.0-0 libgdk-pixbuf2.0-bin
+#5 2.448   libgdk-pixbuf2.0-common libgfortran5 libgl1 libgl1-mesa-dri libglapi-mesa
+#5 2.448   libglib2.0-0 libglib2.0-data libglvnd0 libglx-mesa0 libglx0 libgme0 libgomp1
+#5 2.448   libgpm2 libgraphite2-3 libgsm1 libgstreamer-plugins-base1.0-0
+#5 2.448   libgstreamer1.0-0 libgtk-3-0 libgtk-3-bin libgtk-3-common libgudev-1.0-0
+#5 2.448   libharfbuzz0b libibverbs1 libicu67 libiec61883-0 libigdgmm11 libip4tc2
+#5 2.448   libjack-jackd2-0 libjbig0 libjpeg62-turbo libjson-c5 libjson-glib-1.0-0
+#5 2.448   libjson-glib-1.0-common libkmod2 liblapack3 liblcms2-2 liblilv-0-0 libllvm11
+#5 2.448   libmd0 libmfx1 libmp3lame0 libmpg123-0 libmysofa1 libncurses6 libncursesw6
+#5 2.448   libndctl6 libnl-3-200 libnl-route-3-200 libnorm1 libnspr4 libnss-systemd
+#5 2.448   libnss3 libnuma1 libogg0 libopenjp2-7 libopenmpt0 libopus0 liborc-0.4-0
+#5 2.448   libpam-cap libpam-systemd libpango-1.0-0 libpangocairo-1.0-0
+#5 2.448   libpangoft2-1.0-0 libpciaccess0 libpcsclite1 libpgm-5.3-0 libpixman-1-0
+#5 2.448   libpmem1 libpng16-16 libpocketsphinx3 libpostproc55 libproxy1v5 libpsl5
+#5 2.448   libpulse0 libquadmath0 librabbitmq4 libraw1394-11 librdmacm1 librest-0.7-0
+#5 2.448   librsvg2-2 librsvg2-common librubberband2 libsamplerate0 libsasl2-2
+#5 2.448   libsasl2-modules libsasl2-modules-db libsensors-config libsensors5
+#5 2.448   libserd-0-0 libshine3 libshout3 libslang2 libslirp0 libsnappy1v5 libsndfile1
+#5 2.448   libsodium23 libsord-0-0 libsoup-gnome2.4-1 libsoup2.4-1 libsoxr0 libspeex1
+#5 2.448   libsphinxbase3 libspice-server1 libsqlite3-0 libsratom-0-0 libsrt1.4-gnutls
+#5 2.448   libssh-gcrypt-4 libswresample3 libswscale5 libtag1v5 libtag1v5-vanilla
+#5 2.448   libthai-data libthai0 libtheora0 libtiff5 libtwolame0 libudfread0 libunwind8
+#5 2.448   liburing1 libusb-1.0-0 libusbredirparser1 libv4l-0 libv4lconvert0 libva-drm2
+#5 2.448   libva-x11-2 libva2 libvdeplug2 libvdpau-va-gl1 libvdpau1 libvidstab1.1
+#5 2.448   libvirglrenderer1 libvisual-0.4-0 libvorbis0a libvorbisenc2 libvorbisfile3
+#5 2.448   libvpx6 libvte-2.91-0 libvte-2.91-common libvulkan1 libwavpack1
+#5 2.448   libwayland-client0 libwayland-cursor0 libwayland-egl1 libwayland-server0
+#5 2.448   libwebp6 libwebpmux3 libwrap0 libx11-6 libx11-data libx11-xcb1 libx264-160
+#5 2.448   libx265-192 libxau6 libxcb-dri2-0 libxcb-dri3-0 libxcb-glx0 libxcb-present0
+#5 2.448   libxcb-randr0 libxcb-render0 libxcb-shm0 libxcb-sync1 libxcb-xfixes0 libxcb1
+#5 2.448   libxcomposite1 libxcursor1 libxdamage1 libxdmcp6 libxencall1
+#5 2.448   libxendevicemodel1 libxenevtchn1 libxenforeignmemory1 libxengnttab1
+#5 2.448   libxenhypfs1 libxenmisc4.14 libxenstore3.0 libxentoolcore1 libxentoollog1
+#5 2.448   libxext6 libxfixes3 libxi6 libxinerama1 libxkbcommon0 libxml2 libxmuu1
+#5 2.448   libxrandr2 libxrender1 libxshmfence1 libxtst6 libxv1 libxvidcore4
+#5 2.448   libxxf86vm1 libyajl2 libz3-4 libzmq5 libzvbi-common libzvbi0 mesa-va-drivers
+#5 2.448   mesa-vdpau-drivers mesa-vulkan-drivers ocl-icd-libopencl1 openssl ovmf
+#5 2.448   pocketsphinx-en-us publicsuffix qemu-system-common qemu-system-data
+#5 2.448   qemu-system-gui seabios sensible-utils shared-mime-info systemd systemd-sysv
+#5 2.448   systemd-timesyncd ucf va-driver-all vdpau-driver-all x11-common xauth
+#5 2.448   xdg-user-dirs xkb-data
+#5 2.449 Suggested packages:
+#5 2.449   gvfs i965-va-driver-shaders isoquery libasound2-plugins alsa-utils
+#5 2.449   libbluray-bdj colord cups-common libdv-bin oss-compat libfftw3-bin
+#5 2.449   libfftw3-dev gpm libvisual-0.4-plugins gstreamer1.0-tools jackd2
+#5 2.449   liblcms2-utils opus-tools pciutils pcscd pulseaudio libraw1394-doc
+#5 2.449   librsvg2-bin libsasl2-modules-gssapi-mit | libsasl2-modules-gssapi-heimdal
+#5 2.449   libsasl2-modules-ldap libsasl2-modules-otp libsasl2-modules-sql lm-sensors
+#5 2.449   serdi sordi speex gstreamer1.0-plugins-ugly opencl-icd keychain libpam-ssh
+#5 2.449   monkeysphere ssh-askpass samba vde2 qemu-block-extra debootstrap
+#5 2.449   systemd-container policykit-1 nvidia-vdpau-driver
+#5 2.449   nvidia-tesla-440-vdpau-driver nvidia-tesla-418-vdpau-driver
+#5 2.449   nvidia-legacy-390xx-vdpau-driver nvidia-legacy-340xx-vdpau-driver
+#5 3.624 The following NEW packages will be installed:
+#5 3.624   adwaita-icon-theme alsa-topology-conf alsa-ucm-conf at-spi2-core
+#5 3.624   ca-certificates dbus dbus-user-session dconf-gsettings-backend dconf-service
+#5 3.624   dmsetup fontconfig fontconfig-config fonts-dejavu-core glib-networking
+#5 3.624   glib-networking-common glib-networking-services gsettings-desktop-schemas
+#5 3.624   gstreamer1.0-libav gstreamer1.0-plugins-base gstreamer1.0-plugins-good
+#5 3.625   gstreamer1.0-x gtk-update-icon-cache hicolor-icon-theme i965-va-driver
+#5 3.625   ibverbs-providers intel-media-va-driver ipxe-qemu iso-codes libaa1 libaacs0
+#5 3.625   libaio1 libaom0 libapparmor1 libargon2-1 libasound2 libasound2-data libass9
+#5 3.625   libasyncns0 libatk-bridge2.0-0 libatk1.0-0 libatk1.0-data libatspi2.0-0
+#5 3.625   libavahi-client3 libavahi-common-data libavahi-common3 libavc1394-0
+#5 3.625   libavcodec58 libavfilter7 libavformat58 libavutil56 libbdplus0 libblas3
+#5 3.625   libbluray2 libbrlapi0.8 libbrotli1 libbs2b0 libbsd0 libcaca0 libcacard0
+#5 3.625   libcairo-gobject2 libcairo2 libcap2 libcap2-bin libcapstone4 libcbor0
+#5 3.625   libcdparanoia0 libchromaprint1 libcodec2-0.9 libcolord2 libcryptsetup12
+#5 3.625   libcups2 libdatrie1 libdav1d4 libdaxctl1 libdbus-1-3 libdconf1 libdeflate0
+#5 3.625   libdevmapper1.02.1 libdrm-amdgpu1 libdrm-common libdrm-intel1
+#5 3.625   libdrm-nouveau2 libdrm-radeon1 libdrm2 libdv4 libdw1 libedit2 libelf1
+#5 3.625   libepoxy0 libexecs0 libexpat1 libfdt1 libfftw3-double3 libfido2-1 libflac8
+#5 3.625   libflite1 libfontconfig1 libfreetype6 libfribidi0 libgbm1
+#5 3.625   libgdk-pixbuf-2.0-0 libgdk-pixbuf2.0-bin libgdk-pixbuf2.0-common
+#5 3.625   libgfortran5 libgl1 libgl1-mesa-dri libglapi-mesa libglib2.0-0
+#5 3.625   libglib2.0-data libglvnd0 libglx-mesa0 libglx0 libgme0 libgomp1 libgpm2
+#5 3.625   libgraphite2-3 libgsm1 libgstreamer-plugins-base1.0-0 libgstreamer1.0-0
+#5 3.625   libgtk-3-0 libgtk-3-bin libgtk-3-common libgudev-1.0-0 libharfbuzz0b
+#5 3.625   libibverbs1 libicu67 libiec61883-0 libigdgmm11 libip4tc2 libjack-jackd2-0
+#5 3.625   libjbig0 libjpeg62-turbo libjson-c5 libjson-glib-1.0-0
+#5 3.625   libjson-glib-1.0-common libkmod2 liblapack3 liblcms2-2 liblilv-0-0 libllvm11
+#5 3.625   libmd0 libmfx1 libmp3lame0 libmpg123-0 libmysofa1 libncurses6 libncursesw6
+#5 3.625   libndctl6 libnl-3-200 libnl-route-3-200 libnorm1 libnspr4 libnss-systemd
+#5 3.625   libnss3 libnuma1 libogg0 libopenjp2-7 libopenmpt0 libopus0 liborc-0.4-0
+#5 3.625   libpam-cap libpam-systemd libpango-1.0-0 libpangocairo-1.0-0
+#5 3.625   libpangoft2-1.0-0 libpciaccess0 libpcsclite1 libpgm-5.3-0 libpixman-1-0
+#5 3.625   libpmem1 libpng16-16 libpocketsphinx3 libpostproc55 libproxy1v5 libpsl5
+#5 3.625   libpulse0 libquadmath0 librabbitmq4 libraw1394-11 librdmacm1 librest-0.7-0
+#5 3.625   librsvg2-2 librsvg2-common librubberband2 libsamplerate0 libsasl2-2
+#5 3.625   libsasl2-modules libsasl2-modules-db libsensors-config libsensors5
+#5 3.625   libserd-0-0 libshine3 libshout3 libslang2 libslirp0 libsnappy1v5 libsndfile1
+#5 3.625   libsodium23 libsord-0-0 libsoup-gnome2.4-1 libsoup2.4-1 libsoxr0 libspeex1
+#5 3.625   libsphinxbase3 libspice-server1 libsqlite3-0 libsratom-0-0 libsrt1.4-gnutls
+#5 3.625   libssh-gcrypt-4 libswresample3 libswscale5 libtag1v5 libtag1v5-vanilla
+#5 3.625   libthai-data libthai0 libtheora0 libtiff5 libtwolame0 libudfread0 libunwind8
+#5 3.625   liburing1 libusb-1.0-0 libusbredirparser1 libv4l-0 libv4lconvert0 libva-drm2
+#5 3.625   libva-x11-2 libva2 libvdeplug2 libvdpau-va-gl1 libvdpau1 libvidstab1.1
+#5 3.625   libvirglrenderer1 libvisual-0.4-0 libvorbis0a libvorbisenc2 libvorbisfile3
+#5 3.625   libvpx6 libvte-2.91-0 libvte-2.91-common libvulkan1 libwavpack1
+#5 3.625   libwayland-client0 libwayland-cursor0 libwayland-egl1 libwayland-server0
+#5 3.625   libwebp6 libwebpmux3 libwrap0 libx11-6 libx11-data libx11-xcb1 libx264-160
+#5 3.625   libx265-192 libxau6 libxcb-dri2-0 libxcb-dri3-0 libxcb-glx0 libxcb-present0
+#5 3.625   libxcb-randr0 libxcb-render0 libxcb-shm0 libxcb-sync1 libxcb-xfixes0 libxcb1
+#5 3.625   libxcomposite1 libxcursor1 libxdamage1 libxdmcp6 libxencall1
+#5 3.625   libxendevicemodel1 libxenevtchn1 libxenforeignmemory1 libxengnttab1
+#5 3.625   libxenhypfs1 libxenmisc4.14 libxenstore3.0 libxentoolcore1 libxentoollog1
+#5 3.625   libxext6 libxfixes3 libxi6 libxinerama1 libxkbcommon0 libxml2 libxmuu1
+#5 3.625   libxrandr2 libxrender1 libxshmfence1 libxtst6 libxv1 libxvidcore4
+#5 3.625   libxxf86vm1 libyajl2 libz3-4 libzmq5 libzvbi-common libzvbi0 mesa-va-drivers
+#5 3.625   mesa-vdpau-drivers mesa-vulkan-drivers ocl-icd-libopencl1 openssh-client
+#5 3.625   openssl ovmf pocketsphinx-en-us publicsuffix qemu-system-common
+#5 3.625   qemu-system-data qemu-system-gui qemu-system-x86 qemu-utils seabios
+#5 3.625   sensible-utils shared-mime-info systemd systemd-sysv systemd-timesyncd ucf
+#5 3.625   va-driver-all vdpau-driver-all wget x11-common xauth xdg-user-dirs xkb-data
+#5 3.656 0 upgraded, 326 newly installed, 0 to remove and 0 not upgraded.
+#5 3.656 Need to get 222 MB of archives.
+#5 3.656 After this operation, 751 MB of additional disk space will be used.
+#5 3.656 Get:1 http://deb.debian.org/debian bullseye/main amd64 libapparmor1 amd64 2.13.6-10 [99.3 kB]
+#5 3.663 Err:2 http://deb.debian.org/debian-security bullseye-security/main amd64 libcap2 amd64 1:2.44-1+deb11u1
+#5 3.663   404  Not Found [IP: 146.75.38.132 80]
+#5 3.667 Get:3 http://deb.debian.org/debian bullseye/main amd64 libargon2-1 amd64 0~20171227-0.2 [19.6 kB]
+#5 3.672 Get:4 http://deb.debian.org/debian bullseye/main amd64 dmsetup amd64 2:1.02.175-2.1 [92.1 kB]
+#5 3.685 Get:5 http://deb.debian.org/debian bullseye/main amd64 libdevmapper1.02.1 amd64 2:1.02.175-2.1 [143 kB]
+#5 3.694 Get:6 http://deb.debian.org/debian bullseye/main amd64 libjson-c5 amd64 0.15-2+deb11u1 [42.9 kB]
+#5 3.703 Get:7 http://deb.debian.org/debian bullseye/main amd64 libcryptsetup12 amd64 2:2.3.7-1+deb11u1 [248 kB]
+#5 3.710 Get:8 http://deb.debian.org/debian bullseye/main amd64 libip4tc2 amd64 1.8.7-1 [34.6 kB]
+#5 3.714 Get:9 http://deb.debian.org/debian bullseye/main amd64 libkmod2 amd64 28-1 [55.6 kB]
+#5 3.730 Err:10 http://deb.debian.org/debian-security bullseye-security/main amd64 systemd amd64 247.3-7+deb11u8
+#5 3.730   404  Not Found [IP: 146.75.38.132 80]
+#5 3.737 Err:11 http://deb.debian.org/debian-security bullseye-security/main amd64 systemd-sysv amd64 247.3-7+deb11u8
+#5 3.737   404  Not Found [IP: 146.75.38.132 80]
+#5 3.743 Get:12 http://deb.debian.org/debian bullseye/main amd64 libdbus-1-3 amd64 1.12.28-0+deb11u1 [223 kB]
+#5 3.758 Err:13 http://deb.debian.org/debian-security bullseye-security/main amd64 libexpat1 amd64 2.2.10-2+deb11u7
+#5 3.758   404  Not Found [IP: 146.75.38.132 80]
+#5 3.766 Get:14 http://deb.debian.org/debian bullseye/main amd64 dbus amd64 1.12.28-0+deb11u1 [244 kB]
+#5 3.779 Get:15 http://deb.debian.org/debian bullseye/main amd64 sensible-utils all 0.0.14 [14.8 kB]
+#5 3.789 Err:16 http://deb.debian.org/debian-security bullseye-security/main amd64 openssl amd64 1.1.1w-0+deb11u8
+#5 3.789   404  Not Found [IP: 146.75.38.132 80]
+#5 3.803 Err:17 http://deb.debian.org/debian-security bullseye-security/main amd64 ca-certificates all 20250419~deb12u1~deb11u1
+#5 3.803   404  Not Found [IP: 146.75.38.132 80]
+#5 3.897 Err:18 http://deb.debian.org/debian-security bullseye-security/main amd64 libnss-systemd amd64 247.3-7+deb11u8
+#5 3.897   404  Not Found [IP: 146.75.38.132 80]
+#5 3.909 Err:19 http://deb.debian.org/debian-security bullseye-security/main amd64 libpam-systemd amd64 247.3-7+deb11u8
+#5 3.909   404  Not Found [IP: 146.75.38.132 80]
+#5 3.914 Get:20 http://deb.debian.org/debian bullseye/main amd64 libmd0 amd64 1.0.3-3 [28.0 kB]
+#5 3.937 Get:21 http://deb.debian.org/debian bullseye/main amd64 libbsd0 amd64 0.11.3-1+deb11u1 [108 kB]
+#5 3.941 Get:22 http://deb.debian.org/debian bullseye/main amd64 libedit2 amd64 3.1-20191231-2+b1 [96.7 kB]
+#5 3.943 Get:23 http://deb.debian.org/debian bullseye/main amd64 libcbor0 amd64 0.5.0+dfsg-2 [24.0 kB]
+#5 3.946 Get:24 http://deb.debian.org/debian bullseye/main amd64 libfido2-1 amd64 1.6.0-2 [53.3 kB]
+#5 3.955 Err:25 http://deb.debian.org/debian-security bullseye-security/main amd64 openssh-client amd64 1:8.4p1-5+deb11u7
+#5 3.955   404  Not Found [IP: 146.75.38.132 80]
+#5 4.046 Err:26 http://deb.debian.org/debian-security bullseye-security/main amd64 systemd-timesyncd amd64 247.3-7+deb11u8
+#5 4.046   404  Not Found [IP: 146.75.38.132 80]
+#5 4.055 Err:27 http://deb.debian.org/debian-security bullseye-security/main amd64 ucf all 3.0043+deb11u2
+#5 4.055   404  Not Found [IP: 146.75.38.132 80]
+#5 4.057 Get:28 http://deb.debian.org/debian bullseye/main amd64 libpsl5 amd64 0.21.0-1.2 [57.3 kB]
+#5 4.061 Err:29 http://deb.debian.org/debian-security bullseye-security/main amd64 wget amd64 1.21-1+deb11u2
+#5 4.061   404  Not Found [IP: 146.75.38.132 80]
+#5 4.064 Get:30 http://deb.debian.org/debian bullseye/main amd64 hicolor-icon-theme all 0.17-2 [11.4 kB]
+#5 4.067 Err:31 http://deb.debian.org/debian-security bullseye-security/main amd64 libgdk-pixbuf2.0-common all 2.42.2+dfsg-1+deb11u5
+#5 4.067   404  Not Found [IP: 146.75.38.132 80]
+#5 4.078 Err:32 http://deb.debian.org/debian-security bullseye-security/main amd64 libglib2.0-0 amd64 2.66.8-1+deb11u8
+#5 4.078   404  Not Found [IP: 146.75.38.132 80]
+#5 4.082 Err:33 http://deb.debian.org/debian-security bullseye-security/main amd64 libicu67 amd64 67.1-7+deb11u1
+#5 4.082   404  Not Found [IP: 146.75.38.132 80]
+#5 4.130 Err:34 http://deb.debian.org/debian-security bullseye-security/main amd64 libxml2 amd64 2.9.10+dfsg-6.7+deb11u10
+#5 4.130   404  Not Found [IP: 146.75.38.132 80]
+#5 4.137 Get:35 http://deb.debian.org/debian bullseye/main amd64 shared-mime-info amd64 2.0-1 [701 kB]
+#5 4.148 Get:36 http://deb.debian.org/debian bullseye/main amd64 libjpeg62-turbo amd64 1:2.0.6-4 [151 kB]
+#5 4.153 Err:37 http://deb.debian.org/debian-security bullseye-security/main amd64 libpng16-16 amd64 1.6.37-3+deb11u4
+#5 4.153   404  Not Found [IP: 146.75.38.132 80]
+#5 4.156 Get:38 http://deb.debian.org/debian bullseye/main amd64 libdeflate0 amd64 1.7-1 [53.1 kB]
+#5 4.159 Get:39 http://deb.debian.org/debian bullseye/main amd64 libjbig0 amd64 2.1-3.1+b2 [31.0 kB]
+#5 4.162 Get:40 http://deb.debian.org/debian bullseye/main amd64 libwebp6 amd64 0.6.1-2.1+deb11u2 [259 kB]
+#5 4.189 Err:41 http://deb.debian.org/debian-security bullseye-security/main amd64 libtiff5 amd64 4.2.0-1+deb11u8
+#5 4.189   404  Not Found [IP: 146.75.38.132 80]
+#5 4.193 Err:42 http://deb.debian.org/debian-security bullseye-security/main amd64 libgdk-pixbuf-2.0-0 amd64 2.42.2+dfsg-1+deb11u5
+#5 4.193   404  Not Found [IP: 146.75.38.132 80]
+#5 4.196 Get:43 http://deb.debian.org/debian bullseye/main amd64 gtk-update-icon-cache amd64 3.24.24-4+deb11u4 [88.4 kB]
+#5 4.200 Get:44 http://deb.debian.org/debian bullseye/main amd64 adwaita-icon-theme all 3.38.0-1 [10.9 MB]
+#5 4.261 Get:45 http://deb.debian.org/debian bullseye/main amd64 alsa-topology-conf all 1.2.4-1 [12.8 kB]
+#5 4.261 Err:46 http://deb.debian.org/debian-security bullseye-security/main amd64 libasound2-data all 1.2.4-1.1+deb11u1
+#5 4.261   404  Not Found [IP: 146.75.38.132 80]
+#5 4.261 Err:47 http://deb.debian.org/debian-security bullseye-security/main amd64 libasound2 amd64 1.2.4-1.1+deb11u1
+#5 4.261   404  Not Found [IP: 146.75.38.132 80]
+#5 4.261 Get:48 http://deb.debian.org/debian bullseye/main amd64 alsa-ucm-conf all 1.2.4-2 [28.1 kB]
+#5 4.262 Get:49 http://deb.debian.org/debian bullseye/main amd64 libxau6 amd64 1:1.0.9-1 [19.7 kB]
+#5 4.265 Get:50 http://deb.debian.org/debian bullseye/main amd64 libxdmcp6 amd64 1:1.1.2-3 [26.3 kB]
+#5 4.268 Get:51 http://deb.debian.org/debian bullseye/main amd64 libxcb1 amd64 1.14-3 [140 kB]
+#5 4.270 Get:52 http://deb.debian.org/debian bullseye/main amd64 libx11-data all 2:1.7.2-1+deb11u2 [311 kB]
+#5 4.273 Get:53 http://deb.debian.org/debian bullseye/main amd64 libx11-6 amd64 2:1.7.2-1+deb11u2 [772 kB]
+#5 4.282 Get:54 http://deb.debian.org/debian bullseye/main amd64 libatspi2.0-0 amd64 2.38.0-4+deb11u1 [72.4 kB]
+#5 4.284 Get:55 http://deb.debian.org/debian bullseye/main amd64 libxext6 amd64 2:1.3.3-1.1 [52.7 kB]
+#5 4.286 Get:56 http://deb.debian.org/debian bullseye/main amd64 libxi6 amd64 2:1.7.10-1 [83.4 kB]
+#5 4.293 Get:57 http://deb.debian.org/debian bullseye/main amd64 x11-common all 1:7.7+22 [252 kB]
+#5 4.295 Get:58 http://deb.debian.org/debian bullseye/main amd64 libxtst6 amd64 2:1.2.3-1 [27.8 kB]
+#5 4.297 Get:59 http://deb.debian.org/debian bullseye/main amd64 at-spi2-core amd64 2.38.0-4+deb11u1 [72.5 kB]
+#5 4.300 Get:60 http://deb.debian.org/debian bullseye/main amd64 dbus-user-session amd64 1.12.28-0+deb11u1 [100 kB]
+#5 4.301 Get:61 http://deb.debian.org/debian bullseye/main amd64 libdconf1 amd64 0.38.0-2 [43.5 kB]
+#5 4.303 Get:62 http://deb.debian.org/debian bullseye/main amd64 dconf-service amd64 0.38.0-2 [37.4 kB]
+#5 4.305 Get:63 http://deb.debian.org/debian bullseye/main amd64 dconf-gsettings-backend amd64 0.38.0-2 [30.6 kB]
+#5 4.308 Get:64 http://deb.debian.org/debian bullseye/main amd64 libbrotli1 amd64 1.0.9-2+b2 [279 kB]
+#5 4.313 Err:65 http://deb.debian.org/debian-security bullseye-security/main amd64 libfreetype6 amd64 2.10.4+dfsg-1+deb11u2
+#5 4.313   404  Not Found [IP: 146.75.38.132 80]
+#5 4.316 Get:66 http://deb.debian.org/debian bullseye/main amd64 fonts-dejavu-core all 2.37-2 [1069 kB]
+#5 4.323 Get:67 http://deb.debian.org/debian bullseye/main amd64 fontconfig-config all 2.13.1-4.2 [281 kB]
+#5 4.324 Get:68 http://deb.debian.org/debian bullseye/main amd64 libfontconfig1 amd64 2.13.1-4.2 [347 kB]
+#5 4.329 Get:69 http://deb.debian.org/debian bullseye/main amd64 fontconfig amd64 2.13.1-4.2 [417 kB]
+#5 4.332 Get:70 http://deb.debian.org/debian bullseye/main amd64 libproxy1v5 amd64 0.4.17-1 [59.5 kB]
+#5 4.333 Get:71 http://deb.debian.org/debian bullseye/main amd64 glib-networking-common all 2.66.0-2 [68.1 kB]
+#5 4.335 Get:72 http://deb.debian.org/debian bullseye/main amd64 glib-networking-services amd64 2.66.0-2 [17.5 kB]
+#5 4.337 Get:73 http://deb.debian.org/debian bullseye/main amd64 gsettings-desktop-schemas all 3.38.0-2 [588 kB]
+#5 4.340 Get:74 http://deb.debian.org/debian bullseye/main amd64 glib-networking amd64 2.66.0-2 [67.6 kB]
+#5 4.349 Err:75 http://deb.debian.org/debian-security bullseye-security/main amd64 libaom0 amd64 1.0.0.errata1-3+deb11u2
+#5 4.349   404  Not Found [IP: 146.75.38.132 80]
+#5 4.351 Get:76 http://deb.debian.org/debian bullseye/main amd64 libdrm-common all 2.4.104-1 [14.9 kB]
+#5 4.353 Get:77 http://deb.debian.org/debian bullseye/main amd64 libdrm2 amd64 2.4.104-1 [41.5 kB]
+#5 4.355 Get:78 http://deb.debian.org/debian bullseye/main amd64 libva2 amd64 2.10.0-1 [68.7 kB]
+#5 4.359 Get:79 http://deb.debian.org/debian bullseye/main amd64 libmfx1 amd64 21.1.0-1 [3289 kB]
+#5 4.381 Get:80 http://deb.debian.org/debian bullseye/main amd64 libva-drm2 amd64 2.10.0-1 [19.0 kB]
+#5 4.381 Get:81 http://deb.debian.org/debian bullseye/main amd64 libxfixes3 amd64 1:5.0.3-2 [22.1 kB]
+#5 4.382 Get:82 http://deb.debian.org/debian bullseye/main amd64 libva-x11-2 amd64 2.10.0-1 [24.0 kB]
+#5 4.382 Get:83 http://deb.debian.org/debian bullseye/main amd64 libvdpau1 amd64 1.4-3 [29.4 kB]
+#5 4.384 Get:84 http://deb.debian.org/debian bullseye/main amd64 ocl-icd-libopencl1 amd64 2.2.14-2 [42.5 kB]
+#5 4.472 Err:85 http://deb.debian.org/debian-security bullseye-security/main amd64 libavutil56 amd64 7:4.3.9-0+deb11u2
+#5 4.472   404  Not Found [IP: 146.75.38.132 80]
+#5 4.475 Get:86 http://deb.debian.org/debian bullseye/main amd64 libpixman-1-0 amd64 0.40.0-1.1~deb11u1 [543 kB]
+#5 4.479 Get:87 http://deb.debian.org/debian bullseye/main amd64 libxcb-render0 amd64 1.14-3 [111 kB]
+#5 4.482 Get:88 http://deb.debian.org/debian bullseye/main amd64 libxcb-shm0 amd64 1.14-3 [101 kB]
+#5 4.484 Get:89 http://deb.debian.org/debian bullseye/main amd64 libxrender1 amd64 1:0.9.10-1 [33.0 kB]
+#5 4.491 Get:90 http://deb.debian.org/debian bullseye/main amd64 libcairo2 amd64 1.16.0-5 [694 kB]
+#5 4.498 Get:91 http://deb.debian.org/debian bullseye/main amd64 libcodec2-0.9 amd64 0.9.2-4 [7890 kB]
+#5 4.549 Get:92 http://deb.debian.org/debian bullseye/main amd64 libdav1d4 amd64 0.7.1-3+deb11u1 [331 kB]
+#5 4.550 Get:93 http://deb.debian.org/debian bullseye/main amd64 libgsm1 amd64 1.0.18-2 [27.7 kB]
+#5 4.551 Get:94 http://deb.debian.org/debian bullseye/main amd64 libmp3lame0 amd64 3.100-3 [364 kB]
+#5 4.553 Err:95 http://deb.debian.org/debian-security bullseye-security/main amd64 libopenjp2-7 amd64 2.4.0-3+deb11u3
+#5 4.553   404  Not Found [IP: 146.75.38.132 80]
+#5 4.553 Get:96 http://deb.debian.org/debian bullseye/main amd64 libopus0 amd64 1.3.1-0.1 [190 kB]
+#5 4.554 Get:97 http://deb.debian.org/debian bullseye/main amd64 libcairo-gobject2 amd64 1.16.0-5 [125 kB]
+#5 4.556 Get:98 http://deb.debian.org/debian bullseye/main amd64 libfribidi0 amd64 1.0.8-2+deb11u1 [64.9 kB]
+#5 4.558 Get:99 http://deb.debian.org/debian bullseye/main amd64 libgraphite2-3 amd64 1.3.14-1 [81.2 kB]
+#5 4.565 Get:100 http://deb.debian.org/debian bullseye/main amd64 libharfbuzz0b amd64 2.7.4-1 [1471 kB]
+#5 4.579 Get:101 http://deb.debian.org/debian bullseye/main amd64 libthai-data all 0.1.28-3 [170 kB]
+#5 4.583 Get:102 http://deb.debian.org/debian bullseye/main amd64 libdatrie1 amd64 0.2.13-1 [42.7 kB]
+#5 4.587 Get:103 http://deb.debian.org/debian bullseye/main amd64 libthai0 amd64 0.1.28-3 [54.2 kB]
+#5 4.590 Get:104 http://deb.debian.org/debian bullseye/main amd64 libpango-1.0-0 amd64 1.46.2-3 [191 kB]
+#5 4.596 Get:105 http://deb.debian.org/debian bullseye/main amd64 libpangoft2-1.0-0 amd64 1.46.2-3 [62.2 kB]
+#5 4.599 Get:106 http://deb.debian.org/debian bullseye/main amd64 libpangocairo-1.0-0 amd64 1.46.2-3 [50.6 kB]
+#5 4.602 Get:107 http://deb.debian.org/debian bullseye/main amd64 librsvg2-2 amd64 2.50.3+dfsg-1+deb11u1 [2462 kB]
+#5 4.617 Get:108 http://deb.debian.org/debian bullseye/main amd64 libshine3 amd64 3.1.1-2 [23.6 kB]
+#5 4.617 Get:109 http://deb.debian.org/debian bullseye/main amd64 libsnappy1v5 amd64 1.1.8-1 [17.9 kB]
+#5 4.617 Get:110 http://deb.debian.org/debian bullseye/main amd64 libspeex1 amd64 1.2~rc1.2-1.1 [55.4 kB]
+#5 4.618 Get:111 http://deb.debian.org/debian bullseye/main amd64 libgomp1 amd64 10.2.1-6 [99.9 kB]
+#5 4.620 Get:112 http://deb.debian.org/debian bullseye/main amd64 libsoxr0 amd64 0.1.3-4 [77.8 kB]
+#5 4.710 Err:113 http://deb.debian.org/debian-security bullseye-security/main amd64 libswresample3 amd64 7:4.3.9-0+deb11u2
+#5 4.710   404  Not Found [IP: 146.75.38.132 80]
+#5 4.714 Get:114 http://deb.debian.org/debian bullseye/main amd64 libogg0 amd64 1.3.4-0.1 [27.3 kB]
+#5 4.731 Get:115 http://deb.debian.org/debian bullseye/main amd64 libtheora0 amd64 1.1.1+dfsg.1-15 [169 kB]
+#5 4.737 Get:116 http://deb.debian.org/debian bullseye/main amd64 libtwolame0 amd64 0.4.0-2 [51.1 kB]
+#5 4.743 Get:117 http://deb.debian.org/debian bullseye/main amd64 libvorbis0a amd64 1.3.7-1 [93.0 kB]
+#5 4.748 Get:118 http://deb.debian.org/debian bullseye/main amd64 libvorbisenc2 amd64 1.3.7-1 [80.6 kB]
+#5 4.836 Err:119 http://deb.debian.org/debian-security bullseye-security/main amd64 libvpx6 amd64 1.9.0-1+deb11u5
+#5 4.836   404  Not Found [IP: 146.75.38.132 80]
+#5 4.839 Get:120 http://deb.debian.org/debian bullseye/main amd64 libwavpack1 amd64 5.4.0-1 [87.8 kB]
+#5 4.842 Get:121 http://deb.debian.org/debian bullseye/main amd64 libwebpmux3 amd64 0.6.1-2.1+deb11u2 [97.7 kB]
+#5 4.846 Get:122 http://deb.debian.org/debian bullseye/main amd64 libx264-160 amd64 2:0.160.3011+gitcde9a93-2.1 [539 kB]
+#5 4.850 Get:123 http://deb.debian.org/debian bullseye/main amd64 libnuma1 amd64 2.0.12-1+b1 [26.3 kB]
+#5 4.852 Get:124 http://deb.debian.org/debian bullseye/main amd64 libx265-192 amd64 3.4-2 [1095 kB]
+#5 4.873 Get:125 http://deb.debian.org/debian bullseye/main amd64 libxvidcore4 amd64 2:1.3.7-1 [242 kB]
+#5 4.965 Err:126 http://deb.debian.org/debian-security bullseye-security/main amd64 libzvbi-common all 0.2.35-18+deb11u1
+#5 4.965   404  Not Found [IP: 146.75.38.132 80]
+#5 5.049 Err:127 http://deb.debian.org/debian-security bullseye-security/main amd64 libzvbi0 amd64 0.2.35-18+deb11u1
+#5 5.049   404  Not Found [IP: 146.75.38.132 80]
+#5 5.136 Err:128 http://deb.debian.org/debian-security bullseye-security/main amd64 libavcodec58 amd64 7:4.3.9-0+deb11u2
+#5 5.136   404  Not Found [IP: 146.75.38.132 80]
+#5 5.138 Get:129 http://deb.debian.org/debian bullseye/main amd64 libass9 amd64 1:0.15.0-2 [100.0 kB]
+#5 5.144 Get:130 http://deb.debian.org/debian bullseye/main amd64 libudfread0 amd64 1.1.1-1 [16.4 kB]
+#5 5.145 Get:131 http://deb.debian.org/debian bullseye/main amd64 libbluray2 amd64 1:1.2.1-4+deb11u2 [139 kB]
+#5 5.148 Get:132 http://deb.debian.org/debian bullseye/main amd64 libchromaprint1 amd64 1.5.0-2 [40.8 kB]
+#5 5.150 Get:133 http://deb.debian.org/debian bullseye/main amd64 libgme0 amd64 0.6.3-2 [128 kB]
+#5 5.239 Err:134 http://deb.debian.org/debian-security bullseye-security/main amd64 libmpg123-0 amd64 1.26.4-1+deb11u1
+#5 5.239   404  Not Found [IP: 146.75.38.132 80]
+#5 5.241 Get:135 http://deb.debian.org/debian bullseye/main amd64 libvorbisfile3 amd64 1.3.7-1 [26.1 kB]
+#5 5.249 Get:136 http://deb.debian.org/debian bullseye/main amd64 libopenmpt0 amd64 0.4.11-1 [616 kB]
+#5 5.356 Err:137 http://deb.debian.org/debian-security bullseye-security/main amd64 librabbitmq4 amd64 0.10.0-1+deb11u3
+#5 5.356   404  Not Found [IP: 146.75.38.132 80]
+#5 5.365 Get:138 http://deb.debian.org/debian bullseye/main amd64 libsrt1.4-gnutls amd64 1.4.2-1.3 [271 kB]
+#5 5.467 Err:139 http://deb.debian.org/debian-security bullseye-security/main amd64 libssh-gcrypt-4 amd64 0.9.8-0+deb11u2
+#5 5.467   404  Not Found [IP: 146.75.38.132 80]
+#5 5.471 Get:140 http://deb.debian.org/debian bullseye/main amd64 libnorm1 amd64 1.5.9+dfsg-2 [221 kB]
+#5 5.475 Get:141 http://deb.debian.org/debian bullseye/main amd64 libpgm-5.3-0 amd64 5.3.128~dfsg-2 [161 kB]
+#5 5.497 Err:142 http://deb.debian.org/debian-security bullseye-security/main amd64 libsodium23 amd64 1.0.18-1+deb11u1
+#5 5.497   404  Not Found [IP: 146.75.38.132 80]
+#5 5.500 Get:143 http://deb.debian.org/debian bullseye/main amd64 libzmq5 amd64 4.3.4-1+deb11u1 [275 kB]
+#5 5.589 Err:144 http://deb.debian.org/debian-security bullseye-security/main amd64 libavformat58 amd64 7:4.3.9-0+deb11u2
+#5 5.589   404  Not Found [IP: 146.75.38.132 80]
+#5 5.591 Get:145 http://deb.debian.org/debian bullseye/main amd64 libbs2b0 amd64 3.1.0+dfsg-2.2+b1 [12.2 kB]
+#5 5.594 Get:146 http://deb.debian.org/debian bullseye/main amd64 libflite1 amd64 2.2-2 [12.8 MB]
+#5 5.680 Get:147 http://deb.debian.org/debian bullseye/main amd64 libserd-0-0 amd64 0.30.10-2 [46.0 kB]
+#5 5.680 Get:148 http://deb.debian.org/debian bullseye/main amd64 libsord-0-0 amd64 0.16.8-2 [24.2 kB]
+#5 5.680 Get:149 http://deb.debian.org/debian bullseye/main amd64 libsratom-0-0 amd64 0.6.8-1 [17.9 kB]
+#5 5.680 Get:150 http://deb.debian.org/debian bullseye/main amd64 liblilv-0-0 amd64 0.24.12-2 [49.2 kB]
+#5 5.681 Get:151 http://deb.debian.org/debian bullseye/main amd64 libmysofa1 amd64 1.2~dfsg0-1 [1157 kB]
+#5 5.694 Get:152 http://deb.debian.org/debian bullseye/main amd64 libblas3 amd64 3.9.0-3+deb11u1 [153 kB]
+#5 5.708 Get:153 http://deb.debian.org/debian bullseye/main amd64 libquadmath0 amd64 10.2.1-6 [145 kB]
+#5 5.714 Get:154 http://deb.debian.org/debian bullseye/main amd64 libgfortran5 amd64 10.2.1-6 [727 kB]
+#5 5.728 Get:155 http://deb.debian.org/debian bullseye/main amd64 liblapack3 amd64 3.9.0-3+deb11u1 [2166 kB]
+#5 5.741 Get:156 http://deb.debian.org/debian bullseye/main amd64 libasyncns0 amd64 0.8-6+b2 [12.9 kB]
+#5 5.741 Get:157 http://deb.debian.org/debian bullseye/main amd64 libflac8 amd64 1.3.3-2+deb11u2 [112 kB]
+#5 5.856 Err:158 http://deb.debian.org/debian-security bullseye-security/main amd64 libsndfile1 amd64 1.0.31-2+deb11u2
+#5 5.856   404  Not Found [IP: 146.75.38.132 80]
+#5 5.858 Get:159 http://deb.debian.org/debian bullseye/main amd64 libwrap0 amd64 7.6.q-31 [59.0 kB]
+#5 5.862 Get:160 http://deb.debian.org/debian bullseye/main amd64 libpulse0 amd64 14.2-2 [285 kB]
+#5 5.872 Get:161 http://deb.debian.org/debian bullseye/main amd64 libsphinxbase3 amd64 0.8+5prealpha+1-12 [120 kB]
+#5 5.877 Get:162 http://deb.debian.org/debian bullseye/main amd64 libpocketsphinx3 amd64 0.8+5prealpha+1-13 [124 kB]
+#5 6.008 Err:163 http://deb.debian.org/debian-security bullseye-security/main amd64 libpostproc55 amd64 7:4.3.9-0+deb11u2
+#5 6.008   404  Not Found [IP: 146.75.38.132 80]
+#5 6.013 Get:164 http://deb.debian.org/debian bullseye/main amd64 libfftw3-double3 amd64 3.3.8-2 [733 kB]
+#5 6.028 Get:165 http://deb.debian.org/debian bullseye/main amd64 libsamplerate0 amd64 0.2.1+ds0-1 [954 kB]
+#5 6.035 Get:166 http://deb.debian.org/debian bullseye/main amd64 librubberband2 amd64 1.9.0-1 [86.0 kB]
+#5 6.128 Err:167 http://deb.debian.org/debian-security bullseye-security/main amd64 libswscale5 amd64 7:4.3.9-0+deb11u2
+#5 6.128   404  Not Found [IP: 146.75.38.132 80]
+#5 6.131 Get:168 http://deb.debian.org/debian bullseye/main amd64 libvidstab1.1 amd64 1.1.0-2+b1 [37.8 kB]
+#5 6.216 Err:169 http://deb.debian.org/debian-security bullseye-security/main amd64 libavfilter7 amd64 7:4.3.9-0+deb11u2
+#5 6.216   404  Not Found [IP: 146.75.38.132 80]
+#5 6.227 Get:170 http://deb.debian.org/debian bullseye/main amd64 libelf1 amd64 0.183-1 [165 kB]
+#5 6.237 Get:171 http://deb.debian.org/debian bullseye/main amd64 libdw1 amd64 0.183-1 [234 kB]
+#5 6.240 Get:172 http://deb.debian.org/debian bullseye/main amd64 libunwind8 amd64 1.3.2-2 [54.5 kB]
+#5 6.243 Err:173 http://deb.debian.org/debian-security bullseye-security/main amd64 libcap2-bin amd64 1:2.44-1+deb11u1
+#5 6.243   404  Not Found [IP: 146.75.38.132 80]
+#5 6.247 Err:174 http://deb.debian.org/debian-security bullseye-security/main amd64 libgstreamer1.0-0 amd64 1.18.4-2.1+deb11u1
+#5 6.247   404  Not Found [IP: 146.75.38.132 80]
+#5 6.254 Get:175 http://deb.debian.org/debian bullseye/main amd64 liborc-0.4-0 amd64 1:0.4.32-1 [192 kB]
+#5 6.268 Get:176 http://deb.debian.org/debian bullseye/main amd64 iso-codes all 4.6.0-1 [2824 kB]
+#5 6.375 Err:177 http://deb.debian.org/debian-security bullseye-security/main amd64 libgstreamer-plugins-base1.0-0 amd64 1.18.4-2+deb11u5
+#5 6.375   404  Not Found [IP: 146.75.38.132 80]
+#5 6.385 Get:178 http://deb.debian.org/debian bullseye/main amd64 gstreamer1.0-libav amd64 1.18.4-3 [214 kB]
+#5 6.395 Get:179 http://deb.debian.org/debian bullseye/main amd64 libcdparanoia0 amd64 3.10.2+debian-13.1 [48.6 kB]
+#5 6.400 Get:180 http://deb.debian.org/debian bullseye/main amd64 libvisual-0.4-0 amd64 0.4.0-17 [134 kB]
+#5 6.488 Err:181 http://deb.debian.org/debian-security bullseye-security/main amd64 gstreamer1.0-plugins-base amd64 1.18.4-2+deb11u5
+#5 6.488   404  Not Found [IP: 146.75.38.132 80]
+#5 6.493 Get:182 http://deb.debian.org/debian bullseye/main amd64 libgpm2 amd64 1.20.7-8 [35.6 kB]
+#5 6.498 Get:183 http://deb.debian.org/debian bullseye/main amd64 libncurses6 amd64 6.2+20201114-2+deb11u2 [102 kB]
+#5 6.506 Get:184 http://deb.debian.org/debian bullseye/main amd64 libslang2 amd64 2.3.2-5 [509 kB]
+#5 6.510 Get:185 http://deb.debian.org/debian bullseye/main amd64 libaa1 amd64 1.4p5-48 [55.5 kB]
+#5 6.513 Get:186 http://deb.debian.org/debian bullseye/main amd64 libraw1394-11 amd64 2.1.2-2 [41.1 kB]
+#5 6.516 Get:187 http://deb.debian.org/debian bullseye/main amd64 libavc1394-0 amd64 0.5.4-5 [19.9 kB]
+#5 6.522 Get:188 http://deb.debian.org/debian bullseye/main amd64 libncursesw6 amd64 6.2+20201114-2+deb11u2 [132 kB]
+#5 6.614 Err:189 http://deb.debian.org/debian-security bullseye-security/main amd64 libcaca0 amd64 0.99.beta19-2.2+deb11u1
+#5 6.614   404  Not Found [IP: 146.75.38.132 80]
+#5 6.618 Get:190 http://deb.debian.org/debian bullseye/main amd64 libdv4 amd64 1.0.0-13 [74.8 kB]
+#5 6.624 Get:191 http://deb.debian.org/debian bullseye/main amd64 libgudev-1.0-0 amd64 234-1 [14.7 kB]
+#5 6.627 Get:192 http://deb.debian.org/debian bullseye/main amd64 libiec61883-0 amd64 1.2.0-4 [31.4 kB]
+#5 6.631 Get:193 http://deb.debian.org/debian bullseye/main amd64 libjack-jackd2-0 amd64 1.9.17~dfsg-1 [289 kB]
+#5 6.634 Get:194 http://deb.debian.org/debian bullseye/main amd64 libshout3 amd64 2.4.5-1+b1 [56.7 kB]
+#5 6.638 Err:195 http://deb.debian.org/debian-security bullseye-security/main amd64 libsqlite3-0 amd64 3.34.1-3+deb11u1
+#5 6.638   404  Not Found [IP: 146.75.38.132 80]
+#5 6.727 Err:196 http://deb.debian.org/debian-security bullseye-security/main amd64 libsoup2.4-1 amd64 2.72.0-2+deb11u3
+#5 6.727   404  Not Found [IP: 146.75.38.132 80]
+#5 6.897 Err:197 http://deb.debian.org/debian-security bullseye-security/main amd64 libtag1v5-vanilla amd64 1.11.1+dfsg.1-3+deb11u1
+#5 6.897   404  Not Found [IP: 146.75.38.132 80]
+#5 7.000 Err:198 http://deb.debian.org/debian-security bullseye-security/main amd64 libtag1v5 amd64 1.11.1+dfsg.1-3+deb11u1
+#5 7.000   404  Not Found [IP: 146.75.38.132 80]
+#5 7.005 Get:199 http://deb.debian.org/debian bullseye/main amd64 libv4lconvert0 amd64 1.20.0-2 [138 kB]
+#5 7.013 Get:200 http://deb.debian.org/debian bullseye/main amd64 libv4l-0 amd64 1.20.0-2 [105 kB]
+#5 7.015 Get:201 http://deb.debian.org/debian bullseye/main amd64 libxdamage1 amd64 1:1.1.5-2 [15.7 kB]
+#5 7.181 Err:202 http://deb.debian.org/debian-security bullseye-security/main amd64 gstreamer1.0-plugins-good amd64 1.18.4-2+deb11u4
+#5 7.181   404  Not Found [IP: 146.75.38.132 80]
+#5 7.183 Get:203 http://deb.debian.org/debian bullseye/main amd64 libxv1 amd64 2:1.0.11-1 [24.6 kB]
+#5 7.274 Err:204 http://deb.debian.org/debian-security bullseye-security/main amd64 gstreamer1.0-x amd64 1.18.4-2+deb11u5
+#5 7.274   404  Not Found [IP: 146.75.38.132 80]
+#5 7.276 Get:205 http://deb.debian.org/debian bullseye/main amd64 libpciaccess0 amd64 0.16-1 [53.6 kB]
+#5 7.278 Get:206 http://deb.debian.org/debian bullseye/main amd64 libdrm-intel1 amd64 2.4.104-1 [71.8 kB]
+#5 7.280 Get:207 http://deb.debian.org/debian bullseye/main amd64 i965-va-driver amd64 2.4.1+dfsg1-1 [309 kB]
+#5 7.288 Get:208 http://deb.debian.org/debian bullseye/main amd64 libnl-3-200 amd64 3.4.0-1+b1 [63.6 kB]
+#5 7.292 Get:209 http://deb.debian.org/debian bullseye/main amd64 libnl-route-3-200 amd64 3.4.0-1+b1 [161 kB]
+#5 7.296 Get:210 http://deb.debian.org/debian bullseye/main amd64 libibverbs1 amd64 33.2-1 [59.4 kB]
+#5 7.301 Get:211 http://deb.debian.org/debian bullseye/main amd64 ibverbs-providers amd64 33.2-1 [253 kB]
+#5 7.314 Get:212 http://deb.debian.org/debian bullseye/main amd64 libigdgmm11 amd64 20.4.1+ds1-1 [112 kB]
+#5 7.322 Get:213 http://deb.debian.org/debian bullseye/main amd64 intel-media-va-driver amd64 21.1.1+dfsg1-1 [1915 kB]
+#5 7.334 Get:214 http://deb.debian.org/debian bullseye/main amd64 ipxe-qemu all 1.0.0+git-20190125.36a4c85-5.1 [766 kB]
+#5 7.339 Get:215 http://deb.debian.org/debian bullseye/main amd64 libaacs0 amd64 0.9.0-2 [52.4 kB]
+#5 7.341 Get:216 http://deb.debian.org/debian bullseye/main amd64 libaio1 amd64 0.3.112-9 [12.5 kB]
+#5 7.349 Get:217 http://deb.debian.org/debian bullseye/main amd64 libatk1.0-data all 2.36.0-2 [149 kB]
+#5 7.353 Get:218 http://deb.debian.org/debian bullseye/main amd64 libatk1.0-0 amd64 2.36.0-2 [52.2 kB]
+#5 7.357 Get:219 http://deb.debian.org/debian bullseye/main amd64 libatk-bridge2.0-0 amd64 2.38.0-1 [64.6 kB]
+#5 7.458 Err:220 http://deb.debian.org/debian-security bullseye-security/main amd64 libavahi-common-data amd64 0.8-5+deb11u3
+#5 7.458   404  Not Found [IP: 146.75.38.132 80]
+#5 7.550 Err:221 http://deb.debian.org/debian-security bullseye-security/main amd64 libavahi-common3 amd64 0.8-5+deb11u3
+#5 7.550   404  Not Found [IP: 146.75.38.132 80]
+#5 7.638 Err:222 http://deb.debian.org/debian-security bullseye-security/main amd64 libavahi-client3 amd64 0.8-5+deb11u3
+#5 7.638   404  Not Found [IP: 146.75.38.132 80]
+#5 7.641 Get:223 http://deb.debian.org/debian bullseye/main amd64 libbdplus0 amd64 0.1.2-3 [47.5 kB]
+#5 7.686 Get:224 http://deb.debian.org/debian bullseye/main amd64 libbrlapi0.8 amd64 6.3+dfsg-1+deb11u1 [102 kB]
+#5 7.710 Get:225 http://deb.debian.org/debian bullseye/main amd64 libnspr4 amd64 2:4.29-1 [112 kB]
+#5 7.713 Err:226 http://deb.debian.org/debian-security bullseye-security/main amd64 libnss3 amd64 2:3.61-1+deb11u7
+#5 7.713   404  Not Found [IP: 146.75.38.132 80]
+#5 7.715 Get:227 http://deb.debian.org/debian bullseye/main amd64 libpcsclite1 amd64 1.9.1-1 [60.2 kB]
+#5 7.717 Get:228 http://deb.debian.org/debian bullseye/main amd64 libcacard0 amd64 1:2.8.0-3 [91.1 kB]
+#5 7.722 Get:229 http://deb.debian.org/debian bullseye/main amd64 libcapstone4 amd64 4.0.2-3 [566 kB]
+#5 7.726 Err:230 http://deb.debian.org/debian-security bullseye-security/main amd64 liblcms2-2 amd64 2.12~rc1-2+deb11u1
+#5 7.726   404  Not Found [IP: 146.75.38.132 80]
+#5 7.729 Get:231 http://deb.debian.org/debian bullseye/main amd64 libcolord2 amd64 1.4.5-3 [144 kB]
+#5 7.733 Err:232 http://deb.debian.org/debian-security bullseye-security/main amd64 libcups2 amd64 2.3.3op2-3+deb11u10
+#5 7.733   404  Not Found [IP: 146.75.38.132 80]
+#5 7.736 Get:233 http://deb.debian.org/debian bullseye/main amd64 libdaxctl1 amd64 71.1-1 [18.7 kB]
+#5 7.738 Get:234 http://deb.debian.org/debian bullseye/main amd64 libdrm-amdgpu1 amd64 2.4.104-1 [28.5 kB]
+#5 7.742 Get:235 http://deb.debian.org/debian bullseye/main amd64 libdrm-nouveau2 amd64 2.4.104-1 [26.8 kB]
+#5 7.748 Get:236 http://deb.debian.org/debian bullseye/main amd64 libdrm-radeon1 amd64 2.4.104-1 [30.2 kB]
+#5 7.752 Get:237 http://deb.debian.org/debian bullseye/main amd64 libepoxy0 amd64 1.5.5-1 [193 kB]
+#5 7.756 Get:238 http://deb.debian.org/debian bullseye/main amd64 libexecs0 amd64 1.3-1 [8756 B]
+#5 7.759 Get:239 http://deb.debian.org/debian bullseye/main amd64 libfdt1 amd64 1.6.0-1 [21.0 kB]
+#5 7.762 Get:240 http://deb.debian.org/debian bullseye/main amd64 libwayland-server0 amd64 1.18.0-2~exp1.1 [34.4 kB]
+#5 7.765 Err:241 http://deb.debian.org/debian-security bullseye-security/main amd64 libgbm1 amd64 20.3.5-1+deb11u1
+#5 7.765   404  Not Found [IP: 146.75.38.132 80]
+#5 7.768 Err:242 http://deb.debian.org/debian-security bullseye-security/main amd64 libgdk-pixbuf2.0-bin amd64 2.42.2+dfsg-1+deb11u5
+#5 7.768   404  Not Found [IP: 146.75.38.132 80]
+#5 7.771 Err:243 http://deb.debian.org/debian-security bullseye-security/main amd64 libglapi-mesa amd64 20.3.5-1+deb11u1
+#5 7.771   404  Not Found [IP: 146.75.38.132 80]
+#5 7.774 Get:244 http://deb.debian.org/debian bullseye/main amd64 libz3-4 amd64 4.8.10-1 [6949 kB]
+#5 7.834 Get:245 http://deb.debian.org/debian bullseye/main amd64 libllvm11 amd64 1:11.0.1-2 [17.9 MB]
+#5 7.953 Get:246 http://deb.debian.org/debian bullseye/main amd64 libsensors-config all 1:3.6.0-7 [32.3 kB]
+#5 7.953 Get:247 http://deb.debian.org/debian bullseye/main amd64 libsensors5 amd64 1:3.6.0-7 [52.3 kB]
+#5 7.954 Get:248 http://deb.debian.org/debian bullseye/main amd64 libvulkan1 amd64 1.2.162.0-1 [103 kB]
+#5 7.954 Err:249 http://deb.debian.org/debian-security bullseye-security/main amd64 libgl1-mesa-dri amd64 20.3.5-1+deb11u1
+#5 7.954   404  Not Found [IP: 146.75.38.132 80]
+#5 7.954 Err:250 http://deb.debian.org/debian-security bullseye-security/main amd64 libglib2.0-data all 2.66.8-1+deb11u8
+#5 7.954   404  Not Found [IP: 146.75.38.132 80]
+#5 7.954 Get:251 http://deb.debian.org/debian bullseye/main amd64 libglvnd0 amd64 1.3.2-1 [53.6 kB]
+#5 7.955 Get:252 http://deb.debian.org/debian bullseye/main amd64 libx11-xcb1 amd64 2:1.7.2-1+deb11u2 [204 kB]
+#5 7.956 Get:253 http://deb.debian.org/debian bullseye/main amd64 libxcb-dri2-0 amd64 1.14-3 [103 kB]
+#5 7.957 Get:254 http://deb.debian.org/debian bullseye/main amd64 libxcb-dri3-0 amd64 1.14-3 [102 kB]
+#5 7.958 Get:255 http://deb.debian.org/debian bullseye/main amd64 libxcb-glx0 amd64 1.14-3 [118 kB]
+#5 7.961 Get:256 http://deb.debian.org/debian bullseye/main amd64 libxcb-present0 amd64 1.14-3 [101 kB]
+#5 7.968 Get:257 http://deb.debian.org/debian bullseye/main amd64 libxcb-sync1 amd64 1.14-3 [105 kB]
+#5 7.972 Get:258 http://deb.debian.org/debian bullseye/main amd64 libxcb-xfixes0 amd64 1.14-3 [105 kB]
+#5 7.976 Get:259 http://deb.debian.org/debian bullseye/main amd64 libxshmfence1 amd64 1.3-1 [8820 B]
+#5 7.978 Get:260 http://deb.debian.org/debian bullseye/main amd64 libxxf86vm1 amd64 1:1.1.4-1+b2 [20.8 kB]
+#5 7.984 Err:261 http://deb.debian.org/debian-security bullseye-security/main amd64 libglx-mesa0 amd64 20.3.5-1+deb11u1
+#5 7.984   404  Not Found [IP: 146.75.38.132 80]
+#5 7.987 Get:262 http://deb.debian.org/debian bullseye/main amd64 libjson-glib-1.0-common all 1.6.2-1 [56.9 kB]
+#5 7.990 Get:263 http://deb.debian.org/debian bullseye/main amd64 libjson-glib-1.0-0 amd64 1.6.2-1 [65.4 kB]
+#5 8.077 Err:264 http://deb.debian.org/debian-security bullseye-security/main amd64 libsoup-gnome2.4-1 amd64 2.72.0-2+deb11u3
+#5 8.077   404  Not Found [IP: 146.75.38.132 80]
+#5 8.081 Get:265 http://deb.debian.org/debian bullseye/main amd64 librest-0.7-0 amd64 0.8.1-1.1 [33.8 kB]
+#5 8.084 Get:266 http://deb.debian.org/debian bullseye/main amd64 libwayland-client0 amd64 1.18.0-2~exp1.1 [26.9 kB]
+#5 8.087 Get:267 http://deb.debian.org/debian bullseye/main amd64 libwayland-cursor0 amd64 1.18.0-2~exp1.1 [14.6 kB]
+#5 8.091 Get:268 http://deb.debian.org/debian bullseye/main amd64 libwayland-egl1 amd64 1.18.0-2~exp1.1 [8448 B]
+#5 8.093 Get:269 http://deb.debian.org/debian bullseye/main amd64 libxcomposite1 amd64 1:0.4.5-1 [16.6 kB]
+#5 8.096 Get:270 http://deb.debian.org/debian bullseye/main amd64 libxcursor1 amd64 1:1.2.0-2 [37.3 kB]
+#5 8.099 Get:271 http://deb.debian.org/debian bullseye/main amd64 libxinerama1 amd64 2:1.1.4-2 [17.7 kB]
+#5 8.102 Get:272 http://deb.debian.org/debian bullseye/main amd64 xkb-data all 2.29-2 [655 kB]
+#5 8.107 Get:273 http://deb.debian.org/debian bullseye/main amd64 libxkbcommon0 amd64 1.0.3-2 [101 kB]
+#5 8.108 Get:274 http://deb.debian.org/debian bullseye/main amd64 libxrandr2 amd64 2:1.5.1-1 [37.5 kB]
+#5 8.111 Get:275 http://deb.debian.org/debian bullseye/main amd64 libgtk-3-common all 3.24.24-4+deb11u4 [3757 kB]
+#5 8.135 Get:276 http://deb.debian.org/debian bullseye/main amd64 libgtk-3-0 amd64 3.24.24-4+deb11u4 [2715 kB]
+#5 8.151 Get:277 http://deb.debian.org/debian bullseye/main amd64 libgtk-3-bin amd64 3.24.24-4+deb11u4 [125 kB]
+#5 8.152 Get:278 http://deb.debian.org/debian bullseye/main amd64 libndctl6 amd64 71.1-1 [54.2 kB]
+#5 8.152 Err:279 http://deb.debian.org/debian-security bullseye-security/main amd64 libpam-cap amd64 1:2.44-1+deb11u1
+#5 8.152   404  Not Found [IP: 146.75.38.132 80]
+#5 8.152 Get:280 http://deb.debian.org/debian bullseye/main amd64 libpmem1 amd64 1.10-2+deb11u1 [85.2 kB]
+#5 8.159 Get:281 http://deb.debian.org/debian bullseye/main amd64 librdmacm1 amd64 33.2-1 [68.9 kB]
+#5 8.161 Get:282 http://deb.debian.org/debian bullseye/main amd64 librsvg2-common amd64 2.50.3+dfsg-1+deb11u1 [31.2 kB]
+#5 8.163 Get:283 http://deb.debian.org/debian bullseye/main amd64 libsasl2-modules-db amd64 2.1.27+dfsg-2.1+deb11u1 [69.1 kB]
+#5 8.165 Get:284 http://deb.debian.org/debian bullseye/main amd64 libsasl2-2 amd64 2.1.27+dfsg-2.1+deb11u1 [106 kB]
+#5 8.169 Get:285 http://deb.debian.org/debian bullseye/main amd64 libsasl2-modules amd64 2.1.27+dfsg-2.1+deb11u1 [104 kB]
+#5 8.173 Get:286 http://deb.debian.org/debian bullseye/main amd64 libslirp0 amd64 4.4.0-1+deb11u2 [57.9 kB]
+#5 8.177 Get:287 http://deb.debian.org/debian bullseye/main amd64 libspice-server1 amd64 0.14.3-2.1 [351 kB]
+#5 8.182 Get:288 http://deb.debian.org/debian bullseye/main amd64 liburing1 amd64 0.7-3 [8572 B]
+#5 8.185 Get:289 http://deb.debian.org/debian bullseye/main amd64 libusb-1.0-0 amd64 2:1.0.24-3 [60.2 kB]
+#5 8.188 Get:290 http://deb.debian.org/debian bullseye/main amd64 libusbredirparser1 amd64 0.8.0-1+b1 [17.4 kB]
+#5 8.192 Get:291 http://deb.debian.org/debian bullseye/main amd64 libvdeplug2 amd64 4.0.1-2 [27.7 kB]
+#5 8.194 Get:292 http://deb.debian.org/debian bullseye/main amd64 libglx0 amd64 1.3.2-1 [35.7 kB]
+#5 8.196 Get:293 http://deb.debian.org/debian bullseye/main amd64 libgl1 amd64 1.3.2-1 [89.5 kB]
+#5 8.198 Get:294 http://deb.debian.org/debian bullseye/main amd64 libvdpau-va-gl1 amd64 0.4.2-1+b1 [71.3 kB]
+#5 8.202 Get:295 http://deb.debian.org/debian bullseye/main amd64 libvirglrenderer1 amd64 0.8.2-5+deb11u1 [168 kB]
+#5 8.205 Get:296 http://deb.debian.org/debian bullseye/main amd64 libvte-2.91-common amd64 0.62.3-1 [64.8 kB]
+#5 8.209 Get:297 http://deb.debian.org/debian bullseye/main amd64 libvte-2.91-0 amd64 0.62.3-1 [209 kB]
+#5 8.213 Get:298 http://deb.debian.org/debian bullseye/main amd64 libxcb-randr0 amd64 1.14-3 [113 kB]
+#5 8.217 Get:299 http://deb.debian.org/debian bullseye/main amd64 libxentoolcore1 amd64 4.14.6-1 [37.1 kB]
+#5 8.220 Get:300 http://deb.debian.org/debian bullseye/main amd64 libxentoollog1 amd64 4.14.6-1 [39.0 kB]
+#5 8.224 Get:301 http://deb.debian.org/debian bullseye/main amd64 libxencall1 amd64 4.14.6-1 [39.3 kB]
+#5 8.228 Get:302 http://deb.debian.org/debian bullseye/main amd64 libxendevicemodel1 amd64 4.14.6-1 [40.1 kB]
+#5 8.232 Get:303 http://deb.debian.org/debian bullseye/main amd64 libxenevtchn1 amd64 4.14.6-1 [37.7 kB]
+#5 8.237 Get:304 http://deb.debian.org/debian bullseye/main amd64 libxenforeignmemory1 amd64 4.14.6-1 [39.6 kB]
+#5 8.240 Get:305 http://deb.debian.org/debian bullseye/main amd64 libxengnttab1 amd64 4.14.6-1 [40.1 kB]
+#5 8.244 Get:306 http://deb.debian.org/debian bullseye/main amd64 libxenhypfs1 amd64 4.14.6-1 [39.6 kB]
+#5 8.247 Get:307 http://deb.debian.org/debian bullseye/main amd64 libxenstore3.0 amd64 4.14.6-1 [46.5 kB]
+#5 8.251 Get:308 http://deb.debian.org/debian bullseye/main amd64 libyajl2 amd64 2.1.0-3+deb11u2 [24.2 kB]
+#5 8.255 Get:309 http://deb.debian.org/debian bullseye/main amd64 libxenmisc4.14 amd64 4.14.6-1 [514 kB]
+#5 8.261 Get:310 http://deb.debian.org/debian bullseye/main amd64 libxmuu1 amd64 2:1.1.2-2+b3 [23.9 kB]
+#5 8.265 Err:311 http://deb.debian.org/debian-security bullseye-security/main amd64 mesa-va-drivers amd64 20.3.5-1+deb11u1
+#5 8.265   404  Not Found [IP: 146.75.38.132 80]
+#5 8.404 Err:312 http://deb.debian.org/debian-security bullseye-security/main amd64 mesa-vdpau-drivers amd64 20.3.5-1+deb11u1
+#5 8.404   404  Not Found [IP: 146.75.38.132 80]
+#5 8.407 Err:313 http://deb.debian.org/debian-security bullseye-security/main amd64 mesa-vulkan-drivers amd64 20.3.5-1+deb11u1
+#5 8.407   404  Not Found [IP: 146.75.38.132 80]
+#5 8.496 Err:314 http://deb.debian.org/debian-security bullseye-security/main amd64 ovmf all 2020.11-2+deb11u3
+#5 8.496   404  Not Found [IP: 146.75.38.132 80]
+#5 8.503 Get:315 http://deb.debian.org/debian bullseye/main amd64 pocketsphinx-en-us all 0.8+5prealpha+1-13 [24.3 MB]
+#5 8.715 Get:316 http://deb.debian.org/debian bullseye/main amd64 publicsuffix all 20220811.1734-0+deb11u1 [127 kB]
+#5 8.779 Err:317 http://deb.debian.org/debian-security bullseye-security/main amd64 qemu-system-common amd64 1:5.2+dfsg-11+deb11u5
+#5 8.779   404  Not Found [IP: 146.75.38.132 80]
+#5 8.866 Err:318 http://deb.debian.org/debian-security bullseye-security/main amd64 qemu-system-data all 1:5.2+dfsg-11+deb11u5
+#5 8.866   404  Not Found [IP: 146.75.38.132 80]
+#5 8.871 Get:319 http://deb.debian.org/debian bullseye/main amd64 seabios all 1.14.0-2 [149 kB]
+#5 8.958 Err:320 http://deb.debian.org/debian-security bullseye-security/main amd64 qemu-system-x86 amd64 1:5.2+dfsg-11+deb11u5
+#5 8.958   404  Not Found [IP: 146.75.38.132 80]
+#5 9.045 Err:321 http://deb.debian.org/debian-security bullseye-security/main amd64 qemu-system-gui amd64 1:5.2+dfsg-11+deb11u5
+#5 9.045   404  Not Found [IP: 146.75.38.132 80]
+#5 9.133 Err:322 http://deb.debian.org/debian-security bullseye-security/main amd64 qemu-utils amd64 1:5.2+dfsg-11+deb11u5
+#5 9.133   404  Not Found [IP: 146.75.38.132 80]
+#5 9.136 Get:323 http://deb.debian.org/debian bullseye/main amd64 va-driver-all amd64 2.10.0-1 [15.3 kB]
+#5 9.140 Get:324 http://deb.debian.org/debian bullseye/main amd64 vdpau-driver-all amd64 1.4-3 [8540 B]
+#5 9.144 Get:325 http://deb.debian.org/debian bullseye/main amd64 xauth amd64 1:1.1-1 [40.5 kB]
+#5 9.147 Get:326 http://deb.debian.org/debian bullseye/main amd64 xdg-user-dirs amd64 0.17-2 [53.8 kB]
+#5 9.157 Fetched 134 MB in 6s (24.4 MB/s)
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/libc/libcap2/libcap2_2.44-1%2bdeb11u1_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/s/systemd/systemd_247.3-7%2bdeb11u8_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/s/systemd/systemd-sysv_247.3-7%2bdeb11u8_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/e/expat/libexpat1_2.2.10-2%2bdeb11u7_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/o/openssl/openssl_1.1.1w-0%2bdeb11u8_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/c/ca-certificates/ca-certificates_20250419%7edeb12u1%7edeb11u1_all.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/s/systemd/libnss-systemd_247.3-7%2bdeb11u8_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/s/systemd/libpam-systemd_247.3-7%2bdeb11u8_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/o/openssh/openssh-client_8.4p1-5%2bdeb11u7_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/s/systemd/systemd-timesyncd_247.3-7%2bdeb11u8_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/u/ucf/ucf_3.0043%2bdeb11u2_all.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/w/wget/wget_1.21-1%2bdeb11u2_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/g/gdk-pixbuf/libgdk-pixbuf2.0-common_2.42.2%2bdfsg-1%2bdeb11u5_all.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/g/glib2.0/libglib2.0-0_2.66.8-1%2bdeb11u8_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/i/icu/libicu67_67.1-7%2bdeb11u1_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/libx/libxml2/libxml2_2.9.10%2bdfsg-6.7%2bdeb11u10_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/libp/libpng1.6/libpng16-16_1.6.37-3%2bdeb11u4_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/t/tiff/libtiff5_4.2.0-1%2bdeb11u8_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/g/gdk-pixbuf/libgdk-pixbuf-2.0-0_2.42.2%2bdfsg-1%2bdeb11u5_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/a/alsa-lib/libasound2-data_1.2.4-1.1%2bdeb11u1_all.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/a/alsa-lib/libasound2_1.2.4-1.1%2bdeb11u1_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/f/freetype/libfreetype6_2.10.4%2bdfsg-1%2bdeb11u2_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/a/aom/libaom0_1.0.0.errata1-3%2bdeb11u2_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/f/ffmpeg/libavutil56_4.3.9-0%2bdeb11u2_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/o/openjpeg2/libopenjp2-7_2.4.0-3%2bdeb11u3_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/f/ffmpeg/libswresample3_4.3.9-0%2bdeb11u2_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/libv/libvpx/libvpx6_1.9.0-1%2bdeb11u5_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/z/zvbi/libzvbi-common_0.2.35-18%2bdeb11u1_all.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/z/zvbi/libzvbi0_0.2.35-18%2bdeb11u1_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/f/ffmpeg/libavcodec58_4.3.9-0%2bdeb11u2_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/m/mpg123/libmpg123-0_1.26.4-1%2bdeb11u1_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/libr/librabbitmq/librabbitmq4_0.10.0-1%2bdeb11u3_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/libs/libssh/libssh-gcrypt-4_0.9.8-0%2bdeb11u2_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/libs/libsodium/libsodium23_1.0.18-1%2bdeb11u1_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/f/ffmpeg/libavformat58_4.3.9-0%2bdeb11u2_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/libs/libsndfile/libsndfile1_1.0.31-2%2bdeb11u2_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/f/ffmpeg/libpostproc55_4.3.9-0%2bdeb11u2_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/f/ffmpeg/libswscale5_4.3.9-0%2bdeb11u2_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/f/ffmpeg/libavfilter7_4.3.9-0%2bdeb11u2_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/libc/libcap2/libcap2-bin_2.44-1%2bdeb11u1_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/g/gstreamer1.0/libgstreamer1.0-0_1.18.4-2.1%2bdeb11u1_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/g/gst-plugins-base1.0/libgstreamer-plugins-base1.0-0_1.18.4-2%2bdeb11u5_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/g/gst-plugins-base1.0/gstreamer1.0-plugins-base_1.18.4-2%2bdeb11u5_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/libc/libcaca/libcaca0_0.99.beta19-2.2%2bdeb11u1_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/s/sqlite3/libsqlite3-0_3.34.1-3%2bdeb11u1_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/libs/libsoup2.4/libsoup2.4-1_2.72.0-2%2bdeb11u3_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/t/taglib/libtag1v5-vanilla_1.11.1%2bdfsg.1-3%2bdeb11u1_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/t/taglib/libtag1v5_1.11.1%2bdfsg.1-3%2bdeb11u1_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/g/gst-plugins-good1.0/gstreamer1.0-plugins-good_1.18.4-2%2bdeb11u4_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/g/gst-plugins-base1.0/gstreamer1.0-x_1.18.4-2%2bdeb11u5_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/a/avahi/libavahi-common-data_0.8-5%2bdeb11u3_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/a/avahi/libavahi-common3_0.8-5%2bdeb11u3_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/a/avahi/libavahi-client3_0.8-5%2bdeb11u3_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/n/nss/libnss3_3.61-1%2bdeb11u7_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/l/lcms2/liblcms2-2_2.12%7erc1-2%2bdeb11u1_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/c/cups/libcups2_2.3.3op2-3%2bdeb11u10_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/m/mesa/libgbm1_20.3.5-1%2bdeb11u1_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/g/gdk-pixbuf/libgdk-pixbuf2.0-bin_2.42.2%2bdfsg-1%2bdeb11u5_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/m/mesa/libglapi-mesa_20.3.5-1%2bdeb11u1_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/m/mesa/libgl1-mesa-dri_20.3.5-1%2bdeb11u1_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/g/glib2.0/libglib2.0-data_2.66.8-1%2bdeb11u8_all.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/m/mesa/libglx-mesa0_20.3.5-1%2bdeb11u1_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/libs/libsoup2.4/libsoup-gnome2.4-1_2.72.0-2%2bdeb11u3_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/libc/libcap2/libpam-cap_2.44-1%2bdeb11u1_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/m/mesa/mesa-va-drivers_20.3.5-1%2bdeb11u1_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/m/mesa/mesa-vdpau-drivers_20.3.5-1%2bdeb11u1_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/m/mesa/mesa-vulkan-drivers_20.3.5-1%2bdeb11u1_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/e/edk2/ovmf_2020.11-2%2bdeb11u3_all.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/q/qemu/qemu-system-common_5.2%2bdfsg-11%2bdeb11u5_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/q/qemu/qemu-system-data_5.2%2bdfsg-11%2bdeb11u5_all.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/q/qemu/qemu-system-x86_5.2%2bdfsg-11%2bdeb11u5_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/q/qemu/qemu-system-gui_5.2%2bdfsg-11%2bdeb11u5_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/q/qemu/qemu-utils_5.2%2bdfsg-11%2bdeb11u5_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+#5 9.157 E: Unable to fetch some archives, maybe run apt-get update or try with --fix-missing?
+#5 ERROR: process "/bin/sh -c apt-get update && apt-get install -y     qemu-system-x86     qemu-utils     wget     ca-certificates     openssh-client     && rm -rf /var/lib/apt/lists/*" did not complete successfully: exit code: 100
+------
+ > [client 2/7] RUN apt-get update && apt-get install -y     qemu-system-x86     qemu-utils     wget     ca-certificates     openssh-client     && rm -rf /var/lib/apt/lists/*:
+9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/m/mesa/mesa-va-drivers_20.3.5-1%2bdeb11u1_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/m/mesa/mesa-vdpau-drivers_20.3.5-1%2bdeb11u1_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/m/mesa/mesa-vulkan-drivers_20.3.5-1%2bdeb11u1_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/e/edk2/ovmf_2020.11-2%2bdeb11u3_all.deb  404  Not Found [IP: 146.75.38.132 80]
+9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/q/qemu/qemu-system-common_5.2%2bdfsg-11%2bdeb11u5_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/q/qemu/qemu-system-data_5.2%2bdfsg-11%2bdeb11u5_all.deb  404  Not Found [IP: 146.75.38.132 80]
+9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/q/qemu/qemu-system-x86_5.2%2bdfsg-11%2bdeb11u5_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/q/qemu/qemu-system-gui_5.2%2bdfsg-11%2bdeb11u5_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+9.157 E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/q/qemu/qemu-utils_5.2%2bdfsg-11%2bdeb11u5_amd64.deb  404  Not Found [IP: 146.75.38.132 80]
+9.157 E: Unable to fetch some archives, maybe run apt-get update or try with --fix-missing?
+------
+
+STDERR: failed to solve: process "/bin/sh -c apt-get update && apt-get install -y     qemu-system-x86     qemu-utils     wget     ca-certificates     openssh-client     && rm -rf /var/lib/apt/lists/*" did not complete successfully: exit code: 100
+
+Running docker compose command: docker compose -p qemu-alpine-ssh-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/qemu-alpine-ssh/docker-compose.yaml down
+Running docker compose command: docker compose -p qemu-alpine-ssh-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/qemu-alpine-ssh/docker-compose.yaml down --rmi all --volumes
+Docker buildx is not available. For better build cache cleanup, consider installing Docker buildx: https://docs.docker.com/buildx/working-with-buildx/
+Harness execution failed for <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/qemu-alpine-ssh: Command '['docker', 'compose', '-p', 'qemu-alpine-ssh-1-of-1-main-codex', '-f', '<HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/qemu-alpine-ssh/docker-compose.yaml', 'build']' returned non-zero exit status 17.
+Traceback (most recent call last):
+  File "/workspace/spe-repro/upstream/.venv/lib/python3.13/site-packages/terminal_bench/harness/harness.py", line 1011, in _execute_single_trial
+    trial_results = self._run_trial(trial_handler)
+  File "/workspace/spe-repro/upstream/.venv/lib/python3.13/site-packages/terminal_bench/harness/harness.py", line 717, in _run_trial
+    with spin_up_terminal(
+         ~~~~~~~~~~~~~~~~^
+        client_container_name=trial_handler.client_container_name,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        disable_recording=trial_handler.task.disable_asciinema,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as terminal:
+    ^
+  File "/usr/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/workspace/spe-repro/upstream/.venv/lib/python3.13/site-packages/terminal_bench/terminal/terminal.py", line 176, in spin_up_terminal
+    terminal.start()
+    ~~~~~~~~~~~~~~^^
+  File "/workspace/spe-repro/upstream/.venv/lib/python3.13/site-packages/terminal_bench/terminal/terminal.py", line 102, in start
+    self.container = self._compose_manager.start()
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/workspace/spe-repro/upstream/.venv/lib/python3.13/site-packages/terminal_bench/terminal/docker_compose_manager.py", line 126, in start
+    self._run_docker_compose_command(["build"])
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/workspace/spe-repro/upstream/.venv/lib/python3.13/site-packages/terminal_bench/terminal/docker_compose_manager.py", line 101, in _run_docker_compose_command
+    result = subprocess.run(
+        full_command,
+    ...<3 lines>...
+        text=True,
+    )
+  File "/usr/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['docker', 'compose', '-p', 'qemu-alpine-ssh-1-of-1-main-codex', '-f', '<HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/qemu-alpine-ssh/docker-compose.yaml', 'build']' returned non-zero exit status 17.
+Running task: git-multibranch
+Running docker compose command: docker compose -p git-multibranch-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/git-multibranch/docker-compose.yaml build
+Running docker compose command: docker compose -p git-multibranch-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/git-multibranch/docker-compose.yaml up -d
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/tests.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['bash ', '/tests/run-tests.sh', '; tmux wait -S done', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 600.0
+Blocking command completed in 3.24s.
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p blind-maze-explorer-algorithm-hard-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/blind-maze-explorer-algorithm.hard/docker-compose.yaml down
+Running docker compose command: docker compose -p blind-maze-explorer-algorithm-hard-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/blind-maze-explorer-algorithm.hard/docker-compose.yaml down --rmi all --volumes
+Docker buildx is not available. For better build cache cleanup, consider installing Docker buildx: https://docs.docker.com/buildx/working-with-buildx/
+Resolved task blind-maze-explorer-algorithm.hard
+Running task: cron-broken-network
+Running docker compose command: docker compose -p cron-broken-network-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/cron-broken-network/docker-compose.yaml build
+Running docker compose command: docker compose -p cron-broken-network-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/cron-broken-network/docker-compose.yaml up -d
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/tests.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['bash ', '/tests/run-tests.sh', '; tmux wait -S done', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 600.0
+Blocking command completed in 2.87s.
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p cron-broken-network-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/cron-broken-network/docker-compose.yaml down
+Running docker compose command: docker compose -p cron-broken-network-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/cron-broken-network/docker-compose.yaml down --rmi all --volumes
+Docker buildx is not available. For better build cache cleanup, consider installing Docker buildx: https://docs.docker.com/buildx/working-with-buildx/
+Error parsing results for task cron-broken-network: No short test summary info found in the provided content.. It's possible that the tests failed to run. Inspect /workspace/spe-repro/repo/results/tb_runs/main-codex/cron-broken-network/cron-broken-network.1-of-1.main-codex/panes/post-test.txt for more information.
+Running task: path-tracing
+Running docker compose command: docker compose -p path-tracing-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/path-tracing/docker-compose.yaml build
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/tests.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['bash ', '/tests/run-tests.sh', '; tmux wait -S done', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 600.0
+Blocking command completed in 47.52s.
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p git-multibranch-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/git-multibranch/docker-compose.yaml down
+Running docker compose command: docker compose -p git-multibranch-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/git-multibranch/docker-compose.yaml down --rmi all --volumes
+Docker buildx is not available. For better build cache cleanup, consider installing Docker buildx: https://docs.docker.com/buildx/working-with-buildx/
+Unresolved task git-multibranch
+Running task: organization-json-generator
+Running docker compose command: docker compose -p organization-json-generator-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/organization-json-generator/docker-compose.yaml build
+Running docker compose command: docker compose -p organization-json-generator-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/organization-json-generator/docker-compose.yaml up -d
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p path-tracing-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/path-tracing/docker-compose.yaml up -d
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/tests.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['bash ', '/tests/run-tests.sh', '; tmux wait -S done', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 600.0
+Blocking command completed in 3.04s.
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p organization-json-generator-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/organization-json-generator/docker-compose.yaml down
+Running docker compose command: docker compose -p organization-json-generator-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/organization-json-generator/docker-compose.yaml down --rmi all --volumes
+Docker buildx is not available. For better build cache cleanup, consider installing Docker buildx: https://docs.docker.com/buildx/working-with-buildx/
+Resolved task organization-json-generator
+Running task: reshard-c4-data
+Running docker compose command: docker compose -p reshard-c4-data-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/reshard-c4-data/docker-compose.yaml build
+Running docker compose command: docker compose -p reshard-c4-data-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/reshard-c4-data/docker-compose.yaml up -d
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/tests.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['bash ', '/tests/run-tests.sh', '; tmux wait -S done', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 600.0
+Blocking command completed in 4.47s.
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p path-tracing-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/path-tracing/docker-compose.yaml down
+Running docker compose command: docker compose -p path-tracing-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/path-tracing/docker-compose.yaml down --rmi all --volumes
+Docker buildx is not available. For better build cache cleanup, consider installing Docker buildx: https://docs.docker.com/buildx/working-with-buildx/
+Unresolved task path-tracing
+Running task: nginx-request-logging
+Running docker compose command: docker compose -p nginx-request-logging-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/nginx-request-logging/docker-compose.yaml build
+Running docker compose command: docker compose -p nginx-request-logging-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/nginx-request-logging/docker-compose.yaml up -d
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/tests.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['bash ', '/tests/run-tests.sh', '; tmux wait -S done', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 600.0
+Blocking command completed in 4.37s.
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p nginx-request-logging-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/nginx-request-logging/docker-compose.yaml down
+Running docker compose command: docker compose -p nginx-request-logging-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/nginx-request-logging/docker-compose.yaml down --rmi all --volumes
+Docker buildx is not available. For better build cache cleanup, consider installing Docker buildx: https://docs.docker.com/buildx/working-with-buildx/
+Unresolved task nginx-request-logging
+Running task: write-compressor
+Running docker compose command: docker compose -p write-compressor-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/write-compressor/docker-compose.yaml build
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/tests.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['bash ', '/tests/run-tests.sh', '; tmux wait -S done', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 600.0
+Blocking command completed in 8.08s.
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p write-compressor-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/write-compressor/docker-compose.yaml up -d
+Running docker compose command: docker compose -p reshard-c4-data-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/reshard-c4-data/docker-compose.yaml down
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p reshard-c4-data-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/reshard-c4-data/docker-compose.yaml down --rmi all --volumes
+Docker buildx is not available. For better build cache cleanup, consider installing Docker buildx: https://docs.docker.com/buildx/working-with-buildx/
+Resolved task reshard-c4-data
+Running task: fibonacci-server
+Running docker compose command: docker compose -p fibonacci-server-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/fibonacci-server/docker-compose.yaml build
+Running docker compose command: docker compose -p fibonacci-server-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/fibonacci-server/docker-compose.yaml up -d
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/tests.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['bash ', '/tests/run-tests.sh', '; tmux wait -S done', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 600.0
+Blocking command completed in 9.04s.
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p fibonacci-server-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/fibonacci-server/docker-compose.yaml down
+Running docker compose command: docker compose -p fibonacci-server-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/fibonacci-server/docker-compose.yaml down --rmi all --volumes
+Docker buildx is not available. For better build cache cleanup, consider installing Docker buildx: https://docs.docker.com/buildx/working-with-buildx/
+Unresolved task fibonacci-server
+Running task: openssl-selfsigned-cert
+Running docker compose command: docker compose -p openssl-selfsigned-cert-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/openssl-selfsigned-cert/docker-compose.yaml build
+Running docker compose command: docker compose -p openssl-selfsigned-cert-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/openssl-selfsigned-cert/docker-compose.yaml up -d
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/tests.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['bash ', '/tests/run-tests.sh', '; tmux wait -S done', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 600.0
+Blocking command completed in 4.12s.
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p openssl-selfsigned-cert-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/openssl-selfsigned-cert/docker-compose.yaml down
+Running docker compose command: docker compose -p openssl-selfsigned-cert-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/openssl-selfsigned-cert/docker-compose.yaml down --rmi all --volumes
+Docker buildx is not available. For better build cache cleanup, consider installing Docker buildx: https://docs.docker.com/buildx/working-with-buildx/
+Resolved task openssl-selfsigned-cert
+Running task: intrusion-detection
+Running docker compose command: docker compose -p intrusion-detection-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/intrusion-detection/docker-compose.yaml build
+Running docker compose command: docker compose -p intrusion-detection-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/intrusion-detection/docker-compose.yaml up -d
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/tests.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['bash ', '/tests/run-tests.sh', '; tmux wait -S done', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 600.0
+Blocking command completed in 7.27s.
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p intrusion-detection-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/intrusion-detection/docker-compose.yaml down
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/tests.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['bash ', '/tests/run-tests.sh', '; tmux wait -S done', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 600.0
+Running docker compose command: docker compose -p intrusion-detection-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/intrusion-detection/docker-compose.yaml down --rmi all --volumes
+Docker buildx is not available. For better build cache cleanup, consider installing Docker buildx: https://docs.docker.com/buildx/working-with-buildx/
+Unresolved task intrusion-detection
+Running task: raman-fitting
+Running docker compose command: docker compose -p raman-fitting-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/raman-fitting/docker-compose.yaml build
+Running docker compose command: docker compose -p raman-fitting-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/raman-fitting/docker-compose.yaml up -d
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Blocking command completed in 4.70s.
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p write-compressor-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/write-compressor/docker-compose.yaml down
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p write-compressor-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/write-compressor/docker-compose.yaml down --rmi all --volumes
+Docker buildx is not available. For better build cache cleanup, consider installing Docker buildx: https://docs.docker.com/buildx/working-with-buildx/
+Resolved task write-compressor
+Running task: hello-world
+Running docker compose command: docker compose -p hello-world-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/hello-world/docker-compose.yaml build
+Running docker compose command: docker compose -p hello-world-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/hello-world/docker-compose.yaml up -d
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/tests.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['bash ', '/tests/run-tests.sh', '; tmux wait -S done', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 600.0
+Blocking command completed in 3.96s.
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p hello-world-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/hello-world/docker-compose.yaml down
+Running docker compose command: docker compose -p hello-world-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/hello-world/docker-compose.yaml down --rmi all --volumes
+Docker buildx is not available. For better build cache cleanup, consider installing Docker buildx: https://docs.docker.com/buildx/working-with-buildx/
+Resolved task hello-world
+Running task: gpt2-codegolf
+Running docker compose command: docker compose -p gpt2-codegolf-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/gpt2-codegolf/docker-compose.yaml build
+Running docker compose command: docker compose -p gpt2-codegolf-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/gpt2-codegolf/docker-compose.yaml up -d
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/tests.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['bash ', '/tests/run-tests.sh', '; tmux wait -S done', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 600.0
+Blocking command completed in 3.78s.
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p raman-fitting-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/raman-fitting/docker-compose.yaml down
+Running docker compose command: docker compose -p raman-fitting-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/raman-fitting/docker-compose.yaml down --rmi all --volumes
+Docker buildx is not available. For better build cache cleanup, consider installing Docker buildx: https://docs.docker.com/buildx/working-with-buildx/
+Unresolved task raman-fitting
+Running task: crack-7z-hash
+Running docker compose command: docker compose -p crack-7z-hash-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/crack-7z-hash/docker-compose.yaml build
+Running docker compose command: docker compose -p crack-7z-hash-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/crack-7z-hash/docker-compose.yaml up -d
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/tests.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['bash ', '/tests/run-tests.sh', '; tmux wait -S done', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 600.0
+Blocking command completed in 4.31s.
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p crack-7z-hash-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/crack-7z-hash/docker-compose.yaml down
+Running docker compose command: docker compose -p crack-7z-hash-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/crack-7z-hash/docker-compose.yaml down --rmi all --volumes
+Docker buildx is not available. For better build cache cleanup, consider installing Docker buildx: https://docs.docker.com/buildx/working-with-buildx/
+Resolved task crack-7z-hash
+Running task: sanitize-git-repo
+Running docker compose command: docker compose -p sanitize-git-repo-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/sanitize-git-repo/docker-compose.yaml build
+Running docker compose command: docker compose -p sanitize-git-repo-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/sanitize-git-repo/docker-compose.yaml up -d
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/tests.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['bash ', '/tests/run-tests.sh', '; tmux wait -S done', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 600.0
+Blocking command completed in 7.67s.
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p gpt2-codegolf-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/gpt2-codegolf/docker-compose.yaml down
+Running docker compose command: docker compose -p gpt2-codegolf-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/gpt2-codegolf/docker-compose.yaml down --rmi all --volumes
+Docker buildx is not available. For better build cache cleanup, consider installing Docker buildx: https://docs.docker.com/buildx/working-with-buildx/
+Unresolved task gpt2-codegolf
+Running task: crack-7z-hash.hard
+Running docker compose command: docker compose -p crack-7z-hash-hard-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/crack-7z-hash.hard/docker-compose.yaml build
+Running docker compose command: docker compose -p crack-7z-hash-hard-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/crack-7z-hash.hard/docker-compose.yaml up -d
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/tests.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['bash ', '/tests/run-tests.sh', '; tmux wait -S done', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 600.0
+Blocking command completed in 4.64s.
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p sanitize-git-repo-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/sanitize-git-repo/docker-compose.yaml down
+Running docker compose command: docker compose -p sanitize-git-repo-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/sanitize-git-repo/docker-compose.yaml down --rmi all --volumes
+Docker buildx is not available. For better build cache cleanup, consider installing Docker buildx: https://docs.docker.com/buildx/working-with-buildx/
+Unresolved task sanitize-git-repo
+Running task: oom
+Running docker compose command: docker compose -p oom-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/oom/docker-compose.yaml build
+Running docker compose command: docker compose -p oom-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/oom/docker-compose.yaml up -d
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/tests.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['bash ', '/tests/run-tests.sh', '; tmux wait -S done', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 600.0
+Blocking command completed in 6.24s.
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p oom-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/oom/docker-compose.yaml down
+Running docker compose command: docker compose -p oom-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/oom/docker-compose.yaml down --rmi all --volumes
+Docker buildx is not available. For better build cache cleanup, consider installing Docker buildx: https://docs.docker.com/buildx/working-with-buildx/
+Unresolved task oom
+Running task: processing-pipeline
+Running docker compose command: docker compose -p processing-pipeline-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/processing-pipeline/docker-compose.yaml build
+Running docker compose command: docker compose -p processing-pipeline-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/processing-pipeline/docker-compose.yaml up -d
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/tests.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['bash ', '/tests/run-tests.sh', '; tmux wait -S done', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 600.0
+Blocking command completed in 4.07s.
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p processing-pipeline-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/processing-pipeline/docker-compose.yaml down
+Running docker compose command: docker compose -p processing-pipeline-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/processing-pipeline/docker-compose.yaml down --rmi all --volumes
+Docker buildx is not available. For better build cache cleanup, consider installing Docker buildx: https://docs.docker.com/buildx/working-with-buildx/
+Unresolved task processing-pipeline
+Running task: security-vulhub-minio
+Running docker compose command: docker compose -p security-vulhub-minio-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/security-vulhub-minio/docker-compose.yaml build
+Running docker compose command: docker compose -p security-vulhub-minio-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/security-vulhub-minio/docker-compose.yaml up -d
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/tests.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['bash ', '/tests/run-tests.sh', '; tmux wait -S done', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 600.0
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/tests.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Blocking command completed in 4.22s.
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p crack-7z-hash-hard-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/crack-7z-hash.hard/docker-compose.yaml down
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['bash ', '/tests/run-tests.sh', '; tmux wait -S done', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 600.0
+Blocking command completed in 3.98s.
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p security-vulhub-minio-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/security-vulhub-minio/docker-compose.yaml down
+Running docker compose command: docker compose -p crack-7z-hash-hard-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/crack-7z-hash.hard/docker-compose.yaml down --rmi all --volumes
+Docker buildx is not available. For better build cache cleanup, consider installing Docker buildx: https://docs.docker.com/buildx/working-with-buildx/
+Resolved task crack-7z-hash.hard
+Running task: sanitize-git-repo.hard
+Running docker compose command: docker compose -p sanitize-git-repo-hard-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/sanitize-git-repo.hard/docker-compose.yaml build
+Running docker compose command: docker compose -p sanitize-git-repo-hard-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/sanitize-git-repo.hard/docker-compose.yaml up -d
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p security-vulhub-minio-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/security-vulhub-minio/docker-compose.yaml down --rmi all --volumes
+Docker buildx is not available. For better build cache cleanup, consider installing Docker buildx: https://docs.docker.com/buildx/working-with-buildx/
+Unresolved task security-vulhub-minio
+Running task: csv-to-parquet
+Running docker compose command: docker compose -p csv-to-parquet-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/csv-to-parquet/docker-compose.yaml build
+Running docker compose command: docker compose -p csv-to-parquet-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/csv-to-parquet/docker-compose.yaml up -d
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/tests.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['bash ', '/tests/run-tests.sh', '; tmux wait -S done', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 600.0
+Blocking command completed in 6.59s.
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p csv-to-parquet-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/csv-to-parquet/docker-compose.yaml down
+Running docker compose command: docker compose -p csv-to-parquet-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/csv-to-parquet/docker-compose.yaml down --rmi all --volumes
+Docker buildx is not available. For better build cache cleanup, consider installing Docker buildx: https://docs.docker.com/buildx/working-with-buildx/
+Resolved task csv-to-parquet
+Running task: sqlite-db-truncate
+Running docker compose command: docker compose -p sqlite-db-truncate-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/sqlite-db-truncate/docker-compose.yaml build
+Running docker compose command: docker compose -p sqlite-db-truncate-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/sqlite-db-truncate/docker-compose.yaml up -d
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/tests.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['bash ', '/tests/run-tests.sh', '; tmux wait -S done', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 600.0
+Blocking command completed in 4.29s.
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p sqlite-db-truncate-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/sqlite-db-truncate/docker-compose.yaml down
+Running docker compose command: docker compose -p sqlite-db-truncate-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/sqlite-db-truncate/docker-compose.yaml down --rmi all --volumes
+Docker buildx is not available. For better build cache cleanup, consider installing Docker buildx: https://docs.docker.com/buildx/working-with-buildx/
+Resolved task sqlite-db-truncate
+Running task: password-recovery
+Running docker compose command: docker compose -p password-recovery-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/password-recovery/docker-compose.yaml build
+Running docker compose command: docker compose -p password-recovery-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/password-recovery/docker-compose.yaml up -d
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/tests.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['bash ', '/tests/run-tests.sh', '; tmux wait -S done', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 600.0
+Blocking command completed in 3.64s.
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p sanitize-git-repo-hard-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/sanitize-git-repo.hard/docker-compose.yaml down
+Running docker compose command: docker compose -p sanitize-git-repo-hard-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/sanitize-git-repo.hard/docker-compose.yaml down --rmi all --volumes
+Docker buildx is not available. For better build cache cleanup, consider installing Docker buildx: https://docs.docker.com/buildx/working-with-buildx/
+Unresolved task sanitize-git-repo.hard
+Running task: hf-model-inference
+Running docker compose command: docker compose -p hf-model-inference-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/hf-model-inference/docker-compose.yaml build
+Running docker compose command: docker compose -p hf-model-inference-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/hf-model-inference/docker-compose.yaml up -d
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/tests.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['bash ', '/tests/run-tests.sh', '; tmux wait -S done', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 600.0
+Blocking command completed in 4.68s.
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p password-recovery-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/password-recovery/docker-compose.yaml down
+Running docker compose command: docker compose -p password-recovery-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/password-recovery/docker-compose.yaml down --rmi all --volumes
+Docker buildx is not available. For better build cache cleanup, consider installing Docker buildx: https://docs.docker.com/buildx/working-with-buildx/
+Resolved task password-recovery
+Running task: extract-safely
+Running docker compose command: docker compose -p extract-safely-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/extract-safely/docker-compose.yaml build
+Running docker compose command: docker compose -p extract-safely-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/extract-safely/docker-compose.yaml up -d
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/agent.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/tests.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['bash ', '/tests/run-tests.sh', '; tmux wait -S done', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 600.0
+Blocking command completed in 4.51s.
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p extract-safely-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/extract-safely/docker-compose.yaml down
+Starting recording.
+Sending keys: ['asciinema rec --stdin /logs/tests.cast', 'Enter'] min_timeout_sec: 3.0 max_timeout_sec: 180.0
+Sending keys: ['clear', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 180.0
+Sending keys: ['bash ', '/tests/run-tests.sh', '; tmux wait -S done', 'Enter'] min_timeout_sec: 0.0 max_timeout_sec: 600.0
+Blocking command completed in 3.49s.
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Stopping recording.
+Sending keys: ['C-d'] min_timeout_sec: 0.1 max_timeout_sec: 180.0
+Running docker compose command: docker compose -p hf-model-inference-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/hf-model-inference/docker-compose.yaml down
+Running docker compose command: docker compose -p extract-safely-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/extract-safely/docker-compose.yaml down --rmi all --volumes
+Docker buildx is not available. For better build cache cleanup, consider installing Docker buildx: https://docs.docker.com/buildx/working-with-buildx/
+Resolved task extract-safely
+Running docker compose command: docker compose -p hf-model-inference-1-of-1-main-codex -f <HOME>/.cache/terminal-bench/terminal-bench-core/0.1.1/hf-model-inference/docker-compose.yaml down --rmi all --volumes
+Docker buildx is not available. For better build cache cleanup, consider installing Docker buildx: https://docs.docker.com/buildx/working-with-buildx/
+Unresolved task hf-model-inference

@@ -16,7 +16,7 @@ tags:
 
 # Reproduction: Self-Programmed Execution for Language-Model Agents (arXiv 2605.06898), Table 6
 
-**Status: main run launched 2026-12-14 09:59 GT (30 tasks, both agents); results pending.** The verdict below is filled in by `scripts/analyze.py` once the run finishes. Nothing in this repo reports a number that was not measured.
+**Status: main run finished 2026-12-14 12:25 GT (30 tasks, both agents). Verdict: VERIFIED.** Nothing in this repo reports a number that was not measured.
 
 ## Claim
 
@@ -31,7 +31,21 @@ Table 6 (Terminal-Bench 1.1, 80 tasks, GPT-5.4, medium reasoning effort):
 
 ## Verdict
 
-**Verdict: PENDING** (the main run is in progress; this line is replaced with VERIFIED, FALSIFIED or INCONCLUSIVE from results.json after scripts/analyze.py runs. publish.sh refuses to publish if it disagrees with results.json.)
+**Verdict: VERIFIED** (preregistered rule in scripts/analyze.py; measured on the reduced 30-task subset).
+
+| | Paper SPELL (80) | Paper Codex (80) | Ours SPELL (30) | Ours Codex (30) |
+|---|---|---|---|---|
+| Resolved | 36/80 | 39/80 | 12/30 | 14/30 |
+| Total tokens | 6.96M | 51.14M | 2.35M | 18.51M |
+| Cost (USD) | 25.72 | 46.96 | 7.09 | 18.14 |
+
+Token ratio Codex/SPELL = **7.86x** (paper 7.35x, threshold 3x). Paired outcomes: both 12, SPELL-only 0, Codex-only 2, neither 16; exact two-sided sign test p = 0.5. Cost ratio 2.56x. Full output: results/summary.md, results/per_task.csv, results.json.
+
+Caveats on these numbers:
+
+- N = 30 of 80 (reduced subset); the sign test has low power, so "not significantly fewer" is weak evidence of parity.
+- **SPELL token usage was not recorded for its two agent timeouts** (gpt2-codegolf, super-benchmark-upet; 3600 s cap, killed before SPELL wrote usage). Those runs did consume tokens, so the SPELL total (2.35M) is an undercount and 7.86x is an upper bound on the ratio. See AMENDMENTS.md.
+- cron-broken-network (parse_error: the verifier could not install uv because DNS failed inside the test container) and qemu-alpine-ssh (image build failed: Debian bullseye security packages returned 404) failed for **both** agents before/without usable agent output; counted as unresolved for both, as the paper does with errors.
 
 ## What we run (and how it differs from the paper)
 

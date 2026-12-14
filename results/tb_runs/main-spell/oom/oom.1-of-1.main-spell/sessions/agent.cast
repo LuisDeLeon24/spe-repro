@@ -1,0 +1,9 @@
+{"version": 2, "width": 160, "height": 40, "timestamp": 1797266645, "env": {"SHELL": "/bin/bash", "TERM": "tmux-256color"}}
+[0.003613, "o", "\u001b[?2004hroot@5ea935b27e9e:/app# "]
+[2.918007, "i", "clear\r"]
+[2.918214, "o", "clear\r\n\u001b[?2004l\r"]
+[2.919044, "o", "\u001b[H\u001b[J\u001b[3J"]
+[2.919152, "o", "\u001b[?2004h"]
+[2.919193, "o", "root@5ea935b27e9e:/app# "]
+[166.669536, "i", "\u0004"]
+[166.670046, "o", "\u001b[?2004l\r\r\nexit\r\n"]

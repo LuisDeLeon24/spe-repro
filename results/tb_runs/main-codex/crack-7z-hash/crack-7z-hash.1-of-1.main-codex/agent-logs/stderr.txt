@@ -1,0 +1,3 @@
+WARNING: proceeding, even though we could not update PATH: Refusing to create helper binaries under temporary dir "/tmp" (codex_home: "/tmp/bench-agent-runtime/codex/home")
+Reading additional input from stdin...
+2026-12-14T16:43:05.232418Z ERROR codex_core::tools::router: error=agent ids must be non-empty

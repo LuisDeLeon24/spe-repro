@@ -1,0 +1,28 @@
+{
+  "claim_id": "2605.06898/table-6",
+  "metric": "total-token ratio Codex CLI / SPELL (Terminal-Bench 1.1, GPT-5.4, medium effort)",
+  "reported": 7.35,
+  "measured": 7.86,
+  "threshold": 3.0,
+  "reported_resolved": {
+    "spell": "36/80",
+    "codex": "39/80"
+  },
+  "measured_resolved": {
+    "spell": "12/30",
+    "codex": "14/30"
+  },
+  "reported_cost_usd": {
+    "spell": 25.72,
+    "codex": 46.96
+  },
+  "measured_cost_usd": {
+    "spell": 7.09,
+    "codex": 18.14
+  },
+  "sign_test_p": 0.5,
+  "subset": "30 of 80 tasks (reduced, seed 20261214, difficulty-stratified)",
+  "verdict": "VERIFIED",
+  "entrypoint": "run.sh",
+  "hardware": "1x Linux VM, 8 vCPU / 15 GB RAM, local Docker 26.1"
+}

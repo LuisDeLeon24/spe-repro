@@ -1,0 +1,2 @@
+(quine completion (eval (do (quine prompt "Convert the file '/app/data.csv' into a Parquet file named '/app/data.parquet'. The CSV file contains sample data with headers.") (quote (!extend)) (think "Goal: convert /app/data.csv to /app/data.parquet. First inspect io namespace docs to confirm available file and shell helpers; then likely use a Python one-liner with pandas or pyarrow to perform the conversion.")
+'(!describe io)

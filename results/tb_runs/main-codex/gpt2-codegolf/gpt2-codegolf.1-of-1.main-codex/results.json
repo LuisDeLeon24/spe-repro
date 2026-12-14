@@ -1,0 +1,20 @@
+{
+    "id": "5b22f3f2-f188-4baa-8980-9ec1d5e9ad4f",
+    "trial_name": "gpt2-codegolf.1-of-1.main-codex",
+    "task_id": "gpt2-codegolf",
+    "instruction": "I have downloaded the gpt-2 weights stored as a TF .ckpt. Write me a dependency-free C file that samples from the model with arg-max sampling. Call your program gpt2.c, I will compile with gcc -O3 -lm. It should read the .ckpt and the .bpe file. Your c program must be <5000 bytes. I will run it ./a.out gpt2-124M.ckpt vocab.bpe \"[input string here]\" and you should continue the output under whatever GPT-2 would print for the next 20 tokens.",
+    "is_resolved": false,
+    "failure_mode": "unset",
+    "parser_results": {
+        "test_gpt2_implementation": "failed"
+    },
+    "recording_path": "main-codex/gpt2-codegolf/gpt2-codegolf.1-of-1.main-codex/sessions/agent.cast",
+    "total_input_tokens": 3822074,
+    "total_output_tokens": 78935,
+    "trial_started_at": "2026-12-14T16:27:00.707389+00:00",
+    "trial_ended_at": "2026-12-14T16:44:41.977481+00:00",
+    "agent_started_at": "2026-12-14T16:27:57.043077+00:00",
+    "agent_ended_at": "2026-12-14T16:44:18.866515+00:00",
+    "test_started_at": "2026-12-14T16:44:22.451687+00:00",
+    "test_ended_at": "2026-12-14T16:44:30.209822+00:00"
+}

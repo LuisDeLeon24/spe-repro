@@ -1,0 +1,2 @@
+(quine completion (eval (do (quine prompt "You need to create a file called \"solution.txt\" with the word found \"secrete_file.txt\" in the \"secrets.7z\" archive.\nThe final \"solution.txt\" should be located at \"/app/solution.txt\".") (quote (!extend)) (think "Need io docs before using effects. Then inspect /app, locate secrets.7z, extract secrete_file.txt, read its word, and write /app/solution.txt.")
+'(!describe io)))

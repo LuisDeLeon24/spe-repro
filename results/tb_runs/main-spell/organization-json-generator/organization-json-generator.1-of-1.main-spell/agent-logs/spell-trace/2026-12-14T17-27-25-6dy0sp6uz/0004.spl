@@ -1,0 +1,137 @@
+(quine completion (eval (do (quine prompt "Create a JSON processor that transforms CSV data into a structured JSON file following the schema defined in schema.json. Requirements: 1. Use the provided CSV files (departments.csv, employees.csv, projects.csv) as input data 2. Generate a file called 'organization.json' that follows the schema defined. 3. The output must include: Organization metadata, Department information with employees and projects, Statistical calculations") (quote (!extend)) (think "Need to inspect the available io capabilities before exploring schema.json and the CSV inputs, then implement a transformer that writes organization.json.") (quote (!describe io)) "IO — File operations, read-only exploration, shell commands, process execution and file watching.\n\n  (io/read-lines path)                      — read file as vector of line strings with first-line metadata\n  (io/read-lines path start end)             — line range [start, end) Python-style half-open\n  (io/read-file path)                        — read file as numbered-lines string\n  (io/read-file path start end)\n  (io/grep pattern path)           — recursive grep with line numbers (ERE by default; supports |, +, ?, {n,m}, and (...) groups)\n  (io/grep pattern path {:ignore-case true :include \"*.clj\" :context 20 :max-count 50})\n  ;; :context N returns N lines around each match — one call gets both the hit and the surrounding code\n  (io/glob pattern)\n  (io/glob pattern path {:type \"f\" :max-depth 5})\n  (io/git \"status\")                         — run an allowlisted read-only git subcommand\n  (io/str-replace path old new)              — replace string in file (must appear exactly once)\n  (io/str-replace path old new {:all true})\n  (io/replace-lines path start end content)  — deletes lines in half-open range [start, end)\n  (io/replace-lines path start start content) — inserts content before line start\n  (io/replace-lines path [[s e c] ...])      — multi-edit (line numbers refer to original file)\n  (io/sh command)                            — execute shell command, returns {:exit :out :err}\n  (io/sh command {:timeout 10})\n  (io/sh-test command)                       — build a zero-arg shell-backed fix-loop test thunk\n  (io/exec [cmd arg1 ...])                   — execute command directly (no shell)\n  (io/watch-send path handle)                — watch directory, send events as message to handle\n\nFunctions identical to Clojure: slurp, spit, write-file, exists?, directory?, stat, delete, copy, move, mkdir, mkdirs, cwd, env, temp-file.\n`ls` returns structured entries with `:name` and `:size`; directory names end with `/`.\n\nUse (!describe io :fn-name) for detailed docs on any function.\nAll io/ calls are effect functions — quote them in the trailing expression.\nRecommended functions: read-lines, grep, glob, replace-lines.\n\nCommon mistakes:\n\n1. calling io/* outside the quoted trailing expression\n2. forgetting !call-now when you need the result: '(io/read-file \"x\") evaluates but the result is lost\n3. using io/sh for everything — use io/str-replace to patch files, io/read-file to read them, io/grep to search them\n4. grep-then-read in two turns when one grep with :context N would suffice — prefer `(io/grep pat path {:context 20})` for \"find + see context\"\n\nIn examples, ▌ marks cursor position in a completion.\n\nRecommended usage pattern: Patch a file with io/str-replace.\n\nUse io/str-replace when you know the exact text to change. It avoids shell escaping issues entirely.\n  ...▌'(!call-now _ (io/str-replace \"/testbed/module.py\"\n        \"        for t in diophantine(eq, param)}\"\n        \"        for t in diophantine(eq, param, permute=permute)}\"))\n\nRecommended usage pattern: Write a script to a temp file and run it in one turn.\n\nWhen you need to run a multi-line Python script, write it to a file first to avoid shell heredoc escaping errors.\n  ...(def verify-script \"import sys\\nfrom pathlib import Path\\n...\")\n  ▌'(!call-now _ (io/write-file \"/tmp/verify.py\" verify-script) result (io/sh \"python /tmp/verify.py\"))\n\nDo NOT embed multi-line Python in io/sh heredocs — nested quoting between Spell strings, shell heredocs, and Python strings is fragile and causes SyntaxError.\n\nRecommended usage pattern: Read and replace by line number.\n\n1. Read the file to see current contents.\n  ...▌'(!call-now code (io/read-lines \"main.py\"))\n\n2. Next turn: code is bound. Identify the line range, replace it.\n  ...(def code [\"def greet():\" \"    print('hello')\" ...])\n  ▌(think \"Line 2 needs updating.\")\n  '(io/replace-lines \"main.py\" 2 3 \"    print('goodbye')\")\n\nRecommended usage pattern: Explore multiple files and persist relevant snippets.\n\n1. Peek full file with one-turn lifetime.\n  ...▌'(!peek-now file-lines (io/read-lines \"main.py\"))\n\n2. Next turn: file-lines is available. Persist relevant snippets and peek another file.\n  ...(def file-lines [\"... many lines ...\"])\n  (rethink 2 \"!peek-now call and binding(s) disappear unless you persist what you need.\")\n  ▌(persist fn-defn (subvec file-lines 99 111))\n  '(!peek-now test-lines (io/read-lines \"test_main.py\"))\n\n3. Next turn: fn-defn stays in context while the prior !peek-now call and file-lines disappear. test-lines is now available.\n  ...\n  (persist fn-defn [\"def target_fn(...):\" \"    ...\"])\n  '(!peek-now test-lines (io/read-lines \"test_main.py\"))\n  (def test-lines [\"... many lines ...\"])\n  (rethink 2 \"!peek-now call and binding(s) disappear unless you persist what you need.\")\n  ▌...\n\nRecommended usage pattern: Grep through large files.\n\n1. Read the file.\n  ...▌'(!call-now code (io/read-file \"big-module.py\"))\n\n2. Next turn: file was too large and got truncated. Rethink to discard it, then grep for what you need.\n  ...(def code \"1: import os\\n2: import sys\\n...\\n... [truncated, 58302 chars total]\")\n  ▌(rethink \"File too large to scan inline. Grep for the target instead.\")\n  '(!call-now matches (io/grep \"def handle_request\" \"big-module.py\"))\n" (think "Inspect the schema and sample/input structure before writing the transformer. Read the schema and the first chunk of each CSV, plus the directory listing to confirm file names and any existing implementation scaffold.") (quote (!call-now files (io/ls ".") schema-lines (io/read-lines "schema.json") department-lines (io/read-lines "departments.csv" 1 40) employee-lines (io/read-lines "employees.csv" 1 60) project-lines (io/read-lines "projects.csv" 1 60))) (def files [{:name "data/", :size 4096} {:name "schema.json", :size 3420}]) (def schema-lines (first-line 1 [
+ "{" ;   1
+ "  \"$schema\": \"http://json-schema.org/draft-07/schema#\"," ;   2
+ "  \"type\": \"object\"," ;   3
+ "  \"required\": [\"metadata\", \"organization\", \"statistics\"]," ;   4
+ "  \"properties\": {" ;   5
+ "    \"metadata\": {" ;   6
+ "      \"type\": \"object\"," ;   7
+ "      \"required\": [\"version\", \"timestamp\", \"generator\"]," ;   8
+ "      \"properties\": {" ;   9
+ "        \"version\": { \"type\": \"string\" }," ;  10
+ "        \"timestamp\": { \"type\": \"string\", \"format\": \"date-time\" }," ;  11
+ "        \"generator\": { \"type\": \"string\" }" ;  12
+ "      }" ;  13
+ "    }," ;  14
+ "    \"organization\": {" ;  15
+ "      \"type\": \"object\"," ;  16
+ "      \"required\": [\"name\", \"founded\", \"departments\"]," ;  17
+ "      \"properties\": {" ;  18
+ "        \"name\": { \"type\": \"string\" }," ;  19
+ "        \"founded\": { \"type\": \"string\", \"format\": \"date\" }," ;  20
+ "        \"departments\": {" ;  21
+ "          \"type\": \"array\"," ;  22
+ "          \"minItems\": 3," ;  23
+ "          \"items\": {" ;  24
+ "            \"type\": \"object\"," ;  25
+ "            \"required\": [\"id\", \"name\", \"budget\", \"employees\", \"projects\"]," ;  26
+ "            \"properties\": {" ;  27
+ "              \"id\": { \"type\": \"string\" }," ;  28
+ "              \"name\": { \"type\": \"string\" }," ;  29
+ "              \"budget\": { \"type\": \"number\", \"minimum\": 0 }," ;  30
+ "              \"employees\": {" ;  31
+ "                \"type\": \"array\"," ;  32
+ "                \"minItems\": 2," ;  33
+ "                \"items\": {" ;  34
+ "                  \"type\": \"object\"," ;  35
+ "                  \"required\": [\"id\", \"name\", \"position\", \"skills\", \"years_of_service\"]," ;  36
+ "                  \"properties\": {" ;  37
+ "                    \"id\": { \"type\": \"string\" }," ;  38
+ "                    \"name\": { \"type\": \"string\" }," ;  39
+ "                    \"position\": { \"type\": \"string\" }," ;  40
+ "                    \"skills\": {" ;  41
+ "                      \"type\": \"array\"," ;  42
+ "                      \"minItems\": 1," ;  43
+ "                      \"items\": { \"type\": \"string\" }" ;  44
+ "                    }," ;  45
+ "                    \"years_of_service\": { \"type\": \"integer\", \"minimum\": 0 }" ;  46
+ "                  }" ;  47
+ "                }" ;  48
+ "              }," ;  49
+ "              \"projects\": {" ;  50
+ "                \"type\": \"array\"," ;  51
+ "                \"items\": {" ;  52
+ "                  \"type\": \"object\"," ;  53
+ "                  \"required\": [\"name\", \"status\", \"members\", \"deadline\"]," ;  54
+ "                  \"properties\": {" ;  55
+ "                    \"name\": { \"type\": \"string\" }," ;  56
+ "                    \"status\": { " ;  57
+ "                      \"type\": \"string\"," ;  58
+ "                      \"enum\": [\"Planning\", \"In Progress\", \"Testing\", \"Completed\", \"On Hold\"]" ;  59
+ "                    }," ;  60
+ "                    \"members\": {" ;  61
+ "                      \"type\": \"array\"," ;  62
+ "                      \"items\": { \"type\": \"string\" }" ;  63
+ "                    }," ;  64
+ "                    \"deadline\": { \"type\": \"string\", \"format\": \"date\" }" ;  65
+ "                  }" ;  66
+ "                }" ;  67
+ "              }" ;  68
+ "            }" ;  69
+ "          }" ;  70
+ "        }" ;  71
+ "      }" ;  72
+ "    }," ;  73
+ "    \"statistics\": {" ;  74
+ "      \"type\": \"object\"," ;  75
+ "      \"required\": [" ;  76
+ "        \"averageDepartmentBudget\", " ;  77
+ "        \"totalEmployees\", " ;  78
+ "        \"skillDistribution\", " ;  79
+ "        \"departmentSizes\", " ;  80
+ "        \"projectStatusDistribution\"," ;  81
+ "        \"averageYearsOfService\"" ;  82
+ "      ]," ;  83
+ "      \"properties\": {" ;  84
+ "        \"averageDepartmentBudget\": { \"type\": \"number\" }," ;  85
+ "        \"totalEmployees\": { \"type\": \"integer\" }," ;  86
+ "        \"skillDistribution\": {" ;  87
+ "          \"type\": \"object\"," ;  88
+ "          \"additionalProperties\": { \"type\": \"integer\" }" ;  89
+ "        }," ;  90
+ "        \"departmentSizes\": {" ;  91
+ "          \"type\": \"object\"," ;  92
+ "          \"additionalProperties\": { \"type\": \"integer\" }" ;  93
+ "        }," ;  94
+ "        \"projectStatusDistribution\": {" ;  95
+ "          \"type\": \"object\"," ;  96
+ "          \"additionalProperties\": { \"type\": \"integer\" }" ;  97
+ "        }," ;  98
+ "        \"averageYearsOfService\": { \"type\": \"number\" }" ;  99
+ "      }" ; 100
+ "    }" ; 101
+ "  }" ; 102
+ "}" ; 103
+])) (def department-lines {:error "File not found: departments.csv"}) (def employee-lines {:error "File not found: employees.csv"}) (def project-lines {:error "File not found: projects.csv"}) (think "The CSV paths at the repository root were wrong; the inputs are likely under data/. Next inspect that directory and load the CSV contents so I can map them into the schema and compute statistics.") (quote (!call-now data-files (io/ls "data") csv-paths (io/glob "*.csv" "data" {:type "f", :max-depth 2}) department-lines (io/read-lines "data/departments.csv" 1 60) employee-lines (io/read-lines "data/employees.csv" 1 120) project-lines (io/read-lines "data/projects.csv" 1 120))) (def data-files [{:name "departments.csv", :size 154} {:name "employees.csv", :size 992} {:name "projects.csv", :size 440}]) (def csv-paths {:exit 0, :out "data/departments.csv\ndata/employees.csv\ndata/projects.csv", :err ""}) (def department-lines (first-line 1 [
+ "id,name,budget" ; 1
+ "D001,Engineering,1500000" ; 2
+ "D002,Marketing,800000" ; 3
+ "D003,Human Resources,400000" ; 4
+ "D004,Research & Development,2000000" ; 5
+ "D005,Customer Support,600000" ; 6
+])) (def employee-lines (first-line 1 [
+ "id,name,position,skills,years_of_service,department_id" ;  1
+ "D001-E001,Cristiano Ronaldo,Manager,Python;Leadership;Project Management,10,D001" ;  2
+ "D001-E002,Bernardo Silva,Senior Developer,JavaScript;Python;Cloud Services,7,D001" ;  3
+ "D001-E003,Sergio Ramos,Team Lead,Java;C++;DevOps,12,D001" ;  4
+ "D002-E001,Kylian Mbappe,Designer,UI/UX Design;Communication;Marketing,5,D002" ;  5
+ "D002-E002,Vinicius Junior,Specialist,Content Creation;Marketing;Communication,3,D002" ;  6
+ "D003-E001,Antonio Silva,Director,Leadership;Communication;Project Management,8,D003" ;  7
+ "D003-E002,Diogo Dalot,Coordinator,SQL;Data Analysis;Communication,4,D003" ;  8
+ "D004-E001,Lewis Hamilton,Senior Developer,Python;Machine Learning;Data Analysis,9,D004" ;  9
+ "D004-E002,Charles Leclerc,Researcher,Research;Python;Data Analysis,6,D004" ; 10
+ "D004-E003,Max Verstappen,Analyst,SQL;Data Analysis;Machine Learning,7,D004" ; 11
+ "D005-E001,Jude Bellingham,Team Lead,Customer Service;Leadership;Communication,5,D005" ; 12
+ "D005-E002,Luka Modric,Specialist,Customer Service;Communication;Sales,11,D005" ; 13
+])) (def project-lines (first-line 1 [
+ "name,status,member_ids,deadline,department_id" ; 1
+ "Madrid,In Progress,D001-E001;D001-E002;D001-E003,2025-06-30,D001" ; 2
+ "Ferrari,Completed,D001-E002;D001-E003,2025-03-15,D001" ; 3
+ "RedBull,Planning,D002-E001;D002-E002,2025-09-10,D002" ; 4
+ "McLaren,In Progress,D003-E001;D003-E002,2025-07-20,D003" ; 5
+ "Mercedes,Testing,D004-E001;D004-E002;D004-E003,2025-05-15,D004" ; 6
+ "Hala,In Progress,D004-E002;D004-E003,2025-08-25,D004" ; 7
+ "United,On Hold,D005-E001;D005-E002,2025-11-30,D005" ; 8
+])) (think "I have the schema and all CSV inputs. Next step: generate a small Python transformer that reads data/*.csv, assembles the nested organization structure, computes the required statistics, validates the result shape (and against schema.json if jsonschema is available), and writes organization.json.") (def build-script (strings/join "\n" ["import csv" "import json" "from collections import Counter, defaultdict" "from datetime import datetime, timezone" "from pathlib import Path" "" "ROOT = Path('.')" "DATA_DIR = ROOT / 'data'" "SCHEMA_PATH = ROOT / 'schema.json'" "OUTPUT_PATH = ROOT / 'organization.json'" "" "def read_csv(path):" "    with path.open(newline='', encoding='utf-8') as f:" "        return list(csv.DictReader(f))" "" "department_rows = read_csv(DATA_DIR / 'departments.csv')" "employee_rows = read_csv(DATA_DIR / 'employees.csv')" "" "employees = []" "for row in employee_rows:" "    employees.append({" "        'id': row['id']," "        'name': row['name']," "        'position': row['position']," "        'skills': [skill.strip() for skill in row['skills'].split(';') if skill.strip()]," "        'years_of_service': int(row['years_of_service'])," "        'department_id': row['department_id']," "    })" "" "employees_by_id = {employee['id']: employee for employee in employees}" "employees_by_department = defaultdict(list)" "for employee in employees:" "    employees_by_department[employee['department_id']].append({" "        'id': employee['id']," "        'name': employee['name']," "        'position': employee['position']," "        'skills': employee['skills']," "        'years_of_service': employee['years_of_service']," "    })" "" "project_rows = read_csv(DATA_DIR / 'projects.csv')" "projects_by_department = defaultdict(list)" "for row in project_rows:" "    member_ids = [member_id.strip() for member_id in row['member_ids'].split(';') if member_id.strip()]" "    projects_by_department[row['department_id']].append({" "        'name': row['name']," "        'status': row['status']," "        'members': [employees_by_id.get(member_id, {'name': member_id})['name'] for member_id in member_ids]," "        'deadline': row['deadline']," "    })" "" "departments = []" "for row in department_rows:" "    dept_id = row['id']" "    departments.append({" "        'id': dept_id," "        'name': row['name']," "        'budget': int(row['budget'])," "        'employees': employees_by_department.get(dept_id, [])," "        'projects': projects_by_department.get(dept_id, [])," "    })" "" "skill_distribution = Counter()" "department_sizes = {}" "project_status_distribution = Counter()" "years_total = 0" "for department in departments:" "    department_sizes[department['name']] = len(department['employees'])" "    for employee in department['employees']:" "        skill_distribution.update(employee['skills'])" "        years_total += employee['years_of_service']" "    for project in department['projects']:" "        project_status_distribution[project['status']] += 1" "" "total_employees = sum(department_sizes.values())" "average_department_budget = round(sum(department['budget'] for department in departments) / len(departments), 2) if departments else 0.0" "average_years_of_service = round(years_total / total_employees, 2) if total_employees else 0.0" "max_years_of_service = max((employee['years_of_service'] for employee in employees), default=0)" "founded_year = max(1900, datetime.now(timezone.utc).year - max_years_of_service)" "" "output = {" "    'metadata': {" "        'version': '1.0'," "        'timestamp': datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z')," "        'generator': 'spell-csv-to-json'," "    }," "    'organization': {" "        'name': 'Structured Organization'," "        'founded': f'{founded_year:04d}-01-01'," "        'departments': departments," "    }," "    'statistics': {" "        'averageDepartmentBudget': average_department_budget," "        'totalEmployees': total_employees," "        'skillDistribution': dict(sorted(skill_distribution.items()))," "        'departmentSizes': department_sizes," "        'projectStatusDistribution': dict(sorted(project_status_distribution.items()))," "        'averageYearsOfService': average_years_of_service," "    }," "}" "" "allowed_statuses = {'Planning', 'In Progress', 'Testing', 'Completed', 'On Hold'}" "assert set(output.keys()) == {'metadata', 'organization', 'statistics'}" "assert all(key in output['metadata'] for key in ('version', 'timestamp', 'generator'))" "assert all(key in output['organization'] for key in ('name', 'founded', 'departments'))" "assert len(output['organization']['departments']) >= 3" "for department in output['organization']['departments']:" "    assert all(key in department for key in ('id', 'name', 'budget', 'employees', 'projects'))" "    assert department['budget'] >= 0" "    assert len(department['employees']) >= 2" "    for employee in department['employees']:" "        assert all(key in employee for key in ('id', 'name', 'position', 'skills', 'years_of_service'))" "        assert len(employee['skills']) >= 1" "        assert isinstance(employee['years_of_service'], int) and employee['years_of_service'] >= 0" "    for project in department['projects']:" "        assert all(key in project for key in ('name', 'status', 'members', 'deadline'))" "        assert project['status'] in allowed_statuses" "assert all(key in output['statistics'] for key in ('averageDepartmentBudget', 'totalEmployees', 'skillDistribution', 'departmentSizes', 'projectStatusDistribution', 'averageYearsOfService'))" "" "if SCHEMA_PATH.exists():" "    try:" "        import jsonschema" "        with SCHEMA_PATH.open(encoding='utf-8') as f:" "            schema = json.load(f)" "        jsonschema.validate(output, schema)" "    except ModuleNotFoundError:" "        pass" "" "with OUTPUT_PATH.open('w', encoding='utf-8') as f:" "    json.dump(output, f, indent=2)" "    f.write('\\n')" "" "summary = {" "    'written': str(OUTPUT_PATH)," "    'departmentCount': len(departments)," "    'employeeCount': total_employees," "    'projectCount': sum(len(department['projects']) for department in departments)," "    'averageDepartmentBudget': average_department_budget," "    'averageYearsOfService': average_years_of_service," "}" "print(json.dumps(summary, indent=2))"])) (quote (!call-now script-write (io/write-file "/tmp/build_organization.py" build-script) build-run (io/sh "python /tmp/build_organization.py"))) (def script-write {:ok "/tmp/build_organization.py"}) (def build-run {:exit 0, :out "{\n  \"written\": \"organization.json\",\n  \"departmentCount\": 5,\n  \"employeeCount\": 12,\n  \"projectCount\": 7,\n  \"averageDepartmentBudget\": 1060000.0,\n  \"averageYearsOfService\": 7.25\n}", :err ""}) (think "The transformation ran successfully and wrote organization.json, but the processor itself only exists in /tmp. Persist the implementation into the repository and inspect the generated output so I can confirm the final artifact is correct before finishing.")
+'(!call-now processor-write (io/write-file "json_processor.py" build-script)
+            organization-lines (io/read-lines "organization.json"))
