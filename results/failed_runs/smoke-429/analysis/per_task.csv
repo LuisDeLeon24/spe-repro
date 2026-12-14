@@ -1,0 +1,3 @@
+task_id,spell_resolved,codex_resolved,spell_tokens,codex_tokens,spell_cost_usd,codex_cost_usd,spell_status,codex_status,spell_error,codex_error
+hello-world,0,1,13060,15234,0.0601,0.0223,resolved,resolved,unknown_agent_error,
+fibonacci-server,0,0,0,25054,0,0.0414,error,error,unknown_agent_error,unknown_agent_error

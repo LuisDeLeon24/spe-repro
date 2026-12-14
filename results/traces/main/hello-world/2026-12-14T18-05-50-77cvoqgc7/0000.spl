@@ -1,0 +1,2 @@
+(quine completion (eval (do (quine prompt "Create a file called hello.txt in the current directory. Write \"Hello, world!\" to it. Make sure it ends in a newline. Don't make any other files or folders.") (quote (!extend)) (think "Need to create hello.txt with exactly \"Hello, world!\\n\" in the current directory. First inspect io/write-file docs before using the io effect namespace.")
+'(!describe io :write-file)))

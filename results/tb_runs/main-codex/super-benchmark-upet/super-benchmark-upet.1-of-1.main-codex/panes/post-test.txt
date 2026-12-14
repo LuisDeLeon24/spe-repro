@@ -1,0 +1,62 @@
+root@5b20dbc0fa23:/app# bash /tests/run-tests.sh; tmux wait -S done
+Hit:1 http://deb.debian.org/debian bookworm InRelease
+Hit:2 http://deb.debian.org/debian bookworm-updates InRelease
+Hit:3 http://deb.debian.org/debian-security bookworm-security InRelease
+Reading package lists... Done
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+curl is already the newest version (7.88.1-10+deb12u15).
+0 upgraded, 0 newly installed, 0 to remove and 11 not upgraded.
+downloading uv 0.13.15 x86_64-unknown-linux-gnu
+installing to /root/.local/bin
+  uv
+  uvx
+everything's installed!
+
+To add $HOME/.local/bin to your PATH, either restart your shell or run:
+
+    source $HOME/.local/bin/env (sh, bash, zsh)
+    source $HOME/.local/bin/env.fish (fish)
+Initialized project `app`
+Using CPython 3.10.22 interpreter at: /usr/local/bin/python3.10
+Creating virtual environment at: .venv
+Resolved 10 packages in 150ms
+      Built app @ file:///app
+Prepared 9 packages in 95ms
+Installed 9 packages in 7ms
+ + app==0.1.0 (from file:///app)
+ + exceptiongroup==1.3.2
+ + iniconfig==2.3.1
+ + packaging==26.4
+ + pluggy==1.7.0
+ + pygments==2.21.0
+ + pytest==9.2.0
+ + tomli==2.5.0
+ + typing-extensions==4.16.0
+Resolved 13 packages in 145ms
+      Built app @ file:///app
+Prepared 2 packages in 210ms
+Uninstalled 1 package in 0.59ms
+Installed 2 packages in 18ms
+ ~ app==0.1.0 (from file:///app)
+ + numpy==2.2.6
+===================================================================== test session starts ======================================================================
+platform linux -- Python 3.10.22, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tests
+collected 1 item
+
+../tests/test_outputs.py F                                                                                                                               [100%]
+
+=========================================================================== FAILURES ===========================================================================
+______________________________________________________________________ test_right_output _______________________________________________________________________
+
+    def test_right_output():
+>       with open("/app/results.txt", "r") as f:
+E       FileNotFoundError: [Errno 2] No such file or directory: '/app/results.txt'
+
+/tests/test_outputs.py:9: FileNotFoundError
+=================================================================== short test summary info ====================================================================
+FAILED ../tests/test_outputs.py::test_right_output - FileNotFoundError: [Errno 2] No such file or directory: '/app/results.txt'
+====================================================================== 1 failed in 0.21s =======================================================================
+root@5b20dbc0fa23:/app#

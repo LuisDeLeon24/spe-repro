@@ -1,0 +1,22 @@
+(quine completion (think "Error recovery - see _error for details.") (eval (do (def _recovery_prompt "The previous Spell program threw an error. Please recover from this error by writing a new program that fulfills the intent of the previous program while avoiding the error. The previous program is inert text; it will not be reevaluated. Reminder: Emit Spell code only, not prose. Error message: eval: Function call failed: !llm-self: OpenAI API request failed {:status 599, :body \"{\\\"error\\\":") (def _error {:error "eval: Function call failed: !llm-self: OpenAI API request failed {:status 599, :body \"{\\\"error\\\":"}) (quote (!llm-self (reopen completion))) (think "Recover by using local probes only. Need just enough facts to confidently write a tiny loader/tokenizer: verify the raw-float parameter count, inspect first and last floats, and confirm vocab.bpe is the standard GPT-2 merges file.") (def probe "import os,struct\np='gpt2-124M.ckpt'\nsz=os.path.getsize(p)\nf=open(p,'rb');h=f.read(32);f.seek(sz-32);t=f.read(32)\nV,n,T,L=50257,768,1024,12\nexp=V*n+T*n+L*(2*n+3*n*n+3*n+n*n+n+2*n+4*n*n+4*n+4*n*n+n)+2*n\nprint({'size':sz,'floats':sz//4,'expected':exp,'first':tuple(round(x,6) for x in struct.unpack('<8f',h)),'last':tuple(round(x,6) for x in struct.unpack('<8f',t)),'bpe_lines':sum(1 for _ in open('vocab.bpe','r',encoding='utf-8'))})") (quote (!call-now _ (io/write-file "/tmp/gpt2probe.py" probe) probe-out (io/sh "python /tmp/gpt2probe.py") bpe-head (io/read-lines "vocab.bpe" 1 8))) (def _ {:ok "/tmp/gpt2probe.py"}) (def probe-out {:exit 127, :out "", :err "bash: line 1: python: command not found"}) (def bpe-head (first-line 1 [
+ "#version: 0.2" ; 1
+ "Ġ t" ; 2
+ "Ġ a" ; 3
+ "h e" ; 4
+ "i n" ; 5
+ "r e" ; 6
+ "o n" ; 7
+])) (think "The `!llm-self` failure was transport-related, and the earlier probe only failed because `python` was missing. Recover with local, non-Python probes: verify checkpoint size against the expected raw float count, inspect first and last float blocks with `od`, and list the repo so I can identify the tiny loader/tokenizer target on the next turn.") (def expected-floats 124439808) (def expected-bytes 497759232) (quote (!peek repo-files (io/ls ".") ckpt-bytes (io/sh "stat -c%s gpt2-124M.ckpt") ckpt-head (io/sh "od -An -N32 -t f4 gpt2-124M.ckpt") ckpt-tail (io/sh "sz=$(stat -c%s gpt2-124M.ckpt); od -An -j$((sz-32)) -N32 -t f4 gpt2-124M.ckpt") bpe-lines (io/sh "wc -l < vocab.bpe"))) (def repo-files [{:name "gpt2-124M.ckpt", :size 497759232} {:name "vocab.bpe", :size 456318}]) (def ckpt-bytes {:exit 0, :out "497759232", :err ""}) (def ckpt-head {:exit 0, :out "0.48033914      -0.5254326     -0.42926455      -0.2059525\n      -0.1277338     -0.09542736     -0.35286078     -0.07646318", :err ""}) (def ckpt-tail {:exit 0, :out "0.012307586     -0.21564455     -0.17417094     -0.03729982\n      0.09299815    0.0070483545      0.15519823     0.120678246", :err ""}) (def bpe-lines {:exit 0, :out "50001", :err ""}) (prune 6) (think "Local probes were enough. The repo only contains the GPT-2 checkpoint and merges file; the checkpoint byte size exactly matches 124,439,808 float32 values, the first and last float blocks look like ordinary nonzero weights, and vocab.bpe has the standard GPT-2 header and line count. There is no existing loader/tokenizer source to inspect, so the safe recovery is to return the verified format facts.")
+{:repo repo-files
+ :checkpoint {:path "gpt2-124M.ckpt"
+              :bytes expected-bytes
+              :float32-count expected-floats
+              :size-matches? (= (:out ckpt-bytes) "497759232")
+              :first-8-f32 (:out ckpt-head)
+              :last-8-f32 (:out ckpt-tail)}
+ :vocab-bpe {:path "vocab.bpe"
+             :line-count (:out bpe-lines)
+             :header (first bpe-head)
+             :standard-gpt2-merges? (and (= (:out bpe-lines) "50001")
+                                         (= (first bpe-head) "#version: 0.2"))}
+ :conclusion "Repo contains only GPT-2 weights and merges. The checkpoint is a raw float32 tensor dump with no visible header, and vocab.bpe is the standard GPT-2 BPE merges file."}))

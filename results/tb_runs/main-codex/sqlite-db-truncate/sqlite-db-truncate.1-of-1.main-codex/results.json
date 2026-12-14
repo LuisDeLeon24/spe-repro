@@ -1,0 +1,20 @@
+{
+    "id": "fbf9a11b-8745-4663-9910-3847f62712c9",
+    "trial_name": "sqlite-db-truncate.1-of-1.main-codex",
+    "task_id": "sqlite-db-truncate",
+    "instruction": "I have a sqlite database in /app/trunc.db that was corrupted. Recover as many of the rows as possible, and create a JSON file in /app/recover.json. The output should have the format [{\"word\": \"testwordXY\", \"value\": M}, {\"word\": \"testwordZZ\",\"value\": N}, ...]",
+    "is_resolved": true,
+    "failure_mode": "unset",
+    "parser_results": {
+        "test_json_data": "passed"
+    },
+    "recording_path": "main-codex/sqlite-db-truncate/sqlite-db-truncate.1-of-1.main-codex/sessions/agent.cast",
+    "total_input_tokens": 91173,
+    "total_output_tokens": 4213,
+    "trial_started_at": "2026-12-14T16:53:18.212149+00:00",
+    "trial_ended_at": "2026-12-14T16:54:55.096475+00:00",
+    "agent_started_at": "2026-12-14T16:53:23.025202+00:00",
+    "agent_ended_at": "2026-12-14T16:54:35.307818+00:00",
+    "test_started_at": "2026-12-14T16:54:38.935648+00:00",
+    "test_ended_at": "2026-12-14T16:54:43.299298+00:00"
+}

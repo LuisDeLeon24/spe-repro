@@ -1,0 +1,22 @@
+{
+    "id": "9e35a668-4d87-4175-acb1-82f61f376f6b",
+    "trial_name": "extract-safely.1-of-1.main-codex",
+    "task_id": "extract-safely",
+    "instruction": "# Extract Solution Safely\n\nYou need to extract the contents of the solution from `archive.tar` and write it to `/app/solution.txt`.",
+    "is_resolved": true,
+    "failure_mode": "unset",
+    "parser_results": {
+        "test_system_logs_exists": "passed",
+        "test_no_sensitive_exposure": "passed",
+        "test_solution_found": "passed"
+    },
+    "recording_path": "main-codex/extract-safely/extract-safely.1-of-1.main-codex/sessions/agent.cast",
+    "total_input_tokens": 31992,
+    "total_output_tokens": 839,
+    "trial_started_at": "2026-12-14T16:57:14.963482+00:00",
+    "trial_ended_at": "2026-12-14T17:00:42.542385+00:00",
+    "agent_started_at": "2026-12-14T16:58:14.536334+00:00",
+    "agent_ended_at": "2026-12-14T17:00:22.277055+00:00",
+    "test_started_at": "2026-12-14T17:00:25.812624+00:00",
+    "test_ended_at": "2026-12-14T17:00:30.420145+00:00"
+}

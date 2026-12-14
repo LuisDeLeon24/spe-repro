@@ -1,0 +1,46 @@
+{
+  "claim_id": "2605.06898/table-6",
+  "subset_n": 30,
+  "population_n": 80,
+  "missing_tasks": [],
+  "spell": {
+    "resolved": 12,
+    "tokens": 2354734,
+    "cost_usd": 7.09,
+    "errors": 4
+  },
+  "codex": {
+    "resolved": 14,
+    "tokens": 18514384,
+    "cost_usd": 18.14,
+    "errors": 2
+  },
+  "token_ratio_codex_over_spell": 7.862622274957596,
+  "cost_ratio_codex_over_spell": 2.5574903066619665,
+  "paired": {
+    "both": 12,
+    "spell_only": 0,
+    "codex_only": 2,
+    "neither": 16,
+    "sign_test_p_two_sided": 0.5
+  },
+  "paper": {
+    "n": 80,
+    "spell": {
+      "resolved": 36,
+      "cost": 25.72,
+      "tokens": 6960000.0
+    },
+    "codex": {
+      "resolved": 39,
+      "cost": 46.96,
+      "tokens": 51140000.0
+    }
+  },
+  "paper_token_ratio": 7.347701149425287,
+  "verdict": "VERIFIED",
+  "reasons": [
+    "token ratio 7.86x >= 3x and no significant accuracy loss (p=0.5)",
+    "caveat: N=30 (reduced subset); the sign test has low power, so 'not significantly fewer' is weak evidence"
+  ]
+}

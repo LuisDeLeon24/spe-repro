@@ -1,0 +1,14 @@
+{
+  "agent": "spell-codex",
+  "model": "openai/gpt-5.4",
+  "latency_s": 88.2,
+  "input_tokens": 150468,
+  "cached_input_tokens": 135552,
+  "cache_write_input_tokens": 0,
+  "visible_output_tokens": 6050,
+  "reasoning_output_tokens": 3445,
+  "total_input_tokens": 150468,
+  "total_output_tokens": 9495,
+  "cost_usd": 0.161928,
+  "cost_source": "estimated_with_reasoning"
+}

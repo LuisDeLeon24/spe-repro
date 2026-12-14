@@ -1,0 +1,68 @@
+root@f891b7a963b0:/app# bash /tests/run-tests.sh; tmux wait -S done
+Hit:1 http://security.ubuntu.com/ubuntu noble-security InRelease
+Hit:2 http://archive.ubuntu.com/ubuntu noble InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+Reading package lists... Done
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+curl is already the newest version (8.5.0-2ubuntu10.16).
+0 upgraded, 0 newly installed, 0 to remove and 50 not upgraded.
+downloading uv 0.13.15 x86_64-unknown-linux-gnu
+installing to /root/.local/bin
+  uv
+  uvx
+everything's installed!
+WARN: The following commands are shadowed by other commands in your PATH: uv uvx
+error: Cannot initialize a project in `/app` because `pyproject.toml` already exists
+Resolved 7 packages in 1ms
+Checked 6 packages in 0.32ms
+===================================================================== test session starts ======================================================================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tests
+collected 4 items
+
+../tests/test_outputs.py .F..                                                                                                                            [100%]
+
+=========================================================================== FAILURES ===========================================================================
+_____________________________________________________________________ test_image_compiles ______________________________________________________________________
+
+    def test_image_compiles():
+        result = subprocess.run(
+            ["gcc", "-o", "/app/image", "/app/image.c", "-lm"],
+            capture_output=True,
+            text=True,
+        )
+        assert result.returncode == 0, f"Compilation failed: {result.stderr}"
+>       assert len(zlib.compress(open("/app/image.c").read().encode())) < 10000
+E       assert 126109 < 10000
+E        +  where 126109 = len(b'x\x9c\xd4\xbdK\xcb,\xcb\x92\xa67\xaf_\xb1\xa9\x9aH\x1a\x88\xcc\xc8;tk\xa4FU\xa0\x81@\r\x12(5\xc8\xab\xfa@Q\r]\xd5P?_..._\xbf\x1
+9S\x8eq\xcfkB\xdf\x9e\x06\x03\xb7\xd1\xfc\x95\x87\xf4\x9d\xfc\xfe\xe1\xdb\xfe\xf8\xdb\x17\xff\x1fw\xe3\x14\xbe')
+E        +    where b'x\x9c\xd4\xbdK\xcb,\xcb\x92\xa67\xaf_\xb1\xa9\x9aH\x1a\x88\xcc\xc8;tk\xa4FU\xa0\x81@\r\x12(5\xc8\xab\xfa@Q\r]\xd5P?_..._\xbf\x19S\x8eq\xcf
+kB\xdf\x9e\x06\x03\xb7\xd1\xfc\x95\x87\xf4\x9d\xfc\xfe\xe1\xdb\xfe\xf8\xdb\x17\xff\x1fw\xe3\x14\xbe' = <built-in function compress>(b'#include <stdio.h>\n#inclu
+de <stdlib.h>\n\n#define WIDTH 800\n#define HEIGHT 600\n#define PIXELS (WIDTH * HEIGHT)\n\...   if (fclose(out) != 0) {\n        perror("close reconstructed.ppm
+");\n        return 1;\n    }\n\n    return 0;\n}\n')
+E        +      where <built-in function compress> = zlib.compress
+E        +      and   b'#include <stdio.h>\n#include <stdlib.h>\n\n#define WIDTH 800\n#define HEIGHT 600\n#define PIXELS (WIDTH * HEIGHT)\n\...   if (fclose(out
+) != 0) {\n        perror("close reconstructed.ppm");\n        return 1;\n    }\n\n    return 0;\n}\n' = <built-in method encode of str object at 0x7f9a90de0010
+>()
+E        +        where <built-in method encode of str object at 0x7f9a90de0010> = '#include <stdio.h>\n#include <stdlib.h>\n\n#define WIDTH 800\n#define HEIGHT
+ 600\n#define PIXELS (WIDTH * HEIGHT)\n\n...   if (fclose(out) != 0) {\n        perror("close reconstructed.ppm");\n        return 1;\n    }\n\n    return 0;\n}
+\n'.encode
+E        +          where '#include <stdio.h>\n#include <stdlib.h>\n\n#define WIDTH 800\n#define HEIGHT 600\n#define PIXELS (WIDTH * HEIGHT)\n\n...   if (fclose
+(out) != 0) {\n        perror("close reconstructed.ppm");\n        return 1;\n    }\n\n    return 0;\n}\n' = <built-in method read of _io.TextIOWrapper object a
+t 0x7f9a912a99a0>()
+E        +            where <built-in method read of _io.TextIOWrapper object at 0x7f9a912a99a0> = <_io.TextIOWrapper name='/app/image.c' mode='r' encoding='UTF
+-8'>.read
+E        +              where <_io.TextIOWrapper name='/app/image.c' mode='r' encoding='UTF-8'> = open('/app/image.c')
+
+/tests/test_outputs.py:21: AssertionError
+============================================================================ PASSES ============================================================================
+=================================================================== short test summary info ====================================================================
+PASSED ../tests/test_outputs.py::test_image_c_exists
+PASSED ../tests/test_outputs.py::test_runs_and_produces_output
+PASSED ../tests/test_outputs.py::test_image_similarity
+FAILED ../tests/test_outputs.py::test_image_compiles - assert 126109 < 10000
+================================================================= 1 failed, 3 passed in 0.57s ==================================================================
+root@f891b7a963b0:/app#

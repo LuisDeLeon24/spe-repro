@@ -1,0 +1,21 @@
+{
+    "id": "e59fc3e2-6f08-4d2d-b107-6d324ebd2bea",
+    "trial_name": "crack-7z-hash.1-of-1.main-codex",
+    "task_id": "crack-7z-hash",
+    "instruction": "You need to create a file called \"solution.txt\" with the word found \"secrete_file.txt\" in the \"secrets.7z\" archive.\nThe password is unknown, but I know that the password is a 4-digit number.\nUse the john the ripper binaries in the \"/app/john/run\" directory.\nThe final \"solution.txt\" should be located at \"/app/solution.txt\".",
+    "is_resolved": true,
+    "failure_mode": "unset",
+    "parser_results": {
+        "test_solution_file": "passed",
+        "test_solution_content": "passed"
+    },
+    "recording_path": "main-codex/crack-7z-hash/crack-7z-hash.1-of-1.main-codex/sessions/agent.cast",
+    "total_input_tokens": 335511,
+    "total_output_tokens": 4036,
+    "trial_started_at": "2026-12-14T16:36:18.372485+00:00",
+    "trial_ended_at": "2026-12-14T16:44:01.920584+00:00",
+    "agent_started_at": "2026-12-14T16:42:08.963656+00:00",
+    "agent_ended_at": "2026-12-14T16:43:42.216024+00:00",
+    "test_started_at": "2026-12-14T16:43:45.824011+00:00",
+    "test_ended_at": "2026-12-14T16:43:50.216143+00:00"
+}

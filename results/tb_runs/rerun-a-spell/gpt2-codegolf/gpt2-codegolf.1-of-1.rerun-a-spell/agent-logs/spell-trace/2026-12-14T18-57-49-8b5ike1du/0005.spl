@@ -1,0 +1,16 @@
+(quine completion (think "Error recovery - see _error for details.") (eval (do (def _recovery_prompt "The previous Spell program threw an error. Please recover from this error by writing a new program that fulfills the intent of the previous program while avoiding the error. The previous program is inert text; it will not be reevaluated. Reminder: Emit Spell code only, not prose. Error message: eval: Function call failed: !llm-self: OpenAI API request failed {:status 599, :body \"{\\\"error\\\":") (def _error {:error "eval: Function call failed: !llm-self: OpenAI API request failed {:status 599, :body \"{\\\"error\\\":"}) (quote (!llm-self (reopen completion))) (think "Recover by using local probes only. Need just enough facts to confidently write a tiny loader/tokenizer: verify the raw-float parameter count, inspect first and last floats, and confirm vocab.bpe is the standard GPT-2 merges file.") (def probe "import os,struct\np='gpt2-124M.ckpt'\nsz=os.path.getsize(p)\nf=open(p,'rb');h=f.read(32);f.seek(sz-32);t=f.read(32)\nV,n,T,L=50257,768,1024,12\nexp=V*n+T*n+L*(2*n+3*n*n+3*n+n*n+n+2*n+4*n*n+4*n+4*n*n+n)+2*n\nprint({'size':sz,'floats':sz//4,'expected':exp,'first':tuple(round(x,6) for x in struct.unpack('<8f',h)),'last':tuple(round(x,6) for x in struct.unpack('<8f',t)),'bpe_lines':sum(1 for _ in open('vocab.bpe','r',encoding='utf-8'))})") (quote (!call-now _ (io/write-file "/tmp/gpt2probe.py" probe) probe-out (io/sh "python /tmp/gpt2probe.py") bpe-head (io/read-lines "vocab.bpe" 1 8))) (def _ {:ok "/tmp/gpt2probe.py"}) (def probe-out {:exit 127, :out "", :err "bash: line 1: python: command not found"}) (def bpe-head (first-line 1 [
+ "#version: 0.2" ; 1
+ "Ġ t" ; 2
+ "Ġ a" ; 3
+ "h e" ; 4
+ "i n" ; 5
+ "r e" ; 6
+ "o n" ; 7
+])) (think "The `!llm-self` failure was transport-related, and the earlier probe only failed because `python` was missing. Recover with local, non-Python probes: verify checkpoint size against the expected raw float count, inspect first and last float blocks with `od`, and list the repo so I can identify the tiny loader/tokenizer target on the next turn.")
+(def expected-floats 124439808)
+(def expected-bytes 497759232)
+'(!peek repo-files (io/ls ".")
+         ckpt-bytes (io/sh "stat -c%s gpt2-124M.ckpt")
+         ckpt-head (io/sh "od -An -N32 -t f4 gpt2-124M.ckpt")
+         ckpt-tail (io/sh "sz=$(stat -c%s gpt2-124M.ckpt); od -An -j$((sz-32)) -N32 -t f4 gpt2-124M.ckpt")
+         bpe-lines (io/sh "wc -l < vocab.bpe")))))

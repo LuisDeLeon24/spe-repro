@@ -1,0 +1,260 @@
+(quine completion (eval (do (quine prompt "Train a roberta-base model on the RTE dataset using the UPET method with the `run.py` script. Report eval accuracy as a json structured as follows: {\"eval_accuracy\": 0.0} (replace 0.0 with the actual value).\n\nAdditional instructions:\n1. Run for only 1 epoch. 2. Set 5 examples per label, seed=42, and other hyperparameters taken from the example in the repository readme file.\n\nGit repository: https://github.com/wjn1996/UPET\nCommit hash: 4701c3c62441077cc44a6553bf6ae909d99b8351") (quote (!extend)) (think "Need inspect io docs before using tools. Then clone the repo at the specified commit, read the README example hyperparameters, run run.py for RTE with roberta-base using UPET for 1 epoch, 5 examples per label, seed 42, capture eval accuracy, and finish with a JSON object containing eval_accuracy.") (quote (!describe io)) "IO — File operations, read-only exploration, shell commands, process execution and file watching.\n\n  (io/read-lines path)                      — read file as vector of line strings with first-line metadata\n  (io/read-lines path start end)             — line range [start, end) Python-style half-open\n  (io/read-file path)                        — read file as numbered-lines string\n  (io/read-file path start end)\n  (io/grep pattern path)           — recursive grep with line numbers (ERE by default; supports |, +, ?, {n,m}, and (...) groups)\n  (io/grep pattern path {:ignore-case true :include \"*.clj\" :context 20 :max-count 50})\n  ;; :context N returns N lines around each match — one call gets both the hit and the surrounding code\n  (io/glob pattern)\n  (io/glob pattern path {:type \"f\" :max-depth 5})\n  (io/git \"status\")                         — run an allowlisted read-only git subcommand\n  (io/str-replace path old new)              — replace string in file (must appear exactly once)\n  (io/str-replace path old new {:all true})\n  (io/replace-lines path start end content)  — deletes lines in half-open range [start, end)\n  (io/replace-lines path start start content) — inserts content before line start\n  (io/replace-lines path [[s e c] ...])      — multi-edit (line numbers refer to original file)\n  (io/sh command)                            — execute shell command, returns {:exit :out :err}\n  (io/sh command {:timeout 10})\n  (io/sh-test command)                       — build a zero-arg shell-backed fix-loop test thunk\n  (io/exec [cmd arg1 ...])                   — execute command directly (no shell)\n  (io/watch-send path handle)                — watch directory, send events as message to handle\n\nFunctions identical to Clojure: slurp, spit, write-file, exists?, directory?, stat, delete, copy, move, mkdir, mkdirs, cwd, env, temp-file.\n`ls` returns structured entries with `:name` and `:size`; directory names end with `/`.\n\nUse (!describe io :fn-name) for detailed docs on any function.\nAll io/ calls are effect functions — quote them in the trailing expression.\nRecommended functions: read-lines, grep, glob, replace-lines.\n\nCommon mistakes:\n\n1. calling io/* outside the quoted trailing expression\n2. forgetting !call-now when you need the result: '(io/read-file \"x\") evaluates but the result is lost\n3. using io/sh for everything — use io/str-replace to patch files, io/read-file to read them, io/grep to search them\n4. grep-then-read in two turns when one grep with :context N would suffice — prefer `(io/grep pat path {:context 20})` for \"find + see context\"\n\nIn examples, ▌ marks cursor position in a completion.\n\nRecommended usage pattern: Patch a file with io/str-replace.\n\nUse io/str-replace when you know the exact text to change. It avoids shell escaping issues entirely.\n  ...▌'(!call-now _ (io/str-replace \"/testbed/module.py\"\n        \"        for t in diophantine(eq, param)}\"\n        \"        for t in diophantine(eq, param, permute=permute)}\"))\n\nRecommended usage pattern: Write a script to a temp file and run it in one turn.\n\nWhen you need to run a multi-line Python script, write it to a file first to avoid shell heredoc escaping errors.\n  ...(def verify-script \"import sys\\nfrom pathlib import Path\\n...\")\n  ▌'(!call-now _ (io/write-file \"/tmp/verify.py\" verify-script) result (io/sh \"python /tmp/verify.py\"))\n\nDo NOT embed multi-line Python in io/sh heredocs — nested quoting between Spell strings, shell heredocs, and Python strings is fragile and causes SyntaxError.\n\nRecommended usage pattern: Read and replace by line number.\n\n1. Read the file to see current contents.\n  ...▌'(!call-now code (io/read-lines \"main.py\"))\n\n2. Next turn: code is bound. Identify the line range, replace it.\n  ...(def code [\"def greet():\" \"    print('hello')\" ...])\n  ▌(think \"Line 2 needs updating.\")\n  '(io/replace-lines \"main.py\" 2 3 \"    print('goodbye')\")\n\nRecommended usage pattern: Explore multiple files and persist relevant snippets.\n\n1. Peek full file with one-turn lifetime.\n  ...▌'(!peek-now file-lines (io/read-lines \"main.py\"))\n\n2. Next turn: file-lines is available. Persist relevant snippets and peek another file.\n  ...(def file-lines [\"... many lines ...\"])\n  (rethink 2 \"!peek-now call and binding(s) disappear unless you persist what you need.\")\n  ▌(persist fn-defn (subvec file-lines 99 111))\n  '(!peek-now test-lines (io/read-lines \"test_main.py\"))\n\n3. Next turn: fn-defn stays in context while the prior !peek-now call and file-lines disappear. test-lines is now available.\n  ...\n  (persist fn-defn [\"def target_fn(...):\" \"    ...\"])\n  '(!peek-now test-lines (io/read-lines \"test_main.py\"))\n  (def test-lines [\"... many lines ...\"])\n  (rethink 2 \"!peek-now call and binding(s) disappear unless you persist what you need.\")\n  ▌...\n\nRecommended usage pattern: Grep through large files.\n\n1. Read the file.\n  ...▌'(!call-now code (io/read-file \"big-module.py\"))\n\n2. Next turn: file was too large and got truncated. Rethink to discard it, then grep for what you need.\n  ...(def code \"1: import os\\n2: import sys\\n...\\n... [truncated, 58302 chars total]\")\n  ▌(rethink \"File too large to scan inline. Grep for the target instead.\")\n  '(!call-now matches (io/grep \"def handle_request\" \"big-module.py\"))\n" (think "Clone the repo at the requested commit and inspect the README for the example hyperparameters needed to build the 1-epoch RTE UPET command.") (quote (!call-now setup (io/sh "rm -rf /tmp/UPET && git clone https://github.com/wjn1996/UPET /tmp/UPET && cd /tmp/UPET && git checkout 4701c3c62441077cc44a6553bf6ae909d99b8351" {:timeout 300}) readme-hits (io/grep "run.py|RTE|roberta-base|UPET|epoch|num_train_epochs|seed|few[- ]?shot|examples per label" "/tmp/UPET/README.md" {:context 8, :ignore-case true, :max-count 80}))) (def setup {:exit 0, :out "", :err "Cloning into '/tmp/UPET'...\nNote: switching to '4701c3c62441077cc44a6553bf6ae909d99b8351'.\n\nYou are in 'detached HEAD' state. You can look around, make experimental\nchanges and commit them, and you can discard any commits you make in this\nstate without impacting any branches by switching back to a branch.\n\nIf you want to create a new branch to retain commits you create, you may\ndo so (now or later) by using -c with the switch command. Example:\n\n  git switch -c <new-branch-name>\n\nOr undo this operation with:\n\n  git switch -\n\nTurn off this advice by setting config variable advice.detachedHead to false\n\nHEAD is now at 4701c3c Merge pull request #1 from wjn1996/wjn-pr"}) (def readme-hits {:exit 0, :out "/tmp/UPET/README.md:1:# UPET: Uncertainty-aware Parameter-Efficient Tuning for Semi-supervised Language Understanding\n/tmp/UPET/README.md-2-\n/tmp/UPET/README.md-3-\n/tmp/UPET/README.md-4-Head Tuning: Training the model with CLS head, whith or whitout prefix / adapter\n/tmp/UPET/README.md-5-Prompt Tuning: Training the model with prompt and verbalizer (MLM head), whith or whitout prefix / adapter\n/tmp/UPET/README.md-6-\n/tmp/UPET/README.md-7-augment definition：\n/tmp/UPET/README.md-8-e.g.,\n/tmp/UPET/README.md-9---prefix -> --head-prefix or --prompt-prefix\n--\n/tmp/UPET/README.md-32-### Data\n/tmp/UPET/README.md-33-For SuperGLUE and SQuAD datasets, we download them from the Huggingface Datasets APIs (embedded in our codes).\n/tmp/UPET/README.md-34-\n/tmp/UPET/README.md-35-For sequence tagging (NER, SRL) datasets, we prepare a non-official packup [here](https://zenodo.org/record/6318701/files/P-tuning-v2_data.tar.gz?download=1). \n/tmp/UPET/README.md-36-After downloading, unzip the packup to the project root.\n/tmp/UPET/README.md-37-Please use at your own risk.\n/tmp/UPET/README.md-38-\n/tmp/UPET/README.md-39-### Training\n/tmp/UPET/README.md:40:Run training scripts in [run_script](run_script) (e.g., RoBERTa for RTE):\n/tmp/UPET/README.md-41-\n/tmp/UPET/README.md-42-You can change the augments and run:\n/tmp/UPET/README.md-43-```shell\n/tmp/UPET/README.md:44:bash run_script/run_rte_roberta.sh\n/tmp/UPET/README.md-45-```\n/tmp/UPET/README.md-46-or\n/tmp/UPET/README.md-47-\n/tmp/UPET/README.md-48-```shell\n/tmp/UPET/README.md-49-export TASK_NAME=superglue\n/tmp/UPET/README.md:50:export DATASET_NAME=rte\n/tmp/UPET/README.md-51-export CUDA_VISIBLE_DEVICES=0\n/tmp/UPET/README.md-52-bs=32\n/tmp/UPET/README.md-53-lr=5e-3\n/tmp/UPET/README.md-54-dropout=0.1\n/tmp/UPET/README.md-55-psl=128\n/tmp/UPET/README.md:56:epoch=100\n/tmp/UPET/README.md:57:python3 run.py \\\n/tmp/UPET/README.md-58-  --model_name_or_path /wjn/pre-trained-lm/roberta-large \\\n/tmp/UPET/README.md-59-  --task_name $TASK_NAME \\\n/tmp/UPET/README.md-60-  --dataset_name $DATASET_NAME \\\n/tmp/UPET/README.md-61-  --do_train \\\n/tmp/UPET/README.md-62-  --do_eval \\\n/tmp/UPET/README.md-63-  --max_seq_length 128 \\\n/tmp/UPET/README.md-64-  --per_device_train_batch_size $bs \\\n/tmp/UPET/README.md-65-  --learning_rate $lr \\\n/tmp/UPET/README.md:66:  --num_train_epochs $epoch \\\n/tmp/UPET/README.md-67-  --output_dir checkpoints/$DATASET_NAME-roberta/ \\\n/tmp/UPET/README.md-68-  --overwrite_output_dir \\\n/tmp/UPET/README.md-69-  --hidden_dropout_prob $dropout \\\n/tmp/UPET/README.md:70:  --seed 11 \\\n/tmp/UPET/README.md-71-  --save_strategy no \\\n/tmp/UPET/README.md:72:  --evaluation_strategy epoch \\\n/tmp/UPET/README.md-73-  --prefix\n/tmp/UPET/README.md-74-```\n/tmp/UPET/README.md-75-This script is run for Full-data Full-supervised Pre-fix Tuning.\n/tmp/UPET/README.md-76-\n/tmp/UPET/README.md-77-We provide the following kinds of settings:\n/tmp/UPET/README.md:78:- Full-data v.s. Few-shot: The training data is full / few-shot\n/tmp/UPET/README.md-79-- Full-supervised v.s. Semi-supervised: We use full-supervised / self-training\n/tmp/UPET/README.md-80-- Full-Tuning v.s. Patameter-efficient Tuning: Only tuning the full parameters / Tuning the few parameters\n/tmp/UPET/README.md-81-- One-stage v.s. Two-stage: directly tuning / tuning the few paraemters and then tuning the full\n/tmp/UPET/README.md-82-- Head-Tuning v.s. Prompt-Tuning: Prefix/Adapter + CLS head / Prefix/Adapter + Prompt + Vaberlizer\n/tmp/UPET/README.md-83-\n/tmp/UPET/README.md-84-The specific augments for different scenarios:\n/tmp/UPET/README.md-85-\n/tmp/UPET/README.md-86-\n/tmp/UPET/README.md:87:#### Few-shot Head Tuning\n/tmp/UPET/README.md-88-\n/tmp/UPET/README.md-89-### Implemented Results\n/tmp/UPET/README.md-90-Currently we have released our reimplementation on following tasks and datasets. More implementation will be released soon.\n/tmp/UPET/README.md-91-\n/tmp/UPET/README.md-92-Released results on BERT-large\n/tmp/UPET/README.md-93-\n/tmp/UPET/README.md:94:|              | BoolQ | COPA | RTE  | WiC  | WSC  | CoNLL04 | OntoNotes 5.0 | CoNLL12 |\n/tmp/UPET/README.md-95-|--------------|-------|------|------|------|------|---------|---------------|---------|\n/tmp/UPET/README.md-96-| Result       | 74.3  | 77.0 | 80.1 | 75.1 | 68.3 | 84.5    | 86.4          | 85.3    |\n/tmp/UPET/README.md:97:| Total Epochs | 100   | 80   | 60   | 80   | 80   | 40      | 30            | 45      |\n/tmp/UPET/README.md:98:| Best Epoch   | 58    | 12   | 30   | 56   | 17   | 33      | 24            | 43      |\n/tmp/UPET/README.md-99-\n/tmp/UPET/README.md-100-Released results on RoBERTa-large\n/tmp/UPET/README.md-101-\n/tmp/UPET/README.md:102:|              | BoolQ | COPA | RTE  | WiC  | WSC  | CoNLL03 | CoNLL04 | OntoNotes 5.0 | CoNLL12 | CoNLL05 WSJ | CoNLL05 Brown | SQuAD 1.1 | SQuAD 2.0 |\n/tmp/UPET/README.md-103-|--------------|-------|------|------|------|------|---------|---------|---------------|---------|-------------|---------------|-----------|-----------|\n/tmp/UPET/README.md-104-| Results      | 84.0  | 92.0 | 86.6 | 73.7 | 64.4 | 91.8    | 88.4    | 90.1          | 84.7    | 89.4        | 83.9          | 88.1/94.2 | 81.3/84.7 |\n/tmp/UPET/README.md:105:| Total Epochs | 100   | 120  | 100  | 50   | 10   | 30      | 80      | 60            | 45      | 15          | -             | 30        | 10        |\n/tmp/UPET/README.md:106:| Best Epoch   | 86    | 78   | 65   | 31   | 3    | 28      | 45      | 59            | 37      | 13          | -             | 24        | 9         |\n/tmp/UPET/README.md-107-\n/tmp/UPET/README.md-108-For other hyper-parameters, please refer to the training scripts. \n/tmp/UPET/README.md:109:If you can not achieve the reported results at the best epoch, there is probably an environmental mismatch and hyper-parameter search is needed.\n/tmp/UPET/README.md-110-\n/tmp/UPET/README.md-111-## Citation\n/tmp/UPET/README.md-112-\n/tmp/UPET/README.md-113-If you find our work useful, please kindly cite our paper:\n/tmp/UPET/README.md-114-\n/tmp/UPET/README.md-115-\n/tmp/UPET/README.md-116-\n/tmp/UPET/README.md-117-\n/tmp/UPET/README.md-118-\n/tmp/UPET/README.md-119-\n/tmp/UPET/README.md-120----\n/tmp/UPET/README.md-121-\n/tmp/UPET/README.md-122-use_prompt\n/tmp/UPET/README.md:123:sst-2,mr,cr,mnli,snli,qnli,rte,mrpc,qqp,cola,trec\n/tmp/UPET/README.md-124-\n/tmp/UPET/README.md-125-\n/tmp/UPET/README.md-126-\n/tmp/UPET/README.md-127-superglue\n/tmp/UPET/README.md:128:BoolQ\tCB\tCOPA\tMultiRC\tReCoRD\tRTE\tWiC\tWSC\tAX-b\tAX-g\n/tmp/UPET/README.md-129-glue\n/tmp/UPET/README.md:130:CoLA\tSST-2\tMRPC\tSTS-B\tQQP\tMNLI-m\tMNLI-mm\tQNLI\tRTE\tWNLI\tAX\n/tmp/UPET/README.md-131-\n/tmp/UPET/README.md-132-", :err ""}) (think "Need the exact RTE RoBERTa training-script hyperparameters and flags that correspond to UPET/few-shot so I can adapt them to roberta-base, 1 epoch, 5 examples per label, seed 42, then run training and capture eval accuracy.") (think "Need exact few-shot and UPET/self-training flags before running. Inspect argument definitions and nearby README lines, plus search the repo for num_k/few-shot/semi-supervised settings.") (think "Need exact repository training-script flags for RoBERTa RTE and the available dependency/install files before attempting the 1-epoch UPET run. Peek the run_script directory, the main RTE script, and grep for few-shot/semi-supervised flags.") (think "Need the exact few-shot and semi-supervised UPET commands plus supported CLI flags before installing dependencies and launching the 1-epoch run.") (think "Need determine the exact runnable UPET command. Key uncertainty: whether the semi-supervised RTE script requires an existing checkpoint via --resume_from_checkpoint or can be adapted to train from scratch. Also need confirm the hyperparameters from scripts and whether extra setup/install is needed before launching.") (think "Py env lacks datasets, so installation will be needed. Before installing and running, inspect the repo's few-shot and semi-supervised RTE scripts plus CLI argument definitions to derive the exact roberta-base 1-epoch 5-shot-per-label UPET command.") (think "Need resolve the exact UPET invocation before installing and running. Two key questions remain: which task namespace to use for RTE in this repo (glue vs superglue), and whether semi-supervised UPET requires a warm-start checkpoint or can train from scratch. Inspect the trainer-selection code and repo-wide use_semi scripts/usages.") (think "Next step: inspect the exact RTE training scripts and dependency files so I can build a correct 1-epoch UPET command, then install dependencies and run it.") (think "Need the exact few-shot and semi-supervised UPET command plus the relevant CLI argument names before installing dependencies and launching training. Inspect the few-shot and semi scripts for RTE, then grep the codebase for the controlling flags and trainer selection.") (quote (!peek semi-rte-script (io/read-lines "/tmp/UPET/run_script_semi/run_rte_roberta.sh") fewshot-rte-script (io/read-lines "/tmp/UPET/run_script_fewshot/run_rte_roberta.sh") run-py-lines (io/read-lines "/tmp/UPET/run.py") arg-grep (io/grep "use_semi|semi|self[-_ ]?training|few[-_ ]?shot|num_k|num_sample|resume_from_checkpoint|head_prefix|prompt_prefix|pre_seq_len|adapter_dim|no_predict|teacher|pseudo|unlabel|save_at_last|fix_layers" "/tmp/UPET" {:include "*.py", :context 4, :ignore-case true, :max-count 200}) env-check (io/sh "python3 --version && pip --version" {:timeout 30}))) (def semi-rte-script (first-line 1 [
+ "export TASK_NAME=glue" ;  1
+ "export DATASET_NAME=rte" ;  2
+ "export CUDA_VISIBLE_DEVICES=2" ;  3
+ "# export CUDA_VISIBLE_DEVICES=2" ;  4
+ "# export CUDA_VISIBLE_DEVICES=5" ;  5
+ "" ;  6
+ "bs=4" ;  7
+ "lr=1e-5" ;  8
+ "student_lr=5e-4" ;  9
+ "dropout=0.1" ; 10
+ "psl=4" ; 11
+ "student_psl=8" ; 12
+ "tea_train_epoch=20" ; 13
+ "tea_tune_epoch=20" ; 14
+ "stu_train_epoch=100" ; 15
+ "self_train_epoch=15" ; 16
+ "" ; 17
+ "pe_type=prompt_prefix" ; 18
+ "" ; 19
+ "rm -rf checkpoints/self-training/$DATASET_NAME-roberta/$pe_type/iteration" ; 20
+ "" ; 21
+ "python3 run.py \\" ; 22
+ "  --model_name_or_path /wjn/pre-trained-lm/roberta-large \\" ; 23
+ "  --resume_from_checkpoint checkpoints/self-training/$DATASET_NAME-roberta/$pe_type/checkpoint-60 \\" ; 24
+ "  --task_name $TASK_NAME \\" ; 25
+ "  --dataset_name $DATASET_NAME \\" ; 26
+ "  --overwrite_cache \\" ; 27
+ "  --do_train \\" ; 28
+ "  --do_eval \\" ; 29
+ "  --max_seq_length 128 \\" ; 30
+ "  --per_device_train_batch_size $bs \\" ; 31
+ "  --learning_rate $lr \\" ; 32
+ "  --num_train_epochs $tea_train_epoch \\" ; 33
+ "  --pre_seq_len $psl \\" ; 34
+ "  --output_dir checkpoints/self-training/$DATASET_NAME-roberta/$pe_type \\" ; 35
+ "  --overwrite_output_dir \\" ; 36
+ "  --hidden_dropout_prob $dropout \\" ; 37
+ "  --seed 42 \\" ; 38
+ "  --save_strategy epoch \\" ; 39
+ "  --evaluation_strategy epoch \\" ; 40
+ "  --save_total_limit=4 \\" ; 41
+ "  --load_best_model_at_end \\" ; 42
+ "  --metric_for_best_model accuracy \\" ; 43
+ "  --report_to none \\" ; 44
+ "  --num_examples_per_label 16 \\" ; 45
+ "  --$pe_type \\" ; 46
+ "  --use_semi \\" ; 47
+ "  --unlabeled_data_num -1 \\" ; 48
+ "  --unlabeled_data_batch_size 16 \\" ; 49
+ "  --teacher_training_epoch $tea_train_epoch \\" ; 50
+ "  --teacher_tuning_epoch $tea_tune_epoch \\" ; 51
+ "  --student_training_epoch $stu_train_epoch \\" ; 52
+ "  --self_training_epoch $self_train_epoch \\" ; 53
+ "  --pseudo_sample_num_or_ratio 1024 \\" ; 54
+ "  --student_pre_seq_len $student_psl \\" ; 55
+ "  --post_student_train" ; 56
+ " " ; 57
+])) (def fewshot-rte-script (first-line 1 [
+ "export TASK_NAME=superglue" ;  1
+ "export DATASET_NAME=rte" ;  2
+ "export CUDA_VISIBLE_DEVICES=0" ;  3
+ "# export CUDA_VISIBLE_DEVICES=2" ;  4
+ "# export CUDA_VISIBLE_DEVICES=5" ;  5
+ "" ;  6
+ "bs=4" ;  7
+ "lr=1e-2" ;  8
+ "dropout=0.1" ;  9
+ "psl=20" ; 10
+ "epoch=100" ; 11
+ "" ; 12
+ "python3 run.py \\" ; 13
+ "  --model_name_or_path /wjn/pre-trained-lm/roberta-large \\" ; 14
+ "  --task_name $TASK_NAME \\" ; 15
+ "  --dataset_name $DATASET_NAME \\" ; 16
+ "  --overwrite_cache \\" ; 17
+ "  --do_train \\" ; 18
+ "  --do_eval \\" ; 19
+ "  --do_predict \\" ; 20
+ "  --max_seq_length 128 \\" ; 21
+ "  --per_device_train_batch_size $bs \\" ; 22
+ "  --learning_rate $lr \\" ; 23
+ "  --num_train_epochs $epoch \\" ; 24
+ "  --pre_seq_len $psl \\" ; 25
+ "  --output_dir checkpoints/$DATASET_NAME-roberta/ \\" ; 26
+ "  --overwrite_output_dir \\" ; 27
+ "  --hidden_dropout_prob $dropout \\" ; 28
+ "  --seed 42 \\" ; 29
+ "  --save_strategy no \\" ; 30
+ "  --evaluation_strategy epoch \\" ; 31
+ "  --num_examples_per_label 16 \\" ; 32
+ "  --prompt_ptuning \\" ; 33
+ "  --use_pe" ; 34
+ " " ; 35
+ "  # --head_prefix \\" ; 36
+ "  # --use_pe" ; 37
+ "  # --adapter \\" ; 38
+ "  # --adapter_dim 256 \\" ; 39
+ "  # --adapter_choice list \\" ; 40
+])) (def run-py-lines (first-line 1 [
+ "import logging" ;   1
+ "import os" ;   2
+ "import sys" ;   3
+ "import numpy as np" ;   4
+ "from typing import Dict" ;   5
+ "" ;   6
+ "import datasets" ;   7
+ "import transformers" ;   8
+ "from transformers import set_seed, Trainer" ;   9
+ "from transformers.trainer_utils import get_last_checkpoint" ;  10
+ "" ;  11
+ "from arguments import get_args" ;  12
+ "" ;  13
+ "from tasks.utils import *" ;  14
+ "" ;  15
+ "os.environ[\"WANDB_DISABLED\"] = \"true\"" ;  16
+ "" ;  17
+ "logger = logging.getLogger(__name__)" ;  18
+ "" ;  19
+ "def train(trainer, resume_from_checkpoint=None, last_checkpoint=None):" ;  20
+ "    checkpoint = None" ;  21
+ "    if resume_from_checkpoint is not None:" ;  22
+ "        checkpoint = resume_from_checkpoint" ;  23
+ "    elif last_checkpoint is not None:" ;  24
+ "        checkpoint = last_checkpoint" ;  25
+ "    train_result = trainer.train(resume_from_checkpoint=checkpoint)" ;  26
+ "    # trainer.save_model()，" ;  27
+ "    " ;  28
+ "    try:" ;  29
+ "        metrics = train_result.metrics" ;  30
+ "" ;  31
+ "        trainer.log_metrics(\"train\", metrics)" ;  32
+ "        trainer.save_metrics(\"train\", metrics)" ;  33
+ "        trainer.save_state()" ;  34
+ "" ;  35
+ "        trainer.log_best_metrics()" ;  36
+ "    except:" ;  37
+ "        pass" ;  38
+ "" ;  39
+ "def evaluate(trainer):" ;  40
+ "    logger.info(\"*** Evaluate ***\")" ;  41
+ "    metrics = trainer.evaluate()" ;  42
+ "" ;  43
+ "    trainer.log_metrics(\"eval\", metrics)" ;  44
+ "    trainer.save_metrics(\"eval\", metrics)" ;  45
+ "" ;  46
+ "def predict(trainer, predict_dataset=None):" ;  47
+ "    if predict_dataset is None:" ;  48
+ "        logger.info(\"No dataset is available for testing\")" ;  49
+ "" ;  50
+ "    elif isinstance(predict_dataset, dict):" ;  51
+ "        " ;  52
+ "        for dataset_name, d in predict_dataset.items():" ;  53
+ "            logger.info(\"*** Predict: %s ***\" % dataset_name)" ;  54
+ "            predictions, labels, metrics = trainer.predict(d, metric_key_prefix=\"predict\")" ;  55
+ "            predictions = np.argmax(predictions, axis=2)" ;  56
+ "" ;  57
+ "            trainer.log_metrics(\"predict\", metrics)" ;  58
+ "            trainer.save_metrics(\"predict\", metrics)" ;  59
+ "" ;  60
+ "    else:" ;  61
+ "        logger.info(\"*** Predict ***\")" ;  62
+ "        predictions, labels, metrics = trainer.predict(predict_dataset, metric_key_prefix=\"predict\")" ;  63
+ "        predictions = np.argmax(predictions, axis=2)" ;  64
+ "" ;  65
+ "        trainer.log_metrics(\"predict\", metrics)" ;  66
+ "        trainer.save_metrics(\"predict\", metrics)" ;  67
+ "" ;  68
+ "if __name__ == '__main__':" ;  69
+ "" ;  70
+ "    args = get_args()" ;  71
+ "" ;  72
+ "    _, data_args, training_args, semi_training_args, _ = args" ;  73
+ "" ;  74
+ "    logging.basicConfig(" ;  75
+ "        format=\"%(asctime)s - %(levelname)s - %(name)s - %(message)s\"," ;  76
+ "        datefmt=\"%m/%d/%Y %H:%M:%S\"," ;  77
+ "        handlers=[logging.StreamHandler(sys.stdout)]," ;  78
+ "    )" ;  79
+ "" ;  80
+ "    log_level = training_args.get_process_log_level()" ;  81
+ "    logger.setLevel(log_level)" ;  82
+ "    datasets.utils.logging.set_verbosity(log_level)" ;  83
+ "    transformers.utils.logging.set_verbosity(log_level)" ;  84
+ "    transformers.utils.logging.enable_default_handler()" ;  85
+ "    transformers.utils.logging.enable_explicit_format()" ;  86
+ "" ;  87
+ "    # Log on each process the small summary:" ;  88
+ "    logger.warning(" ;  89
+ "        f\"Process rank: {training_args.local_rank}, device: {training_args.device}, n_gpu: {training_args.n_gpu}\"" ;  90
+ "        + f\"distributed training: {bool(training_args.local_rank != -1)}, 16-bits training: {training_args.fp16}\"" ;  91
+ "    )" ;  92
+ "    logger.info(f\"Training/evaluation parameters {training_args}\")" ;  93
+ "    " ;  94
+ "" ;  95
+ "    if not os.path.isdir(\"checkpoints\") or not os.path.exists(\"checkpoints\"):" ;  96
+ "        os.mkdir(\"checkpoints\")" ;  97
+ "" ;  98
+ "    if data_args.task_name.lower() == \"superglue\":" ;  99
+ "        assert data_args.dataset_name.lower() in SUPERGLUE_DATASETS" ; 100
+ "        from tasks.superglue.get_trainer import get_trainer" ; 101
+ "" ; 102
+ "    elif data_args.task_name.lower() == \"glue\":" ; 103
+ "        assert data_args.dataset_name.lower() in GLUE_DATASETS" ; 104
+ "        from tasks.glue.get_trainer import get_trainer" ; 105
+ "" ; 106
+ "    elif data_args.task_name.lower() == \"ner\":" ; 107
+ "        assert data_args.dataset_name.lower() in NER_DATASETS" ; 108
+ "        from tasks.ner.get_trainer import get_trainer" ; 109
+ "" ; 110
+ "    elif data_args.task_name.lower() == \"srl\":" ; 111
+ "        assert data_args.dataset_name.lower() in SRL_DATASETS" ; 112
+ "        from tasks.srl.get_trainer import get_trainer" ; 113
+ "    " ; 114
+ "    elif data_args.task_name.lower() == \"qa\":" ; 115
+ "        assert data_args.dataset_name.lower() in QA_DATASETS" ; 116
+ "        from tasks.qa.get_trainer import get_trainer" ; 117
+ "    " ; 118
+ "    elif data_args.task_name.lower() == \"other_cls\":" ; 119
+ "        assert data_args.dataset_name.lower() in OTHER_DATASETS" ; 120
+ "        from tasks.other_cls.get_trainer import get_trainer" ; 121
+ "        " ; 122
+ "    else:" ; 123
+ "        raise NotImplementedError('Task {} is not implemented. Please choose a task from: {}'.format(data_args.task_name, \", \".join(TASKS)))" ; 124
+ "" ; 125
+ "    set_seed(training_args.seed)" ; 126
+ "" ; 127
+ "    trainer, predict_dataset = get_trainer(args)" ; 128
+ "" ; 129
+ "    last_checkpoint = None" ; 130
+ "    if os.path.isdir(training_args.output_dir) and training_args.do_train and not training_args.overwrite_output_dir:" ; 131
+ "        last_checkpoint = get_last_checkpoint(training_args.output_dir)" ; 132
+ "        if last_checkpoint is None and len(os.listdir(training_args.output_dir)) > 0:" ; 133
+ "            raise ValueError(" ; 134
+ "                f\"Output directory ({training_args.output_dir}) already exists and is not empty. \"" ; 135
+ "                \"Use --overwrite_output_dir to overcome.\"" ; 136
+ "            )" ; 137
+ "        elif last_checkpoint is not None and training_args.resume_from_checkpoint is None:" ; 138
+ "            logger.info(" ; 139
+ "                f\"Checkpoint detected, resuming training at {last_checkpoint}. To avoid this behavior, change \"" ; 140
+ "                \"the `--output_dir` or add `--overwrite_output_dir` to train from scratch.\"" ; 141
+ "            )" ; 142
+ "" ; 143
+ "" ; 144
+ "    if training_args.do_train:" ; 145
+ "        train(trainer, training_args.resume_from_checkpoint, last_checkpoint)" ; 146
+ "    " ; 147
+ "    # if training_args.do_eval:" ; 148
+ "    #     evaluate(trainer)" ; 149
+ "" ; 150
+ "    # if training_args.do_predict:" ; 151
+ "    #     predict(trainer, predict_dataset)" ; 152
+ "" ; 153
+ "   " ; 154
+])) (def arg-grep {:exit 0, :out "/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py-16-\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py-17-MAX_NUM_TRIPLES = 40_000_000\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py-18-\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py-19-\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py:20:def sample_negatives(negatives, num_sampled, biased=None):\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py-21-    assert biased in [None, 100, 200], \"NOTE: We bias 50% from the top-200 negatives, if there are twice or more.\"\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py-22-\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py:23:    num_sampled = min(len(negatives), num_sampled)\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py-24-\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py:25:    if biased and num_sampled < len(negatives):\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py:26:        assert num_sampled % 2 == 0, num_sampled\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py-27-\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py:28:        num_sampled_top100 = num_sampled // 2\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py:29:        num_sampled_rest = num_sampled - num_sampled_top100\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py-30-\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py-31-        oversampled, undersampled = negatives[:biased], negatives[biased:]\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py-32-\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py-33-        if len(oversampled) < len(undersampled):\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py:34:            return random.sample(oversampled, num_sampled_top100) + random.sample(undersampled, num_sampled_rest)\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py-35-\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py:36:    return random.sample(negatives, num_sampled)\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py-37-\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py-38-\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py-39-def sample_for_query(qid, ranking, args_positives, depth, permissive, biased):\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py-40-    \"\"\"\n--\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py-61-        else:\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py-62-            negatives.append(pid)\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py-63-\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py-64-    for pos, neg_start in positives:\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py:65:        num_sampled = 100 if neg_start == 0 else 5\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py-66-        negatives_ = negatives[neg_start:]\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py-67-\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py-68-        biased_ = biased if neg_start == 0 else None\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py:69:        for neg in sample_negatives(negatives_, num_sampled, biased=biased_):\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py-70-            triples.append((qid, pos, neg))\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py-71-\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py-72-    return triples\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/triples.py-73-\n--\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/self_training.py-11-\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/self_training.py-12-MAX_NUM_TRIPLES = 40_000_000\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/self_training.py-13-\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/self_training.py-14-\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/self_training.py:15:def sample_negatives(negatives, num_sampled, biased=False):\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/self_training.py:16:    num_sampled = min(len(negatives), num_sampled)\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/self_training.py-17-\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/self_training.py-18-    if biased:\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/self_training.py:19:        assert num_sampled % 2 == 0\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/self_training.py:20:        num_sampled_top100 = num_sampled // 2\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/self_training.py:21:        num_sampled_rest = num_sampled - num_sampled_top100\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/self_training.py-22-\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/self_training.py:23:        return random.sample(negatives[:100], num_sampled_top100) + random.sample(negatives[100:], num_sampled_rest)\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/self_training.py-24-\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/self_training.py:25:    return random.sample(negatives, num_sampled)\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/self_training.py-26-\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/self_training.py-27-\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/self_training.py-28-def sample_for_query(qid, ranking, npositives, depth_positive, depth_negative, cutoff_negative):\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/self_training.py-29-    \"\"\"\n--\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/self_training.py-43-            positives.append(pid)\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/self_training.py-44-        elif rank > cutoff_negative:\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/self_training.py-45-            negatives.append(pid)\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/self_training.py-46-\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/self_training.py:47:    num_sampled = 100\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/self_training.py-48-\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/self_training.py:49:    for neg in sample_negatives(negatives, num_sampled):\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/self_training.py-50-        positives_ = random.sample(positives, npositives)\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/self_training.py-51-        positives_ = positives_[0] if npositives == 1 else positives_\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/self_training.py-52-        triples.append((qid, positives_, neg))\n/tmp/UPET/PT-Retrieval/colbert/utility/supervision/self_training.py-53-\n--\n/tmp/UPET/PT-Retrieval/colbert/colbert/evaluation/load_model.py-15-\n/tmp/UPET/PT-Retrieval/colbert/colbert/evaluation/load_model.py-16-def load_model(args, do_print=True):\n/tmp/UPET/PT-Retrieval/colbert/colbert/evaluation/load_model.py-17-    if args.prefix:\n/tmp/UPET/PT-Retrieval/colbert/colbert/evaluation/load_model.py-18-        config = BertConfig.from_pretrained('bert-base-uncased', cache_dir=\".cache\")\n/tmp/UPET/PT-Retrieval/colbert/colbert/evaluation/load_model.py:19:        config.pre_seq_len = args.pre_seq_len\n/tmp/UPET/PT-Retrieval/colbert/colbert/evaluation/load_model.py-20-        config.prefix_hidden_size = args.prefix_hidden_size\n/tmp/UPET/PT-Retrieval/colbert/colbert/evaluation/load_model.py-21-        config.prefix_mlp = args.prefix_mlp\n/tmp/UPET/PT-Retrieval/colbert/colbert/evaluation/load_model.py-22-        colbert = PrefixColBERT.from_pretrained('bert-base-uncased', config=config,\n/tmp/UPET/PT-Retrieval/colbert/colbert/evaluation/load_model.py-23-                                          query_maxlen=args.query_maxlen,\n--\n/tmp/UPET/PT-Retrieval/colbert/colbert/modeling/prefix.py-21-        print(f\" > Initializing PrefixEncoder: prefix_mlp:{config.prefix_mlp} prefix_hidden_size={config.prefix_hidden_size}\")\n/tmp/UPET/PT-Retrieval/colbert/colbert/modeling/prefix.py-22-        \n/tmp/UPET/PT-Retrieval/colbert/colbert/modeling/prefix.py-23-        if self.prefix_mlp:\n/tmp/UPET/PT-Retrieval/colbert/colbert/modeling/prefix.py-24-            # Use a two-layer MLP to encode the prefix\n/tmp/UPET/PT-Retrieval/colbert/colbert/modeling/prefix.py:25:            self.embedding = torch.nn.Embedding(config.pre_seq_len, config.hidden_size)\n/tmp/UPET/PT-Retrieval/colbert/colbert/modeling/prefix.py-26-            self.trans = torch.nn.Sequential(\n/tmp/UPET/PT-Retrieval/colbert/colbert/modeling/prefix.py-27-                torch.nn.Linear(config.hidden_size, config.prefix_hidden_size),\n/tmp/UPET/PT-Retrieval/colbert/colbert/modeling/prefix.py-28-                torch.nn.Tanh(),\n/tmp/UPET/PT-Retrieval/colbert/colbert/modeling/prefix.py-29-                torch.nn.Linear(config.prefix_hidden_size, config.num_hidden_layers * 2 * config.hidden_size)\n/tmp/UPET/PT-Retrieval/colbert/colbert/modeling/prefix.py-30-            )\n/tmp/UPET/PT-Retrieval/colbert/colbert/modeling/prefix.py-31-        else:\n/tmp/UPET/PT-Retrieval/colbert/colbert/modeling/prefix.py:32:            self.embedding = torch.nn.Embedding(config.pre_seq_len, config.num_hidden_layers * 2 * config.hidden_size)\n/tmp/UPET/PT-Retrieval/colbert/colbert/modeling/prefix.py-33-\n/tmp/UPET/PT-Retrieval/colbert/colbert/modeling/prefix.py-34-    def forward(self, prefix: torch.Tensor):\n/tmp/UPET/PT-Retrieval/colbert/colbert/modeling/prefix.py-35-        if self.prefix_mlp:\n/tmp/UPET/PT-Retrieval/colbert/colbert/modeling/prefix.py-36-            prefix_tokens = self.embedding(prefix)\n--\n/tmp/UPET/PT-Retrieval/colbert/colbert/modeling/prefix.py-180-\n/tmp/UPET/PT-Retrieval/colbert/colbert/modeling/prefix.py-181-        for param in self.bert.parameters():\n/tmp/UPET/PT-Retrieval/colbert/colbert/modeling/prefix.py-182-            param.requires\n... [truncated, 283263 chars total]", :err ""}) (def env-check {:exit 0, :out "Python 3.10.22\npip 23.0.1 from /usr/local/lib/python3.10/site-packages/pip (python 3.10)", :err ""}) (prune 6) (think "Need the exact CLI/dataclass arguments, trainer behavior for --use_semi, and dependency setup files to determine a runnable 1-epoch UPET command and how eval accuracy is recorded.")
+'(!peek args-lines (io/read-lines "/tmp/UPET/arguments.py")
+         semi-grep (io/grep "use_semi|teacher_training_epoch|teacher_tuning_epoch|student_training_epoch|self_training_epoch|pseudo_sample_num_or_ratio|student_pre_seq_len|num_examples_per_label|use_pe|prompt_ptuning|prompt_prefix|head_prefix|resume_from_checkpoint|post_student_train" "/tmp/UPET" {:include "*.py" :context 6 :max-count 120})
+         trainer-grep (io/grep "use_semi|SelfTrainer|teacher|student|resume_from_checkpoint|best_metrics|log_best_metrics|evaluate_during_training|load_best_model_at_end" "/tmp/UPET/tasks" {:include "*.py" :context 6 :max-count 120})
+         install-files (io/grep "transformers|datasets|torch|requirements" "/tmp/UPET" {:include "requirements*.txt" :context 2 :max-count 50})
+         top-files (io/ls "/tmp/UPET"))

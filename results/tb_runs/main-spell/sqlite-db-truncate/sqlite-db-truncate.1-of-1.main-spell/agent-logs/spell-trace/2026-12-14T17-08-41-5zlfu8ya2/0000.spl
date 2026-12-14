@@ -1,0 +1,2 @@
+(quine completion (eval (do (quine prompt "I have a sqlite database in /app/trunc.db that was corrupted. Recover as many of the rows as possible, and create a JSON file in /app/recover.json. The output should have the format [{\"word\": \"testwordXY\", \"value\": M}, {\"word\": \"testwordZZ\",\"value\": N}, ...]") (quote (!extend)) (think "Goal: recover rows from /app/trunc.db and write /app/recover.json. Likely use sqlite3 recovery or strings-based salvage via io/sh, inspect io docs first to see available file and shell helpers.")
+'(!describe io)

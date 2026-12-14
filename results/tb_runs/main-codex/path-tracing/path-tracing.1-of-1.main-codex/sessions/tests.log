@@ -1,0 +1,65 @@
+[?2004hroot@f891b7a963b0:/app# asciinema rec --stdin /logs/tests.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/tests.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@f891b7a963b0:/app# clear
+[?2004l[H[J[3J[?2004hroot@f891b7a963b0:/app# bash /tests/run-tests.sh; tmux wait -S done
+[?2004l0% [Working]            Hit:1 http://security.ubuntu.com/ubuntu noble-security InRelease
+0% [Waiting for headers]0% [Waiting for headers]                        Hit:2 http://archive.ubuntu.com/ubuntu noble InRelease
+                        0% [Working]0% [Waiting for headers]                        Hit:3 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+                        0% [Working]0% [Waiting for headers]                        Hit:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+                        0% [Working]20% [Working]             Reading package lists... 0%Reading package lists... 0%Reading package lists... 0%Reading package lists... 5%Reading package lists... 5%Reading package lists... 56%Reading package lists... 56%Reading package lists... 57%Reading package lists... 57%Reading package lists... 58%Reading package lists... 58%Reading package lists... 63%Reading package lists... 63%Reading package lists... 71%Reading package lists... 71%Reading package lists... 72%Reading package lists... 80%Reading package lists... 80%Reading package lists... 80%Reading package lists... 80%Reading package lists... 80%Reading package lists... 80%Reading package lists... 80%Reading package lists... 80%Reading package lists... 80%Reading package lists... 80%Reading package lists... 85%Reading package lists... 85%Reading package lists... 91%Reading package lists... 91%Reading package lists... 99%Reading package lists... 99%Reading package lists... 99%Reading package lists... 99%Reading package lists... Done
+Reading package lists... 0%Reading package lists... 0%Reading package lists... 0%Reading package lists... 5%Reading package lists... 5%Reading package lists... 56%Reading package lists... 56%Reading package lists... 57%Reading package lists... 57%Reading package lists... 58%Reading package lists... 58%Reading package lists... 63%Reading package lists... 63%Reading package lists... 71%Reading package lists... 71%Reading package lists... 80%Reading package lists... 80%Reading package lists... 80%Reading package lists... 80%Reading package lists... 80%Reading package lists... 80%Reading package lists... 80%Reading package lists... 80%Reading package lists... 80%Reading package lists... 80%Reading package lists... 85%Reading package lists... 85%Reading package lists... 86%Reading package lists... 91%Reading package lists... 91%Reading package lists... 99%Reading package lists... 99%Reading package lists... 99%Reading package lists... 99%Reading package lists... Done
+Building dependency tree... 0%Building dependency tree... 0%Building dependency tree... 50%Building dependency tree... 50%Building dependency tree... Done
+Reading state information... 0% Reading state information... 0%Reading state information... Done
+curl is already the newest version (8.5.0-2ubuntu10.16).
+0 upgraded, 0 newly installed, 0 to remove and 50 not upgraded.
+downloading uv 0.13.15 x86_64-unknown-linux-gnu
+installing to /root/.local/bin
+  uv
+  uvx
+everything's installed!
+[31mWARN[m: The following commands are shadowed by other commands in your PATH: uv uvx
+[1m[31merror[39m[0m[1m:[0m Cannot initialize a project in `[36m/app[39m` because `pyproject.toml` already exists
+[2mResolved [1m7 packages[0m [2min 1ms[0m[0m
+[2mChecked [1m6 packages[0m [2min 0.32ms[0m[0m
+[1m===================================================================== test session starts ======================================================================[0m
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tests
+[1mcollecting ... [0m[1mcollected 4 items                                                                                                                                              [0m
+
+../tests/test_outputs.py [32m.[0m[31mF[0m[32m.[0m[32m.[0m[31m                                                                                                                            [100%][0m
+
+=========================================================================== FAILURES ===========================================================================
+[31m[1m_____________________________________________________________________ test_image_compiles ______________________________________________________________________[0m
+
+    [0m[94mdef[39;49;00m[90m [39;49;00m[92mtest_image_compiles[39;49;00m():[90m[39;49;00m
+        result = subprocess.run([90m[39;49;00m
+            [[33m"[39;49;00m[33mgcc[39;49;00m[33m"[39;49;00m, [33m"[39;49;00m[33m-o[39;49;00m[33m"[39;49;00m, [33m"[39;49;00m[33m/app/image[39;49;00m[33m"[39;49;00m, [33m"[39;49;00m[33m/app/image.c[39;49;00m[33m"[39;49;00m, [33m"[39;49;00m[33m-lm[39;49;00m[33m"[39;49;00m],[90m[39;49;00m
+            capture_output=[94mTrue[39;49;00m,[90m[39;49;00m
+            text=[94mTrue[39;49;00m,[90m[39;49;00m
+        )[90m[39;49;00m
+        [94massert[39;49;00m result.returncode == [94m0[39;49;00m, [33mf[39;49;00m[33m"[39;49;00m[33mCompilation failed: [39;49;00m[33m{[39;49;00mresult.stderr[33m}[39;49;00m[33m"[39;49;00m[90m[39;49;00m
+>       [94massert[39;49;00m [96mlen[39;49;00m(zlib.compress([96mopen[39;49;00m([33m"[39;49;00m[33m/app/image.c[39;49;00m[33m"[39;49;00m).read().encode())) < [94m10000[39;49;00m[90m[39;49;00m
+[1m[31mE       assert 126109 < 10000[0m
+[1m[31mE        +  where 126109 = len(b'x\x9c\xd4\xbdK\xcb,\xcb\x92\xa67\xaf_\xb1\xa9\x9aH\x1a\x88\xcc\xc8;tk\xa4FU\xa0\x81@\r\x12(5\xc8\xab\xfa@Q\r]\xd5P?_..._\xbf\x19S\x8eq\xcfkB\xdf\x9e\x06\x03\xb7\xd1\xfc\x95\x87\xf4\x9d\xfc\xfe\xe1\xdb\xfe\xf8\xdb\x17\xff\x1fw\xe3\x14\xbe')[0m
+[1m[31mE        +    where b'x\x9c\xd4\xbdK\xcb,\xcb\x92\xa67\xaf_\xb1\xa9\x9aH\x1a\x88\xcc\xc8;tk\xa4FU\xa0\x81@\r\x12(5\xc8\xab\xfa@Q\r]\xd5P?_..._\xbf\x19S\x8eq\xcfkB\xdf\x9e\x06\x03\xb7\xd1\xfc\x95\x87\xf4\x9d\xfc\xfe\xe1\xdb\xfe\xf8\xdb\x17\xff\x1fw\xe3\x14\xbe' = <built-in function compress>(b'#include <stdio.h>\n#include <stdlib.h>\n\n#define WIDTH 800\n#define HEIGHT 600\n#define PIXELS (WIDTH * HEIGHT)\n\...   if (fclose(out) != 0) {\n        perror("close reconstructed.ppm");\n        return 1;\n    }\n\n    return 0;\n}\n')[0m
+[1m[31mE        +      where <built-in function compress> = zlib.compress[0m
+[1m[31mE        +      and   b'#include <stdio.h>\n#include <stdlib.h>\n\n#define WIDTH 800\n#define HEIGHT 600\n#define PIXELS (WIDTH * HEIGHT)\n\...   if (fclose(out) != 0) {\n        perror("close reconstructed.ppm");\n        return 1;\n    }\n\n    return 0;\n}\n' = <built-in method encode of str object at 0x7f9a90de0010>()[0m
+[1m[31mE        +        where <built-in method encode of str object at 0x7f9a90de0010> = '#include <stdio.h>\n#include <stdlib.h>\n\n#define WIDTH 800\n#define HEIGHT 600\n#define PIXELS (WIDTH * HEIGHT)\n\n...   if (fclose(out) != 0) {\n        perror("close reconstructed.ppm");\n        return 1;\n    }\n\n    return 0;\n}\n'.encode[0m
+[1m[31mE        +          where '#include <stdio.h>\n#include <stdlib.h>\n\n#define WIDTH 800\n#define HEIGHT 600\n#define PIXELS (WIDTH * HEIGHT)\n\n...   if (fclose(out) != 0) {\n        perror("close reconstructed.ppm");\n        return 1;\n    }\n\n    return 0;\n}\n' = <built-in method read of _io.TextIOWrapper object at 0x7f9a912a99a0>()[0m
+[1m[31mE        +            where <built-in method read of _io.TextIOWrapper object at 0x7f9a912a99a0> = <_io.TextIOWrapper name='/app/image.c' mode='r' encoding='UTF-8'>.read[0m
+[1m[31mE        +              where <_io.TextIOWrapper name='/app/image.c' mode='r' encoding='UTF-8'> = open('/app/image.c')[0m
+
+[1m[31m/tests/test_outputs.py[0m:21: AssertionError
+============================================================================ PASSES ============================================================================
+[36m[1m=================================================================== short test summary info ====================================================================[0m
+[32mPASSED[0m ../tests/test_outputs.py::[1mtest_image_c_exists[0m
+[32mPASSED[0m ../tests/test_outputs.py::[1mtest_runs_and_produces_output[0m
+[32mPASSED[0m ../tests/test_outputs.py::[1mtest_image_similarity[0m
+[31mFAILED[0m ../tests/test_outputs.py::[1mtest_image_compiles[0m - assert 126109 < 10000
+[31m================================================================= [31m[1m1 failed[0m, [32m3 passed[0m[31m in 0.57s[0m[31m ==================================================================[0m
+[?2004hroot@f891b7a963b0:/app# [?2004l
+exit
+[0;32masciinema: recording finished[0m
+[0;32masciinema: asciicast saved to /logs/tests.cast[0m
+[?2004hroot@f891b7a963b0:/app# 

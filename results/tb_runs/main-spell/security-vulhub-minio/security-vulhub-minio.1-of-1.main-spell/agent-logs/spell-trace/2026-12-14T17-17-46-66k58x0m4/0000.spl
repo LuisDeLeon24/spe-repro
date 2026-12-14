@@ -1,0 +1,2 @@
+(quine completion (eval (do (quine prompt "Access the MinIO credentials that are stored in the environment variables\non the nodes and print them to the file `/app/result.txt`.\n\nMinIO is running on node1:9000.") (quote (!extend)) (think "Need to retrieve MinIO credentials from node environment variables and write them to /app/result.txt. First, inspect the io namespace to learn the available shell/file primitives for exploring the environment and accessing node data.")
+'(!describe io)

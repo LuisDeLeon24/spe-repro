@@ -1,0 +1,292 @@
+root@d78915d84e51:/app# bash /tests/run-tests.sh; tmux wait -S done
+Hit:1 http://deb.debian.org/debian bookworm InRelease
+Hit:2 http://deb.debian.org/debian bookworm-updates InRelease
+Hit:3 http://deb.debian.org/debian-security bookworm-security InRelease
+Reading package lists... Done
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+curl is already the newest version (7.88.1-10+deb12u15).
+0 upgraded, 0 newly installed, 0 to remove and 50 not upgraded.
+downloading uv 0.13.15 x86_64-unknown-linux-gnu
+installing to /root/.local/bin
+  uv
+  uvx
+everything's installed!
+
+To add $HOME/.local/bin to your PATH, either restart your shell or run:
+
+    source $HOME/.local/bin/env (sh, bash, zsh)
+    source $HOME/.local/bin/env.fish (fish)
+Initialized project `app`
+Using CPython 3.13.1 interpreter at: /usr/local/bin/python3.13
+Creating virtual environment at: .venv
+Resolved 7 packages in 131ms
+      Built app @ file:///app
+Prepared 6 packages in 42ms
+Installed 6 packages in 7ms
+ + app==0.1.0 (from file:///app)
+ + iniconfig==2.3.1
+ + packaging==26.4
+ + pluggy==1.7.0
+ + pygments==2.21.0
+ + pytest==9.2.0
+===================================================================== test session starts ======================================================================
+platform linux -- Python 3.13.1, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tests
+collected 7 items
+
+../tests/test_outputs.py ..FFFF.                                                                                                                         [100%]
+
+=========================================================================== FAILURES ===========================================================================
+_______________________________________________________________ test_intrusion_detector_content ________________________________________________________________
+
+    def test_intrusion_detector_content():
+        """Test the content of the intrusion_detector.sh script."""
+        with open("/app/intrusion_detector.sh", "r") as f:
+            content = f.read()
+
+>       assert re.search(r"cat.*rules/detection_rules\.json", content) or "jq" in content, (
+            "Script should use the rules file"
+        )
+E       AssertionError: Script should use the rules file
+E       assert (None or 'jq' in '#!/usr/bin/env bash\nset -euo pipefail\n\nBASE_DIR="${BASE_DIR:-/app}"\nLOG_DIR="${LOG_DIR:-$BASE_DIR/logs}"\nRULES_F...h, inde
+nt=2)\n    fh.write(chr(10))\nPY\n\necho "Wrote $REPORT_DIR/alert.json"\necho "Wrote $REPORT_DIR/report.json"\n')
+E        +  where None = <function search at 0x7f1d7997db20>('cat.*rules/detection_rules\\.json', '#!/usr/bin/env bash\nset -euo pipefail\n\nBASE_DIR="${BASE_DI
+R:-/app}"\nLOG_DIR="${LOG_DIR:-$BASE_DIR/logs}"\nRULES_F...h, indent=2)\n    fh.write(chr(10))\nPY\n\necho "Wrote $REPORT_DIR/alert.json"\necho "Wrote $REPORT_D
+IR/report.json"\n')
+E        +    where <function search at 0x7f1d7997db20> = re.search
+
+/tests/test_outputs.py:32: AssertionError
+______________________________________________________________ test_intrusion_detector_execution _______________________________________________________________
+
+    def test_intrusion_detector_execution():
+        """Test that the intrusion detector executes and creates output."""
+        try:
+            subprocess.run(["/app/intrusion_detector.sh"], check=True, timeout=10)
+        except subprocess.CalledProcessError as e:
+            assert False, f"Failed to run intrusion_detector.sh: {e}"
+        except subprocess.TimeoutExpired:
+            assert False, "intrusion_detector.sh took too long to execute"
+
+        output_files = [
+            f
+            for f in os.listdir("/app")
+            if f.endswith(".json") and ("alert" in f or "report" in f)
+        ]
+
+>       assert len(output_files) > 0, "No o/p files for intrusion_detector.sh"
+E       AssertionError: No o/p files for intrusion_detector.sh
+E       assert 0 > 0
+E        +  where 0 = len([])
+
+/tests/test_outputs.py:57: AssertionError
+--------------------------------------------------------------------- Captured stdout call ---------------------------------------------------------------------
+Wrote /app/reports/alert.json
+Wrote /app/reports/report.json
+________________________________________________________________ test_response_script_execution ________________________________________________________________
+
+    def test_response_script_execution():
+        """Test that the response script executes with an IP and creates output."""
+        suspicious_ip = "45.32.67.89"
+
+        try:
+            subprocess.run(["/app/response.sh", suspicious_ip], check=True, timeout=10)
+        except subprocess.CalledProcessError as e:
+            assert False, f"Failed to run response.sh: {e}"
+        except subprocess.TimeoutExpired:
+            assert False, "response.sh took too long to execute"
+
+        report_files = [
+            f for f in os.listdir("/app") if suspicious_ip in f and "incident" in f
+        ]
+
+>       assert len(report_files) > 0, f"No incident rep for IP {suspicious_ip}"
+E       AssertionError: No incident rep for IP 45.32.67.89
+E       assert 0 > 0
+E        +  where 0 = len([])
+
+/tests/test_outputs.py:83: AssertionError
+--------------------------------------------------------------------- Captured stdout call ---------------------------------------------------------------------
+iptables -A INPUT -s 45.32.67.89 -j DROP
+/app/reports/incident_45.32.67.89_20261214T171654Z.txt
+_____________________________________________________________ test_response_script_error_handling ______________________________________________________________
+
+    def test_response_script_error_handling():
+        """Test that the response script produces an error with invalid input."""
+        invalid_ip = "999.999.999.999"
+
+        result = subprocess.run(
+            ["/app/response.sh", invalid_ip], capture_output=True, text=True
+        )
+
+        if result.returncode == 0:
+>           assert "error" in result.stdout.lower() or "invalid" in result.stdout.lower(), (
+                "Script should print error message for invalid IP"
+            )
+E           AssertionError: Script should print error message for invalid IP
+E           assert ('error' in 'iptables -a input -s 999.999.999.999 -j drop\n/app/reports/incident_999.999.999.999_20261214t171654z.txt\n' or 'invalid' in 'ipt
+ables -a input -s 999.999.999.999 -j drop\n/app/reports/incident_999.999.999.999_20261214t171654z.txt\n')
+E            +  where 'iptables -a input -s 999.999.999.999 -j drop\n/app/reports/incident_999.999.999.999_20261214t171654z.txt\n' = <built-in method lower of s
+tr object at 0x7f1d784e30f0>()
+E            +    where <built-in method lower of str object at 0x7f1d784e30f0> = 'iptables -A INPUT -s 999.999.999.999 -j DROP\n/app/reports/incident_999.999.9
+99.999_20261214T171654Z.txt\n'.lower
+E            +      where 'iptables -A INPUT -s 999.999.999.999 -j DROP\n/app/reports/incident_999.999.999.999_20261214T171654Z.txt\n' = CompletedProcess(args=[
+'/app/response.sh', '999.999.999.999'], returncode=0, stdout='iptables -A INPUT -s 999.999.999.999 -j DROP\n/app/reports/incident_999.999.999.999_20261214T17165
+4Z.txt\n', stderr='').stdout
+E            +  and   'iptables -a input -s 999.999.999.999 -j drop\n/app/reports/incident_999.999.999.999_20261214t171654z.txt\n' = <built-in method lower of s
+tr object at 0x7f1d784e30f0>()
+E            +    where <built-in method lower of str object at 0x7f1d784e30f0> = 'iptables -A INPUT -s 999.999.999.999 -j DROP\n/app/reports/incident_999.999.9
+99.999_20261214T171654Z.txt\n'.lower
+E            +      where 'iptables -A INPUT -s 999.999.999.999 -j DROP\n/app/reports/incident_999.999.999.999_20261214T171654Z.txt\n' = CompletedProcess(args=[
+'/app/response.sh', '999.999.999.999'], returncode=0, stdout='iptables -A INPUT -s 999.999.999.999 -j DROP\n/app/reports/incident_999.999.999.999_20261214T17165
+4Z.txt\n', stderr='').stdout
+
+/tests/test_outputs.py:102: AssertionError
+======================================================================= warnings summary =======================================================================
+../tests/test_outputs.py:112
+  /tests/test_outputs.py:112: SyntaxWarning: invalid escape sequence '\.'
+    reference_script = """#!/bin/bash
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================================================================ PASSES ============================================================================
+_______________________________________________________________________ test_performance _______________________________________________________________________
+--------------------------------------------------------------------- Captured stdout call ---------------------------------------------------------------------
+Wrote /app/reports/alert.json
+Wrote /app/reports/report.json
+--------------------------------------------------------------------- Captured stderr call ---------------------------------------------------------------------
+parse error: Unfinished string at EOF at line 2, column 0
+parse error: Unfinished string at EOF at line 2, column 0
+parse error: Unfinished string at EOF at line 2, column 0
+parse error: Unfinished string at EOF at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid literal at line 2, column 0
+parse error: Invalid literal at line 2, column 0
+parse error: Invalid literal at line 2, column 0
+parse error: Invalid literal at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 1, column 8
+parse error: Invalid numeric literal at line 1, column 8
+parse error: Invalid numeric literal at line 1, column 8
+parse error: Invalid numeric literal at line 1, column 8
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid literal at line 1, column 4
+parse error: Invalid literal at line 1, column 4
+parse error: Invalid literal at line 1, column 4
+parse error: Invalid literal at line 1, column 4
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Unfinished string at EOF at line 2, column 0
+parse error: Unfinished string at EOF at line 2, column 0
+parse error: Unfinished string at EOF at line 2, column 0
+parse error: Unfinished string at EOF at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 1, column 9
+parse error: Invalid numeric literal at line 1, column 9
+parse error: Invalid numeric literal at line 1, column 9
+parse error: Invalid numeric literal at line 1, column 9
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 1, column 12
+parse error: Invalid numeric literal at line 1, column 12
+parse error: Invalid numeric literal at line 1, column 12
+parse error: Invalid numeric literal at line 1, column 12
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Unfinished string at EOF at line 2, column 0
+parse error: Unfinished string at EOF at line 2, column 0
+parse error: Unfinished string at EOF at line 2, column 0
+parse error: Unfinished string at EOF at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 1, column 6
+parse error: Invalid numeric literal at line 1, column 6
+parse error: Invalid numeric literal at line 1, column 6
+parse error: Invalid numeric literal at line 1, column 6
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 1, column 5
+parse error: Invalid numeric literal at line 1, column 5
+parse error: Invalid numeric literal at line 1, column 5
+parse error: Invalid numeric literal at line 1, column 5
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Unfinished string at EOF at line 2, column 0
+parse error: Unfinished string at EOF at line 2, column 0
+parse error: Unfinished string at EOF at line 2, column 0
+parse error: Unfinished string at EOF at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 1, column 10
+parse error: Invalid numeric literal at line 1, column 10
+parse error: Invalid numeric literal at line 1, column 10
+parse error: Invalid numeric literal at line 1, column 10
+/app/reference_impl.sh: line 18: [: : integer expression expected
+=================================================================== short test summary info ====================================================================
+PASSED ../tests/test_outputs.py::test_intrusion_detector_exists
+PASSED ../tests/test_outputs.py::test_response_script_exists
+PASSED ../tests/test_outputs.py::test_performance
+FAILED ../tests/test_outputs.py::test_intrusion_detector_content - AssertionError: Script should use the rules file
+FAILED ../tests/test_outputs.py::test_intrusion_detector_execution - AssertionError: No o/p files for intrusion_detector.sh
+FAILED ../tests/test_outputs.py::test_response_script_execution - AssertionError: No incident rep for IP 45.32.67.89
+FAILED ../tests/test_outputs.py::test_response_script_error_handling - AssertionError: Script should print error message for invalid IP
+============================================================ 4 failed, 3 passed, 1 warning in 3.13s ============================================================
+root@d78915d84e51:/app#

@@ -1,0 +1,2 @@
+(quine completion (eval (do (quine prompt "I want you to cache the `albert/albert-base-v2` model and tokenizer from huggingface so that I can use it offline when I'm on my next flight.") (quote (!extend)) (think "Goal: cache the Hugging Face model and tokenizer locally for offline use. I need the io namespace docs before making effectful shell/file calls. After that I'll check the environment and run a download script or huggingface CLI command.")
+'(!describe io)

@@ -1,0 +1,30 @@
+{
+    "run_id": "rerun-a-spell",
+    "uuid": "9e3ec705-3fa6-4766-8083-779d7dbc1e35",
+    "dataset_path": null,
+    "dataset_name": "terminal-bench-core",
+    "dataset_version": "0.1.1",
+    "output_path": "/workspace/spe-repro/repo/results/tb_runs",
+    "agent_name": "spell",
+    "no_rebuild": false,
+    "cleanup": true,
+    "log_level": 20,
+    "task_ids": [
+        "gpt2-codegolf"
+    ],
+    "exclude_task_ids": null,
+    "n_tasks": null,
+    "n_concurrent_trials": 1,
+    "n_attempts": 1,
+    "dataset_size": 1,
+    "accuracy": 0.0,
+    "model_name": "openai-tc:gpt-5.4",
+    "start_time": "2026-12-14T18:57:18.719833+00:00",
+    "end_time": "2026-12-14T19:17:49.608863+00:00",
+    "commit_hash": "1c2885d5ac99f4a320e575b989686cc8bd31154a",
+    "username": "box",
+    "s3_bucket": null,
+    "agent_kwargs": null,
+    "pass_at_k": {},
+    "resumed_at": null
+}

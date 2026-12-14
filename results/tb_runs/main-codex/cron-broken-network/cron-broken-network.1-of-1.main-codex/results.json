@@ -1,0 +1,18 @@
+{
+    "id": "a3f462b0-b535-400e-8352-c4684aab3bb8",
+    "trial_name": "cron-broken-network.1-of-1.main-codex",
+    "task_id": "cron-broken-network",
+    "instruction": "For some reason I can't curl example.com, can you figure out why and what I should do to fix it?",
+    "is_resolved": null,
+    "failure_mode": "parse_error",
+    "parser_results": null,
+    "recording_path": "main-codex/cron-broken-network/cron-broken-network.1-of-1.main-codex/sessions/agent.cast",
+    "total_input_tokens": 0,
+    "total_output_tokens": 0,
+    "trial_started_at": "2026-12-14T16:11:07.014087+00:00",
+    "trial_ended_at": "2026-12-14T16:13:24.759446+00:00",
+    "agent_started_at": "2026-12-14T16:11:39.073366+00:00",
+    "agent_ended_at": "2026-12-14T16:13:06.125249+00:00",
+    "test_started_at": "2026-12-14T16:13:09.611635+00:00",
+    "test_ended_at": "2026-12-14T16:13:12.548880+00:00"
+}

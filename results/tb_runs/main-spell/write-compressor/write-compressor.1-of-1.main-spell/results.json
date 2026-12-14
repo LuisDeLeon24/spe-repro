@@ -1,0 +1,22 @@
+{
+    "id": "94ad2bcb-276a-484a-aabf-42cb26fa4aba",
+    "trial_name": "write-compressor.1-of-1.main-spell",
+    "task_id": "write-compressor",
+    "instruction": "I have a decompressor in /app/decomp.c. It reads compressed data from stdin and writes the decompresed data to stdout. I also have a file data.txt that has a bunch of text. Write me data.comp that's compressed such that running cat data.comp | ./decomp gives exactly data.txt.\nYou can generate data.comp any way you want, but data.comp must be at most 2500 bytes.",
+    "is_resolved": false,
+    "failure_mode": "unset",
+    "parser_results": {
+        "test_compressed_file_exists": "failed",
+        "test_decompression_produces_original": "failed",
+        "test_compression_size": "failed"
+    },
+    "recording_path": "main-spell/write-compressor/write-compressor.1-of-1.main-spell/sessions/agent.cast",
+    "total_input_tokens": 54345,
+    "total_output_tokens": 17795,
+    "trial_started_at": "2026-12-14T16:47:03.936272+00:00",
+    "trial_ended_at": "2026-12-14T17:07:50.981066+00:00",
+    "agent_started_at": "2026-12-14T16:47:08.557650+00:00",
+    "agent_ended_at": "2026-12-14T17:07:31.523465+00:00",
+    "test_started_at": "2026-12-14T17:07:35.007182+00:00",
+    "test_ended_at": "2026-12-14T17:07:39.587400+00:00"
+}

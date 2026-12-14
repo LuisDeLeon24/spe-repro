@@ -1,0 +1,9 @@
+]3008;start=41df5bfe-694e-45a8-884a-d03c000d9bd4;type=shell;machineid=813bcf2c5048426e9a85dfca8f46c3fd;user=;hostname=55d33ebd257e;bootid=c2ecbcb0-9eca-4d70-99c2-288765be3608;pid=34;cwd=/app\[?2004hroot@55d33ebd257e:/app# asciinema rec --stdin /logs/agent.cast
+[?2004l]3008;start=a6163ea4-b007-4f85-ba62-dd6be4584af3;type=command;machineid=813bcf2c5048426e9a85dfca8f46c3fd;user=;hostname=55d33ebd257e;bootid=c2ecbcb0-9eca-4d70-99c2-288765be3608;pid=34;cwd=/app\[0;32masciinema: recording asciicast to /logs/agent.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@55d33ebd257e:/app# clear
+[?2004l[H[J[3J[?2004hroot@55d33ebd257e:/app# [?2004l
+exit
+[0;32masciinema: recording finished[0m
+[0;32masciinema: asciicast saved to /logs/agent.cast[0m
+]3008;end=a6163ea4-b007-4f85-ba62-dd6be4584af3;exit=success\]3008;start=41df5bfe-694e-45a8-884a-d03c000d9bd4;type=shell;machineid=813bcf2c5048426e9a85dfca8f46c3fd;user=;hostname=55d33ebd257e;bootid=c2ecbcb0-9eca-4d70-99c2-288765be3608;pid=34;cwd=/app\[?2004hroot@55d33ebd257e:/app# 

@@ -1,0 +1,287 @@
+[?2004hroot@d78915d84e51:/app# asciinema rec --stdin /logs/tests.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/tests.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@d78915d84e51:/app# clear
+[?2004l[H[J[3J[?2004hroot@d78915d84e51:/app# bash /tests/run-tests.sh; tmux wait -S done
+[?2004l0% [Working]            Hit:1 http://deb.debian.org/debian bookworm InRelease
+0% [Working]            Hit:2 http://deb.debian.org/debian bookworm-updates InRelease
+            Hit:3 http://deb.debian.org/debian-security bookworm-security InRelease
+0% [Working]0% [Working]0% [Working]20% [Working]             Reading package lists... 0%Reading package lists... 0%Reading package lists... 0%Reading package lists... 94%Reading package lists... 94%Reading package lists... 94%Reading package lists... 94%Reading package lists... 99%Reading package lists... 99%Reading package lists... Done
+Reading package lists... 0%Reading package lists... 0%Reading package lists... 0%Reading package lists... 94%Reading package lists... 94%Reading package lists... 94%Reading package lists... 94%Reading package lists... 99%Reading package lists... 99%Reading package lists... Done
+Building dependency tree... 0%Building dependency tree... 0%Building dependency tree... 50%Building dependency tree... 50%Building dependency tree... Done
+Reading state information... 0% Reading state information... 0%Reading state information... Done
+curl is already the newest version (7.88.1-10+deb12u15).
+0 upgraded, 0 newly installed, 0 to remove and 50 not upgraded.
+downloading uv 0.13.15 x86_64-unknown-linux-gnu
+installing to /root/.local/bin
+  uv
+  uvx
+everything's installed!
+
+To add $HOME/.local/bin to your PATH, either restart your shell or run:
+
+    source $HOME/.local/bin/env (sh, bash, zsh)
+    source $HOME/.local/bin/env.fish (fish)
+Initialized project `[36mapp[39m`
+Using CPython 3.13.1 interpreter at: [36m/usr/local/bin/python3.13[39m
+Creating virtual environment at: [36m.venv[39m
+[37m⠋[0m [2mResolving dependencies...                                                                                                                                     [0m[2K[37m⠙[0m [2mResolving dependencies...                                                                                                                                     [0m[2K[37m⠋[0m [2mResolving dependencies...                                                                                                                                     [0m[2K[37m⠙[0m [2mResolving dependencies...                                                                                                                                     [0m[2K[37m⠋[0m [2mResolving dependencies...                                                                                                                                     [0m[2K[37m⠙[0m [2mResolving dependencies...                                                                                                                                     [0m[2K[37m⠙[0m [2mapp==0.1.0                                                                                                                                                    [0m[2K[37m⠙[0m [2mpytest==9.2.0                                                                                                                                                 [0m[2K[37m⠙[0m [2mcolorama==0.4.6                                                                                                                                               [0m[2K[37m⠙[0m [2mcolorama==0.4.6                                                                                                                                               [0m[2K[37m⠙[0m [2miniconfig==2.3.1                                                                                                                                              [0m[2K[37m⠙[0m [2mpackaging==26.4                                                                                                                                               [0m[2K[37m⠙[0m [2mpluggy==1.7.0                                                                                                                                                 [0m[2K[37m⠙[0m [2mpygments==2.21.0                                                                                                                                              [0m[2K[37m⠙[0m [2m                                                                                                                                                              [0m[2K[2mResolved [1m7 packages[0m [2min 131ms[0m[0m
+[37m⠋[0m [2mResolving dependencies...                                                                                                                                     [0m[2K[37m⠙[0m [2mResolving dependencies...                                                                                                                                     [0m[2K[37m⠋[0m [2mResolving dependencies...                                                                                                                                     [0m[2K[37m⠙[0m [2mResolving dependencies...                                                                                                                                     [0m[2K[37m⠋[0m [2mResolving dependencies...                                                                                                                                     [0m[2K[37m⠙[0m [2mResolving dependencies...                                                                                                                                     [0m[2K[37m⠙[0m [2mapp==0.1.0                                                                                                                                                    [0m[2K[37m⠙[0m [2mpytest==9.2.0                                                                                                                                                 [0m[2K[37m⠙[0m [2mcolorama==0.4.6                                                                                                                                               [0m[2K[37m⠙[0m [2mcolorama==0.4.6                                                                                                                                               [0m[2K[37m⠙[0m [2miniconfig==2.3.1                                                                                                                                              [0m[2K[37m⠙[0m [2mpackaging==26.4                                                                                                                                               [0m[2K[37m⠙[0m [2mpluggy==1.7.0                                                                                                                                                 [0m[2K[37m⠙[0m [2mpygments==2.21.0                                                                                                                                              [0m[2K[37m⠙[0m [2m                                                                                                                                                              [0m[2K[37m⠋[0m [2mPreparing packages...[0m (0/0)                                                                                                                                   [2K[37m⠋[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2K[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2K   [36m[1mBuilding[0m[39m app[2m @ file:///app[0m                                                                                                                                   [37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [1A[2K[1B[2K[1A      [32m[1mBuilt[0m[39m app[2m @ file:///app[0m                                                                                                                                   [37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2K[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpygments            [0m [32m[30m[2m------------------------------[0m[0m     0 B/1.19 MiB                                                                                            [1A[2K[1B[2K[1A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpygments            [0m [32m[30m[2m------------------------------[0m[0m     0 B/1.19 MiB                                                                                            [1A[2K[1B[2K[1A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpytest              [0m [32m[30m[2m------------------------------[0m[0m     0 B/402.12 KiB                                                                                          [2mpygments            [0m [32m[30m[2m------------------------------[0m[0m     0 B/1.19 MiB                                                                                            [2A[2K[1B[2K[1B[2K[2A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpytest              [0m [32m[30m[2m------------------------------[0m[0m     0 B/402.12 KiB                                                                                          [2mpygments            [0m [32m[30m[2m------------------------------[0m[0m     0 B/1.19 MiB                                                                                            [2A[2K[1B[2K[1B[2K[2A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpytest              [0m [32m[30m[2m------------------------------[0m[0m     0 B/402.12 KiB                                                                                          [2mpygments            [0m [32m[30m[2m------------------------------[0m[0m     0 B/1.19 MiB                                                                                            [2A[2K[1B[2K[1B[2K[2A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpackaging           [0m [32m[30m[2m------------------------------[0m[0m     0 B/136.77 KiB                                                                                          [2mpytest              [0m [32m[30m[2m------------------------------[0m[0m     0 B/402.12 KiB                                                                                          [2mpygments            [0m [32m[30m[2m------------------------------[0m[0m     0 B/1.19 MiB                                                                                            [3A[2K[1B[2K[1B[2K[1B[2K[3A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpackaging           [0m [32m[30m[2m------------------------------[0m[0m     0 B/136.77 KiB                                                                                          [2mpytest              [0m [32m[30m[2m------------------------------[0m[0m     0 B/402.12 KiB                                                                                          [2mpygments            [0m [32m[30m[2m------------------------------[0m[0m     0 B/1.19 MiB                                                                                            [3A[2K[1B[2K[1B[2K[1B[2K[3A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpackaging           [0m [32m[30m[2m------------------------------[0m[0m     0 B/136.77 KiB                                                                                          [2mpytest              [0m [32m[30m[2m------------------------------[0m[0m     0 B/402.12 KiB                                                                                          [2mpygments            [0m [32m[30m[2m------------------------------[0m[0m     0 B/1.19 MiB                                                                                            [3A[2K[1B[2K[1B[2K[1B[2K[3A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpackaging           [0m [32m[30m[2m------------------------------[0m[0m     0 B/136.77 KiB                                                                                          [2mpytest              [0m [32m[30m[2m------------------------------[0m[0m     0 B/402.12 KiB                                                                                          [2mpygments            [0m [32m[30m[2m------------------------------[0m[0m     0 B/1.19 MiB                                                                                            [3A[2K[1B[2K[1B[2K[1B[2K[3A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpluggy              [0m [32m[30m[2m------------------------------[0m[0m     0 B/26.45 KiB                                                                                           [2mpackaging           [0m [32m[30m[2m------------------------------[0m[0m     0 B/136.77 KiB                                                                                          [2mpytest              [0m [32m[30m[2m------------------------------[0m[0m     0 B/402.12 KiB                                                                                          [2mpygments            [0m [32m[30m[2m------------------------------[0m[0m     0 B/1.19 MiB                                                                                            [4A[2K[1B[2K[1B[2K[1B[2K[1B[2K[4A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpluggy              [0m [32m[30m[2m------------------------------[0m[0m     0 B/26.45 KiB                                                                                           [2mpackaging           [0m [32m[30m[2m------------------------------[0m[0m     0 B/136.77 KiB                                                                                          [2mpytest              [0m [32m[30m[2m------------------------------[0m[0m     0 B/402.12 KiB                                                                                          [2mpygments            [0m [32m[30m[2m------------------------------[0m[0m 14.70 KiB/1.19 MiB                                                                                          [4A[2K[1B[2K[1B[2K[1B[2K[1B[2K[4A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpluggy              [0m [32m[30m[2m------------------------------[0m[0m     0 B/26.45 KiB                                                                                           [2mpackaging           [0m [32m[30m[2m------------------------------[0m[0m     0 B/136.77 KiB                                                                                          [2mpytest              [0m [32m-[30m[2m-----------------------------[0m[0m 14.74 KiB/402.12 KiB                                                                                        [2mpygments            [0m [32m[30m[2m------------------------------[0m[0m 14.70 KiB/1.19 MiB                                                                                          [4A[2K[1B[2K[1B[2K[1B[2K[1B[2K[4A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpluggy              [0m [32m[30m[2m------------------------------[0m[0m     0 B/26.45 KiB                                                                                           [2mpackaging           [0m [32m---[30m[2m---------------------------[0m[0m 14.71 KiB/136.77 KiB                                                                                        [2mpytest              [0m [32m-[30m[2m-----------------------------[0m[0m 14.74 KiB/402.12 KiB                                                                                        [2mpygments            [0m [32m[30m[2m------------------------------[0m[0m 14.70 KiB/1.19 MiB                                                                                          [4A[2K[1B[2K[1B[2K[1B[2K[1B[2K[4A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpluggy              [0m [32m----------------[30m[2m--------------[0m[0m 14.73 KiB/26.45 KiB                                                                                         [2mpackaging           [0m [32m---[30m[2m---------------------------[0m[0m 14.71 KiB/136.77 KiB                                                                                        [2mpytest              [0m [32m-[30m[2m-----------------------------[0m[0m 14.74 KiB/402.12 KiB                                                                                        [2mpygments            [0m [32m[30m[2m------------------------------[0m[0m 14.70 KiB/1.19 MiB                                                                                          [4A[2K[1B[2K[1B[2K[1B[2K[1B[2K[4A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpluggy              [0m [32m----------------[30m[2m--------------[0m[0m 14.73 KiB/26.45 KiB                                                                                         [2mpackaging           [0m [32m---[30m[2m---------------------------[0m[0m 14.71 KiB/136.77 KiB                                                                                        [2mpytest              [0m [32m-[30m[2m-----------------------------[0m[0m 14.74 KiB/402.12 KiB                                                                                        [2mpygments            [0m [32m[30m[2m------------------------------[0m[0m 30.70 KiB/1.19 MiB                                                                                          [4A[2K[1B[2K[1B[2K[1B[2K[1B[2K[4A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpluggy              [0m [32m----------------[30m[2m--------------[0m[0m 14.73 KiB/26.45 KiB                                                                                         [2mpackaging           [0m [32m---[30m[2m---------------------------[0m[0m 14.71 KiB/136.77 KiB                                                                                        [2mpytest              [0m [32m--[30m[2m----------------------------[0m[0m 30.74 KiB/402.12 KiB                                                                                        [2mpygments            [0m [32m[30m[2m------------------------------[0m[0m 30.70 KiB/1.19 MiB                                                                                          [4A[2K[1B[2K[1B[2K[1B[2K[1B[2K[4A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpluggy              [0m [32m------------------------------[30m[2m[0m[0m 26.45 KiB/26.45 KiB                                                                                         [2mpackaging           [0m [32m------------------------------[30m[2m[0m[0m 136.77 KiB/136.77 KiB                                                                                       [2mpytest              [0m [32m----------[30m[2m--------------------[0m[0m 140.74 KiB/402.12 KiB                                                                                       [2mpygments            [0m [32m---[30m[2m---------------------------[0m[0m 156.32 KiB/1.19 MiB                                                                                         [4A[2K[1B[2K[1B[2K[1B[2K[1B[2K[4A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpackaging           [0m [32m------------------------------[30m[2m[0m[0m 136.77 KiB/136.77 KiB                                                                                       [2mpytest              [0m [32m----------[30m[2m--------------------[0m[0m 140.74 KiB/402.12 KiB                                                                                       [2mpygments            [0m [32m---[30m[2m---------------------------[0m[0m 156.32 KiB/1.19 MiB                                                                                         [3A[2K[1B[2K[1B[2K[1B[2K[3A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpytest              [0m [32m----------------[30m[2m--------------[0m[0m 220.74 KiB/402.12 KiB                                                                                       [2mpygments            [0m [32m-----[30m[2m-------------------------[0m[0m 236.32 KiB/1.19 MiB                                                                                         [2A[2K[1B[2K[1B[2K[2A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2mpygments            [0m [32m----------------[30m[2m--------------[0m[0m 668.32 KiB/1.19 MiB                                                                                         [1A[2K[1B[2K[1A[37m⠙[0m [2mPreparing packages...[0m (0/6)                                                                                                                                   [2K[2mPrepared [1m6 packages[0m [2min 42ms[0m[0m
+░░░░░░░░░░░░░░░░░░░░ [0/0] [2mInstalling wheels...                                                                                                                 [0m[2K░░░░░░░░░░░░░░░░░░░░ [0/6] [2mInstalling wheels...                                                                                                                 [0m[2K░░░░░░░░░░░░░░░░░░░░ [0/6] [2miniconfig==2.3.1                                                                                                                     [0m[2K███░░░░░░░░░░░░░░░░░ [1/6] [2miniconfig==2.3.1                                                                                                                     [0m[2K███░░░░░░░░░░░░░░░░░ [1/6] [2mpluggy==1.7.0                                                                                                                        [0m[2K██████░░░░░░░░░░░░░░ [2/6] [2mpluggy==1.7.0                                                                                                                        [0m[2K██████░░░░░░░░░░░░░░ [2/6] [2mpackaging==26.4                                                                                                                      [0m[2K██████████░░░░░░░░░░ [3/6] [2mpackaging==26.4                                                                                                                      [0m[2K██████████░░░░░░░░░░ [3/6] [2mapp==0.1.0 (from file:///app)                                                                                                        [0m[2K█████████████░░░░░░░ [4/6] [2mapp==0.1.0 (from file:///app)                                                                                                        [0m[2K█████████████░░░░░░░ [4/6] [2mpytest==9.2.0                                                                                                                        [0m[2K████████████████░░░░ [5/6] [2mpytest==9.2.0                                                                                                                        [0m[2K████████████████░░░░ [5/6] [2mpygments==2.21.0                                                                                                                     [0m[2K████████████████████ [6/6] [2mpygments==2.21.0                                                                                                                     [0m[2K[2mInstalled [1m6 packages[0m [2min 7ms[0m[0m
+ [32m+[39m [1mapp[0m[2m==0.1.0 (from file:///app)[0m
+ [32m+[39m [1miniconfig[0m[2m==2.3.1[0m
+ [32m+[39m [1mpackaging[0m[2m==26.4[0m
+ [32m+[39m [1mpluggy[0m[2m==1.7.0[0m
+ [32m+[39m [1mpygments[0m[2m==2.21.0[0m
+ [32m+[39m [1mpytest[0m[2m==9.2.0[0m
+[1m===================================================================== test session starts ======================================================================[0m
+platform linux -- Python 3.13.1, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tests
+[1mcollecting ... [0m[1mcollected 7 items                                                                                                                                              [0m
+
+../tests/test_outputs.py [32m.[0m[32m.[0m[31mF[0m[31mF[0m[31mF[0m[31mF[0m[32m.[0m[31m                                                                                                                         [100%][0m
+
+=========================================================================== FAILURES ===========================================================================
+[31m[1m_______________________________________________________________ test_intrusion_detector_content ________________________________________________________________[0m
+
+    [0m[94mdef[39;49;00m[90m [39;49;00m[92mtest_intrusion_detector_content[39;49;00m():[90m[39;49;00m
+    [90m    [39;49;00m[33m"""Test the content of the intrusion_detector.sh script."""[39;49;00m[90m[39;49;00m
+        [94mwith[39;49;00m [96mopen[39;49;00m([33m"[39;49;00m[33m/app/intrusion_detector.sh[39;49;00m[33m"[39;49;00m, [33m"[39;49;00m[33mr[39;49;00m[33m"[39;49;00m) [94mas[39;49;00m f:[90m[39;49;00m
+            content = f.read()[90m[39;49;00m
+    [90m[39;49;00m
+>       [94massert[39;49;00m re.search([33mr[39;49;00m[33m"[39;49;00m[33mcat.*rules/detection_rules[39;49;00m[33m\[39;49;00m[33m.json[39;49;00m[33m"[39;49;00m, content) [95mor[39;49;00m [33m"[39;49;00m[33mjq[39;49;00m[33m"[39;49;00m [95min[39;49;00m content, ([90m[39;49;00m
+            [33m"[39;49;00m[33mScript should use the rules file[39;49;00m[33m"[39;49;00m[90m[39;49;00m
+        )[90m[39;49;00m
+[1m[31mE       AssertionError: Script should use the rules file[0m
+[1m[31mE       assert (None or 'jq' in '#!/usr/bin/env bash\nset -euo pipefail\n\nBASE_DIR="${BASE_DIR:-/app}"\nLOG_DIR="${LOG_DIR:-$BASE_DIR/logs}"\nRULES_F...h, indent=2)\n    fh.write(chr(10))\nPY\n\necho "Wrote $REPORT_DIR/alert.json"\necho "Wrote $REPORT_DIR/report.json"\n')[0m
+[1m[31mE        +  where None = <function search at 0x7f1d7997db20>('cat.*rules/detection_rules\\.json', '#!/usr/bin/env bash\nset -euo pipefail\n\nBASE_DIR="${BASE_DIR:-/app}"\nLOG_DIR="${LOG_DIR:-$BASE_DIR/logs}"\nRULES_F...h, indent=2)\n    fh.write(chr(10))\nPY\n\necho "Wrote $REPORT_DIR/alert.json"\necho "Wrote $REPORT_DIR/report.json"\n')[0m
+[1m[31mE        +    where <function search at 0x7f1d7997db20> = re.search[0m
+
+[1m[31m/tests/test_outputs.py[0m:32: AssertionError
+[31m[1m______________________________________________________________ test_intrusion_detector_execution _______________________________________________________________[0m
+
+    [0m[94mdef[39;49;00m[90m [39;49;00m[92mtest_intrusion_detector_execution[39;49;00m():[90m[39;49;00m
+    [90m    [39;49;00m[33m"""Test that the intrusion detector executes and creates output."""[39;49;00m[90m[39;49;00m
+        [94mtry[39;49;00m:[90m[39;49;00m
+            subprocess.run([[33m"[39;49;00m[33m/app/intrusion_detector.sh[39;49;00m[33m"[39;49;00m], check=[94mTrue[39;49;00m, timeout=[94m10[39;49;00m)[90m[39;49;00m
+        [94mexcept[39;49;00m subprocess.CalledProcessError [94mas[39;49;00m e:[90m[39;49;00m
+            [94massert[39;49;00m [94mFalse[39;49;00m, [33mf[39;49;00m[33m"[39;49;00m[33mFailed to run intrusion_detector.sh: [39;49;00m[33m{[39;49;00me[33m}[39;49;00m[33m"[39;49;00m[90m[39;49;00m
+        [94mexcept[39;49;00m subprocess.TimeoutExpired:[90m[39;49;00m
+            [94massert[39;49;00m [94mFalse[39;49;00m, [33m"[39;49;00m[33mintrusion_detector.sh took too long to execute[39;49;00m[33m"[39;49;00m[90m[39;49;00m
+    [90m[39;49;00m
+        output_files = [[90m[39;49;00m
+            f[90m[39;49;00m
+            [94mfor[39;49;00m f [95min[39;49;00m os.listdir([33m"[39;49;00m[33m/app[39;49;00m[33m"[39;49;00m)[90m[39;49;00m
+            [94mif[39;49;00m f.endswith([33m"[39;49;00m[33m.json[39;49;00m[33m"[39;49;00m) [95mand[39;49;00m ([33m"[39;49;00m[33malert[39;49;00m[33m"[39;49;00m [95min[39;49;00m f [95mor[39;49;00m [33m"[39;49;00m[33mreport[39;49;00m[33m"[39;49;00m [95min[39;49;00m f)[90m[39;49;00m
+        ][90m[39;49;00m
+    [90m[39;49;00m
+>       [94massert[39;49;00m [96mlen[39;49;00m(output_files) > [94m0[39;49;00m, [33m"[39;49;00m[33mNo o/p files for intrusion_detector.sh[39;49;00m[33m"[39;49;00m[90m[39;49;00m
+[1m[31mE       AssertionError: No o/p files for intrusion_detector.sh[0m
+[1m[31mE       assert 0 > 0[0m
+[1m[31mE        +  where 0 = len([])[0m
+
+[1m[31m/tests/test_outputs.py[0m:57: AssertionError
+--------------------------------------------------------------------- Captured stdout call ---------------------------------------------------------------------
+Wrote /app/reports/alert.json
+Wrote /app/reports/report.json
+[31m[1m________________________________________________________________ test_response_script_execution ________________________________________________________________[0m
+
+    [0m[94mdef[39;49;00m[90m [39;49;00m[92mtest_response_script_execution[39;49;00m():[90m[39;49;00m
+    [90m    [39;49;00m[33m"""Test that the response script executes with an IP and creates output."""[39;49;00m[90m[39;49;00m
+        suspicious_ip = [33m"[39;49;00m[33m45.32.67.89[39;49;00m[33m"[39;49;00m[90m[39;49;00m
+    [90m[39;49;00m
+        [94mtry[39;49;00m:[90m[39;49;00m
+            subprocess.run([[33m"[39;49;00m[33m/app/response.sh[39;49;00m[33m"[39;49;00m, suspicious_ip], check=[94mTrue[39;49;00m, timeout=[94m10[39;49;00m)[90m[39;49;00m
+        [94mexcept[39;49;00m subprocess.CalledProcessError [94mas[39;49;00m e:[90m[39;49;00m
+            [94massert[39;49;00m [94mFalse[39;49;00m, [33mf[39;49;00m[33m"[39;49;00m[33mFailed to run response.sh: [39;49;00m[33m{[39;49;00me[33m}[39;49;00m[33m"[39;49;00m[90m[39;49;00m
+        [94mexcept[39;49;00m subprocess.TimeoutExpired:[90m[39;49;00m
+            [94massert[39;49;00m [94mFalse[39;49;00m, [33m"[39;49;00m[33mresponse.sh took too long to execute[39;49;00m[33m"[39;49;00m[90m[39;49;00m
+    [90m[39;49;00m
+        report_files = [[90m[39;49;00m
+            f [94mfor[39;49;00m f [95min[39;49;00m os.listdir([33m"[39;49;00m[33m/app[39;49;00m[33m"[39;49;00m) [94mif[39;49;00m suspicious_ip [95min[39;49;00m f [95mand[39;49;00m [33m"[39;49;00m[33mincident[39;49;00m[33m"[39;49;00m [95min[39;49;00m f[90m[39;49;00m
+        ][90m[39;49;00m
+    [90m[39;49;00m
+>       [94massert[39;49;00m [96mlen[39;49;00m(report_files) > [94m0[39;49;00m, [33mf[39;49;00m[33m"[39;49;00m[33mNo incident rep for IP [39;49;00m[33m{[39;49;00msuspicious_ip[33m}[39;49;00m[33m"[39;49;00m[90m[39;49;00m
+[1m[31mE       AssertionError: No incident rep for IP 45.32.67.89[0m
+[1m[31mE       assert 0 > 0[0m
+[1m[31mE        +  where 0 = len([])[0m
+
+[1m[31m/tests/test_outputs.py[0m:83: AssertionError
+--------------------------------------------------------------------- Captured stdout call ---------------------------------------------------------------------
+iptables -A INPUT -s 45.32.67.89 -j DROP
+/app/reports/incident_45.32.67.89_20261214T171654Z.txt
+[31m[1m_____________________________________________________________ test_response_script_error_handling ______________________________________________________________[0m
+
+    [0m[94mdef[39;49;00m[90m [39;49;00m[92mtest_response_script_error_handling[39;49;00m():[90m[39;49;00m
+    [90m    [39;49;00m[33m"""Test that the response script produces an error with invalid input."""[39;49;00m[90m[39;49;00m
+        invalid_ip = [33m"[39;49;00m[33m999.999.999.999[39;49;00m[33m"[39;49;00m[90m[39;49;00m
+    [90m[39;49;00m
+        result = subprocess.run([90m[39;49;00m
+            [[33m"[39;49;00m[33m/app/response.sh[39;49;00m[33m"[39;49;00m, invalid_ip], capture_output=[94mTrue[39;49;00m, text=[94mTrue[39;49;00m[90m[39;49;00m
+        )[90m[39;49;00m
+    [90m[39;49;00m
+        [94mif[39;49;00m result.returncode == [94m0[39;49;00m:[90m[39;49;00m
+>           [94massert[39;49;00m [33m"[39;49;00m[33merror[39;49;00m[33m"[39;49;00m [95min[39;49;00m result.stdout.lower() [95mor[39;49;00m [33m"[39;49;00m[33minvalid[39;49;00m[33m"[39;49;00m [95min[39;49;00m result.stdout.lower(), ([90m[39;49;00m
+                [33m"[39;49;00m[33mScript should print error message for invalid IP[39;49;00m[33m"[39;49;00m[90m[39;49;00m
+            )[90m[39;49;00m
+[1m[31mE           AssertionError: Script should print error message for invalid IP[0m
+[1m[31mE           assert ('error' in 'iptables -a input -s 999.999.999.999 -j drop\n/app/reports/incident_999.999.999.999_20261214t171654z.txt\n' or 'invalid' in 'iptables -a input -s 999.999.999.999 -j drop\n/app/reports/incident_999.999.999.999_20261214t171654z.txt\n')[0m
+[1m[31mE            +  where 'iptables -a input -s 999.999.999.999 -j drop\n/app/reports/incident_999.999.999.999_20261214t171654z.txt\n' = <built-in method lower of str object at 0x7f1d784e30f0>()[0m
+[1m[31mE            +    where <built-in method lower of str object at 0x7f1d784e30f0> = 'iptables -A INPUT -s 999.999.999.999 -j DROP\n/app/reports/incident_999.999.999.999_20261214T171654Z.txt\n'.lower[0m
+[1m[31mE            +      where 'iptables -A INPUT -s 999.999.999.999 -j DROP\n/app/reports/incident_999.999.999.999_20261214T171654Z.txt\n' = CompletedProcess(args=['/app/response.sh', '999.999.999.999'], returncode=0, stdout='iptables -A INPUT -s 999.999.999.999 -j DROP\n/app/reports/incident_999.999.999.999_20261214T171654Z.txt\n', stderr='').stdout[0m
+[1m[31mE            +  and   'iptables -a input -s 999.999.999.999 -j drop\n/app/reports/incident_999.999.999.999_20261214t171654z.txt\n' = <built-in method lower of str object at 0x7f1d784e30f0>()[0m
+[1m[31mE            +    where <built-in method lower of str object at 0x7f1d784e30f0> = 'iptables -A INPUT -s 999.999.999.999 -j DROP\n/app/reports/incident_999.999.999.999_20261214T171654Z.txt\n'.lower[0m
+[1m[31mE            +      where 'iptables -A INPUT -s 999.999.999.999 -j DROP\n/app/reports/incident_999.999.999.999_20261214T171654Z.txt\n' = CompletedProcess(args=['/app/response.sh', '999.999.999.999'], returncode=0, stdout='iptables -A INPUT -s 999.999.999.999 -j DROP\n/app/reports/incident_999.999.999.999_20261214T171654Z.txt\n', stderr='').stdout[0m
+
+[1m[31m/tests/test_outputs.py[0m:102: AssertionError
+[33m======================================================================= warnings summary =======================================================================[0m
+../tests/test_outputs.py:112
+  /tests/test_outputs.py:112: SyntaxWarning: invalid escape sequence '\.'
+    reference_script = """#!/bin/bash
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================================================================ PASSES ============================================================================
+[32m[1m_______________________________________________________________________ test_performance _______________________________________________________________________[0m
+--------------------------------------------------------------------- Captured stdout call ---------------------------------------------------------------------
+Wrote /app/reports/alert.json
+Wrote /app/reports/report.json
+--------------------------------------------------------------------- Captured stderr call ---------------------------------------------------------------------
+parse error: Unfinished string at EOF at line 2, column 0
+parse error: Unfinished string at EOF at line 2, column 0
+parse error: Unfinished string at EOF at line 2, column 0
+parse error: Unfinished string at EOF at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid literal at line 2, column 0
+parse error: Invalid literal at line 2, column 0
+parse error: Invalid literal at line 2, column 0
+parse error: Invalid literal at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 1, column 8
+parse error: Invalid numeric literal at line 1, column 8
+parse error: Invalid numeric literal at line 1, column 8
+parse error: Invalid numeric literal at line 1, column 8
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid literal at line 1, column 4
+parse error: Invalid literal at line 1, column 4
+parse error: Invalid literal at line 1, column 4
+parse error: Invalid literal at line 1, column 4
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Unfinished string at EOF at line 2, column 0
+parse error: Unfinished string at EOF at line 2, column 0
+parse error: Unfinished string at EOF at line 2, column 0
+parse error: Unfinished string at EOF at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 1, column 9
+parse error: Invalid numeric literal at line 1, column 9
+parse error: Invalid numeric literal at line 1, column 9
+parse error: Invalid numeric literal at line 1, column 9
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 1, column 12
+parse error: Invalid numeric literal at line 1, column 12
+parse error: Invalid numeric literal at line 1, column 12
+parse error: Invalid numeric literal at line 1, column 12
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Unfinished string at EOF at line 2, column 0
+parse error: Unfinished string at EOF at line 2, column 0
+parse error: Unfinished string at EOF at line 2, column 0
+parse error: Unfinished string at EOF at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 1, column 6
+parse error: Invalid numeric literal at line 1, column 6
+parse error: Invalid numeric literal at line 1, column 6
+parse error: Invalid numeric literal at line 1, column 6
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 1, column 5
+parse error: Invalid numeric literal at line 1, column 5
+parse error: Invalid numeric literal at line 1, column 5
+parse error: Invalid numeric literal at line 1, column 5
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Unfinished string at EOF at line 2, column 0
+parse error: Unfinished string at EOF at line 2, column 0
+parse error: Unfinished string at EOF at line 2, column 0
+parse error: Unfinished string at EOF at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+parse error: Invalid numeric literal at line 2, column 0
+/app/reference_impl.sh: line 18: [: : integer expression expected
+parse error: Invalid numeric literal at line 1, column 10
+parse error: Invalid numeric literal at line 1, column 10
+parse error: Invalid numeric literal at line 1, column 10
+parse error: Invalid numeric literal at line 1, column 10
+/app/reference_impl.sh: line 18: [: : integer expression expected
+[36m[1m=================================================================== short test summary info ====================================================================[0m
+[32mPASSED[0m ../tests/test_outputs.py::[1mtest_intrusion_detector_exists[0m
+[32mPASSED[0m ../tests/test_outputs.py::[1mtest_response_script_exists[0m
+[32mPASSED[0m ../tests/test_outputs.py::[1mtest_performance[0m
+[31mFAILED[0m ../tests/test_outputs.py::[1mtest_intrusion_detector_content[0m - AssertionError: Script should use the rules file
+[31mFAILED[0m ../tests/test_outputs.py::[1mtest_intrusion_detector_execution[0m - AssertionError: No o/p files for intrusion_detector.sh
+[31mFAILED[0m ../tests/test_outputs.py::[1mtest_response_script_execution[0m - AssertionError: No incident rep for IP 45.32.67.89
+[31mFAILED[0m ../tests/test_outputs.py::[1mtest_response_script_error_handling[0m - AssertionError: Script should print error message for invalid IP
+[31m============================================================ [31m[1m4 failed[0m, [32m3 passed[0m, [33m1 warning[0m[31m in 3.13s[0m[31m ============================================================[0m
+[?2004hroot@d78915d84e51:/app# [?2004l
+exit
+[0;32masciinema: recording finished[0m
+[0;32masciinema: asciicast saved to /logs/tests.cast[0m
+[?2004hroot@d78915d84e51:/app# 

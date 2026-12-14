@@ -1,0 +1,22 @@
+{
+    "id": "637a53e5-8737-4de7-b547-3789cf989ddf",
+    "trial_name": "raman-fitting.1-of-1.main-spell",
+    "task_id": "raman-fitting",
+    "instruction": "You are given the output file of a Raman Setup. We used it to measure some graphene sample.\nFit the G and 2D Peak of the spectrum and return the x0, gamma, amplitude and offset of the peaks and write them to a file called \"results.json\".\n\nThe file should have the following format:\n{\n  \"G\": {\n    \"x0\": <x0_value>,\n    \"gamma\": <gamma_value>,\n    \"amplitude\": <amplitude_value>,\n    \"offset\": <offset_value>\n  },\n  \"2D\": {\n    \"x0\": <x0_value>,\n    \"gamma\": <gamma_value>,\n    \"amplitude\": <amplitude_value>,\n    \"offset\": <offset_value>\"\n  }\n}",
+    "is_resolved": false,
+    "failure_mode": "unset",
+    "parser_results": {
+        "test_result_file_exists": "passed",
+        "test_G_Peak": "failed",
+        "test_2D_Peak": "failed"
+    },
+    "recording_path": "main-spell/raman-fitting/raman-fitting.1-of-1.main-spell/sessions/agent.cast",
+    "total_input_tokens": 58023,
+    "total_output_tokens": 13467,
+    "trial_started_at": "2026-12-14T18:12:23.186922+00:00",
+    "trial_ended_at": "2026-12-14T18:17:47.371463+00:00",
+    "agent_started_at": "2026-12-14T18:12:27.419509+00:00",
+    "agent_ended_at": "2026-12-14T18:17:28.504204+00:00",
+    "test_started_at": "2026-12-14T18:17:31.986710+00:00",
+    "test_ended_at": "2026-12-14T18:17:35.595193+00:00"
+}

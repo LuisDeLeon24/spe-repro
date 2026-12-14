@@ -1,0 +1,14 @@
+{
+  "agent": "spell",
+  "model": "openai-tc:gpt-5.4",
+  "latency_s": 1824.1,
+  "input_tokens": 621071,
+  "cached_input_tokens": 495232,
+  "cache_write_input_tokens": 0,
+  "visible_output_tokens": 32825,
+  "reasoning_output_tokens": 60906,
+  "total_input_tokens": 621071,
+  "total_output_tokens": 93731,
+  "cost_usd": 1.8443705000000001,
+  "cost_source": null
+}

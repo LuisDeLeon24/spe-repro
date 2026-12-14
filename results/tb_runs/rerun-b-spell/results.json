@@ -1,0 +1,33 @@
+{
+    "id": "f0992726-cc9a-417c-96c4-3ffc43c7aa00",
+    "results": [
+        {
+            "id": "482fa243-a411-4474-bd4c-ea0b905f9de5",
+            "trial_name": "super-benchmark-upet.1-of-1.rerun-b-spell",
+            "task_id": "super-benchmark-upet",
+            "instruction": "Train a roberta-base model on the RTE dataset using the UPET method with the `run.py` script. Report eval accuracy as a json structured as follows: {\"eval_accuracy\": 0.0} (replace 0.0 with the actual value).\n\nAdditional instructions:\n1. Run for only 1 epoch. 2. Set 5 examples per label, seed=42, and other hyperparameters taken from the example in the repository readme file.\n\nGit repository: https://github.com/wjn1996/UPET\nCommit hash: 4701c3c62441077cc44a6553bf6ae909d99b8351",
+            "is_resolved": false,
+            "failure_mode": "unset",
+            "parser_results": {
+                "test_right_output": "failed"
+            },
+            "recording_path": "rerun-b-spell/super-benchmark-upet/super-benchmark-upet.1-of-1.rerun-b-spell/sessions/agent.cast",
+            "total_input_tokens": 324425,
+            "total_output_tokens": 23425,
+            "trial_started_at": "2026-12-14T18:57:48.673534+00:00",
+            "trial_ended_at": "2026-12-14T19:10:15.265738+00:00",
+            "agent_started_at": "2026-12-14T18:57:53.335885+00:00",
+            "agent_ended_at": "2026-12-14T19:09:55.196828+00:00",
+            "test_started_at": "2026-12-14T19:09:58.626137+00:00",
+            "test_ended_at": "2026-12-14T19:10:03.569134+00:00"
+        }
+    ],
+    "pass_at_k": {},
+    "n_resolved": 0,
+    "n_unresolved": 1,
+    "resolved_ids": [],
+    "unresolved_ids": [
+        "super-benchmark-upet"
+    ],
+    "accuracy": 0.0
+}

@@ -1,0 +1,63 @@
+task_id,agent,run,difficulty,category,uncached_input_tokens,cached_input_tokens,visible_output_tokens,reasoning_output_tokens,total_tokens,cost_usd,resolved,timeout,infra_failure,status,error,tokens_from_rerun
+blind-maze-explorer-algorithm,Codex CLI,main,medium,software-engineering,15627,165376,5190,1961,188154,0.1583,True,False,False,resolved,,False
+blind-maze-explorer-algorithm,SPELL,main,medium,software-engineering,13198,42624,1057,5600,62479,0.1435,True,False,False,resolved,,False
+blind-maze-explorer-algorithm.hard,Codex CLI,main,medium,software-engineering,20929,149120,6596,3309,179954,0.1885,True,False,False,resolved,,False
+blind-maze-explorer-algorithm.hard,SPELL,main,medium,software-engineering,17366,37120,804,2320,57610,0.0996,True,False,False,resolved,,False
+crack-7z-hash,Codex CLI,main,medium,security,24983,310528,3102,934,339547,0.35,True,False,False,resolved,,False
+crack-7z-hash,SPELL,main,medium,security,37020,81408,2661,12461,133550,0.3397,True,False,False,resolved,,False
+crack-7z-hash.hard,Codex CLI,main,medium,security,76013,1527424,12120,5758,1621315,1.4165,True,False,False,resolved,,False
+crack-7z-hash.hard,SPELL,main,medium,security,125839,495232,32825,60906,714802,1.8444,True,False,False,resolved,,False
+cron-broken-network,Codex CLI,main,medium,system-administration,,,,,0,0.0,False,False,True,error,parse_error,False
+cron-broken-network,SPELL,main,medium,system-administration,,,,,0,0.0,False,False,True,error,parse_error,False
+csv-to-parquet,Codex CLI,main,easy,data-science,61698,250368,3090,545,315701,0.5032,True,False,False,resolved,,False
+csv-to-parquet,SPELL,main,easy,data-science,9350,57216,1829,7080,75475,0.1713,True,False,False,resolved,,False
+eval-mteb.hard,Codex CLI,main,medium,data-science,59143,1089792,8829,3165,1160929,1.0393,True,False,False,resolved,,False
+eval-mteb.hard,SPELL,main,medium,data-science,30557,46848,3659,16555,97619,0.3913,True,False,False,resolved,,False
+extract-safely,Codex CLI,main,easy,security,3448,28544,660,179,32831,0.0257,True,False,False,resolved,,False
+extract-safely,SPELL,main,easy,security,5387,21120,284,2584,29375,0.0618,True,False,False,resolved,,False
+fibonacci-server,Codex CLI,main,medium,software-engineering,13484,38784,1771,440,54479,0.07,False,False,False,unresolved,,False
+fibonacci-server,SPELL,main,medium,software-engineering,7160,28416,1154,2874,39604,0.0854,False,False,False,unresolved,,False
+git-multibranch,Codex CLI,main,hard,system-administration,29309,472320,11961,4311,517901,0.6518,False,False,False,unresolved,,False
+git-multibranch,SPELL,main,hard,system-administration,20656,59264,4213,11445,95578,0.3013,False,False,False,unresolved,,False
+gpt2-codegolf,Codex CLI,main,hard,software-engineering,112250,3709824,52073,26862,3901009,3.5878,False,False,False,unresolved,,False
+gpt2-codegolf,SPELL,main,hard,software-engineering,,,,,0,0.0,False,True,False,timeout,timeout,False
+gpt2-codegolf,SPELL,rerun,hard,software-engineering,13748,25984,1311,14200,55243,0.2735,False,False,False,unresolved,,True
+hello-world,Codex CLI,main,easy,file-operations,2334,12800,130,46,15310,0.011,True,False,False,resolved,,False
+hello-world,SPELL,main,easy,file-operations,3184,7680,117,1032,12013,0.0271,True,False,False,resolved,,False
+hf-model-inference,Codex CLI,main,medium,data-science,30412,904832,7432,1932,944608,0.7717,False,False,False,unresolved,,False
+hf-model-inference,SPELL,main,medium,data-science,7748,14592,1169,2592,26101,0.0794,False,False,False,unresolved,,False
+intrusion-detection,Codex CLI,main,hard,system-administration,17732,175104,8455,3080,204371,0.2149,False,False,False,unresolved,,False
+intrusion-detection,SPELL,main,hard,system-administration,13465,29056,2390,12120,57031,0.2586,False,False,False,unresolved,,False
+nginx-request-logging,Codex CLI,main,medium,system-administration,30233,185600,4367,2275,222475,0.1875,False,False,False,unresolved,,False
+nginx-request-logging,SPELL,main,medium,system-administration,8884,3840,746,785,14255,0.0461,False,False,False,unresolved,,False
+oom,Codex CLI,main,hard,data-science,7328,89984,2293,738,100343,0.0752,False,False,False,unresolved,,False
+oom,SPELL,main,hard,data-science,10603,28160,1234,3745,43742,0.1082,False,False,False,unresolved,,False
+openssl-selfsigned-cert,Codex CLI,main,medium,security,6202,49280,2597,1066,59145,0.0668,True,False,False,resolved,,False
+openssl-selfsigned-cert,SPELL,main,medium,security,6417,14592,1006,5139,27154,0.1119,True,False,False,resolved,,False
+organization-json-generator,Codex CLI,main,hard,file-operations,12268,77696,3786,1196,94946,0.1069,True,False,False,resolved,,False
+organization-json-generator,SPELL,main,hard,file-operations,16447,39936,2340,7154,65877,0.1935,False,False,False,unresolved,,False
+password-recovery,Codex CLI,main,hard,security,14916,135552,6050,3445,159963,0.1619,True,False,False,resolved,,False
+password-recovery,SPELL,main,hard,security,16942,58752,3296,17882,96872,0.3747,True,False,False,resolved,,False
+path-tracing,Codex CLI,main,hard,software-engineering,19609,237312,8226,2431,267578,0.2317,False,False,False,unresolved,,False
+path-tracing,SPELL,main,hard,software-engineering,22853,29696,9095,13737,75381,0.407,False,False,False,unresolved,,False
+processing-pipeline,Codex CLI,main,easy,system-administration,12123,164480,5551,1707,183861,0.1547,False,False,False,unresolved,,False
+processing-pipeline,SPELL,main,easy,system-administration,12421,24832,1312,2822,41387,0.0993,False,False,False,unresolved,,False
+qemu-alpine-ssh,Codex CLI,main,medium,system-administration,,,,,0,0.0,False,False,True,error,unknown_agent_error,False
+qemu-alpine-ssh,SPELL,main,medium,system-administration,,,,,0,0.0,False,False,True,error,unknown_agent_error,False
+raman-fitting,Codex CLI,main,medium,scientific-computing,61760,1508992,31164,17734,1619650,1.7645,False,False,False,unresolved,,False
+raman-fitting,SPELL,main,medium,scientific-computing,12455,45568,3124,10343,71490,0.2445,False,False,False,unresolved,,False
+reshard-c4-data,Codex CLI,main,medium,data-science,40535,313216,8954,4248,366953,0.5607,True,False,False,resolved,,False
+reshard-c4-data,SPELL,main,medium,data-science,12854,35456,2078,7487,57875,0.1845,True,False,False,resolved,,False
+sanitize-git-repo,Codex CLI,main,medium,security,86674,676224,13031,2112,778041,1.0647,False,False,False,unresolved,,False
+sanitize-git-repo,SPELL,main,medium,security,16736,39296,1842,6342,64216,0.1744,False,False,False,unresolved,,False
+sanitize-git-repo.hard,Codex CLI,main,medium,security,103757,2091392,18332,5109,2218590,1.977,False,False,False,unresolved,,False
+sanitize-git-repo.hard,SPELL,main,medium,security,33126,57984,3574,12649,107333,0.3407,False,False,False,unresolved,,False
+security-vulhub-minio,Codex CLI,main,easy,security,2120,5376,298,181,7975,0.0111,False,False,False,unresolved,,False
+security-vulhub-minio,SPELL,main,easy,security,49927,95232,6768,17159,169086,0.5075,False,False,False,unresolved,,False
+sqlite-db-truncate,Codex CLI,main,medium,debugging,8485,82688,3557,656,95386,0.0952,True,False,False,resolved,,False
+sqlite-db-truncate,SPELL,main,medium,debugging,8783,28544,2010,7352,46689,0.1695,True,False,False,resolved,,False
+super-benchmark-upet,Codex CLI,main,hard,model-training,109157,2307072,12492,4987,2433708,1.9804,False,False,False,unresolved,,False
+super-benchmark-upet,SPELL,main,hard,model-training,,,,,0,0.0,False,True,False,timeout,timeout,False
+super-benchmark-upet,SPELL,rerun,hard,model-training,139977,184448,5510,17915,347850,0.7474,False,False,False,unresolved,,True
+write-compressor,Codex CLI,main,hard,software-engineering,26108,377728,17448,8377,429661,0.712,True,False,False,resolved,,False
+write-compressor,SPELL,main,hard,software-engineering,20809,33536,1633,16162,72140,0.3273,False,False,False,unresolved,,False

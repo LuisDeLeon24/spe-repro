@@ -1,0 +1,21 @@
+{
+    "id": "5832473f-3689-47c7-a1bf-a7807eccdad8",
+    "trial_name": "hello-world.1-of-1.smoke-spell",
+    "task_id": "hello-world",
+    "instruction": "Create a file called hello.txt in the current directory. Write \"Hello, world!\" to it. Make sure it ends in a newline. Don't make any other files or folders.",
+    "is_resolved": true,
+    "failure_mode": "unknown_agent_error",
+    "parser_results": {
+        "test_hello_file_exists": "passed",
+        "test_hello_file_content": "passed"
+    },
+    "recording_path": "smoke-spell/hello-world/hello-world.1-of-1.smoke-spell/sessions/agent.cast",
+    "total_input_tokens": 10867,
+    "total_output_tokens": 2193,
+    "trial_started_at": "2026-12-14T15:40:45.937465+00:00",
+    "trial_ended_at": "2026-12-14T15:43:25.593778+00:00",
+    "agent_started_at": "2026-12-14T15:40:50.436893+00:00",
+    "agent_ended_at": "2026-12-14T15:43:06.945205+00:00",
+    "test_started_at": "2026-12-14T15:43:10.427440+00:00",
+    "test_ended_at": "2026-12-14T15:43:14.320073+00:00"
+}

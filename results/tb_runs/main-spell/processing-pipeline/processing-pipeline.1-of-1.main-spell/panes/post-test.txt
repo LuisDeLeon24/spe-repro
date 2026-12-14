@@ -1,0 +1,96 @@
+root@3c1f352b195a:/app# bash /tests/run-tests.sh; tmux wait -S done
+Hit:1 http://security.ubuntu.com/ubuntu noble-security InRelease
+Hit:2 http://archive.ubuntu.com/ubuntu noble InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+Reading package lists... Done
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+curl is already the newest version (8.5.0-2ubuntu10.16).
+0 upgraded, 0 newly installed, 0 to remove and 54 not upgraded.
+downloading uv 0.13.15 x86_64-unknown-linux-gnu
+installing to /root/.local/bin
+  uv
+  uvx
+everything's installed!
+
+To add $HOME/.local/bin to your PATH, either restart your shell or run:
+
+    source $HOME/.local/bin/env (sh, bash, zsh)
+    source $HOME/.local/bin/env.fish (fish)
+Initialized project `app`
+Using CPython 3.12.3 interpreter at: /usr/bin/python3.12
+Creating virtual environment at: .venv
+Resolved 7 packages in 121ms
+      Built app @ file:///app
+Prepared 6 packages in 60ms
+Installed 6 packages in 13ms
+ + app==0.1.0 (from file:///app)
+ + iniconfig==2.3.1
+ + packaging==26.4
+ + pluggy==1.7.0
+ + pygments==2.21.0
+ + pytest==9.2.0
+===================================================================== test session starts ======================================================================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tests
+collected 9 items
+
+../tests/test_outputs.py ..F....FF                                                                                                                       [100%]
+
+=========================================================================== FAILURES ===========================================================================
+__________________________________________________________________ test_collect_data_readable __________________________________________________________________
+
+    def test_collect_data_readable():
+        """Test that collect_data.sh has proper read permissions."""
+        file_stat = os.stat("collect_data.sh")
+>       assert bool(file_stat.st_mode & stat.S_IRUSR), "collect_data.sh should be readable"
+E       AssertionError: collect_data.sh should be readable
+E       assert False
+E        +  where False = bool((32969 & 256))
+E        +    where 32969 = os.stat_result(st_mode=32969, st_ino=1510477, st_dev=43, st_nlink=1, st_uid=0, st_gid=0, st_size=244, st_atime=1797265644, st_mtime=
+1797265644, st_ctime=1797265644).st_mode
+E        +    and   256 = stat.S_IRUSR
+
+/tests/test_outputs.py:36: AssertionError
+________________________________________________________________ test_all_output_files_created _________________________________________________________________
+
+    def test_all_output_files_created():
+        """Test that all expected output files were created."""
+        expected_files = [
+            "/data/output/raw_data.txt",
+            "/data/output/processed_data.txt",
+            "/data/output/final_report.txt",
+        ]
+        for file_path in expected_files:
+>           assert os.path.exists(file_path), f"{file_path} should be created"
+E           AssertionError: /data/output/raw_data.txt should be created
+E           assert False
+E            +  where False = <function exists at 0x7fae3f9af560>('/data/output/raw_data.txt')
+E            +    where <function exists at 0x7fae3f9af560> = <module 'posixpath' (frozen)>.exists
+E            +      where <module 'posixpath' (frozen)> = os.path
+
+/tests/test_outputs.py:74: AssertionError
+___________________________________________________________________ test_data_was_processed ____________________________________________________________________
+
+    def test_data_was_processed():
+        """Test that data was correctly processed (uppercase conversion)."""
+>       with open("/data/output/processed_data.txt", "r") as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/data/output/processed_data.txt'
+
+/tests/test_outputs.py:79: FileNotFoundError
+============================================================================ PASSES ============================================================================
+=================================================================== short test summary info ====================================================================
+PASSED ../tests/test_outputs.py::test_all_scripts_exist
+PASSED ../tests/test_outputs.py::test_all_scripts_executable
+PASSED ../tests/test_outputs.py::test_no_dos_line_endings
+PASSED ../tests/test_outputs.py::test_correct_shebang
+PASSED ../tests/test_outputs.py::test_output_directory_permissions
+PASSED ../tests/test_outputs.py::test_pipeline_execution
+FAILED ../tests/test_outputs.py::test_collect_data_readable - AssertionError: collect_data.sh should be readable
+FAILED ../tests/test_outputs.py::test_all_output_files_created - AssertionError: /data/output/raw_data.txt should be created
+FAILED ../tests/test_outputs.py::test_data_was_processed - FileNotFoundError: [Errno 2] No such file or directory: '/data/output/processed_data.txt'
+================================================================= 3 failed, 6 passed in 0.09s ==================================================================
+root@3c1f352b195a:/app#

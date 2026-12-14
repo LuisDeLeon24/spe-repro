@@ -1,0 +1,329 @@
+(quine completion (eval (do (quine prompt "You need to create a file called \"solution.txt\" with the word found \"secrete_file.txt\" in the \"secrets.7z\" archive.\nThe final \"solution.txt\" should be located at \"/app/solution.txt\".") (quote (!extend)) (think "Need io docs before using effects. Then inspect /app, locate secrets.7z, extract secrete_file.txt, read its word, and write /app/solution.txt.") (quote (!describe io)) "IO — File operations, read-only exploration, shell commands, process execution and file watching.\n\n  (io/read-lines path)                      — read file as vector of line strings with first-line metadata\n  (io/read-lines path start end)             — line range [start, end) Python-style half-open\n  (io/read-file path)                        — read file as numbered-lines string\n  (io/read-file path start end)\n  (io/grep pattern path)           — recursive grep with line numbers (ERE by default; supports |, +, ?, {n,m}, and (...) groups)\n  (io/grep pattern path {:ignore-case true :include \"*.clj\" :context 20 :max-count 50})\n  ;; :context N returns N lines around each match — one call gets both the hit and the surrounding code\n  (io/glob pattern)\n  (io/glob pattern path {:type \"f\" :max-depth 5})\n  (io/git \"status\")                         — run an allowlisted read-only git subcommand\n  (io/str-replace path old new)              — replace string in file (must appear exactly once)\n  (io/str-replace path old new {:all true})\n  (io/replace-lines path start end content)  — deletes lines in half-open range [start, end)\n  (io/replace-lines path start start content) — inserts content before line start\n  (io/replace-lines path [[s e c] ...])      — multi-edit (line numbers refer to original file)\n  (io/sh command)                            — execute shell command, returns {:exit :out :err}\n  (io/sh command {:timeout 10})\n  (io/sh-test command)                       — build a zero-arg shell-backed fix-loop test thunk\n  (io/exec [cmd arg1 ...])                   — execute command directly (no shell)\n  (io/watch-send path handle)                — watch directory, send events as message to handle\n\nFunctions identical to Clojure: slurp, spit, write-file, exists?, directory?, stat, delete, copy, move, mkdir, mkdirs, cwd, env, temp-file.\n`ls` returns structured entries with `:name` and `:size`; directory names end with `/`.\n\nUse (!describe io :fn-name) for detailed docs on any function.\nAll io/ calls are effect functions — quote them in the trailing expression.\nRecommended functions: read-lines, grep, glob, replace-lines.\n\nCommon mistakes:\n\n1. calling io/* outside the quoted trailing expression\n2. forgetting !call-now when you need the result: '(io/read-file \"x\") evaluates but the result is lost\n3. using io/sh for everything — use io/str-replace to patch files, io/read-file to read them, io/grep to search them\n4. grep-then-read in two turns when one grep with :context N would suffice — prefer `(io/grep pat path {:context 20})` for \"find + see context\"\n\nIn examples, ▌ marks cursor position in a completion.\n\nRecommended usage pattern: Patch a file with io/str-replace.\n\nUse io/str-replace when you know the exact text to change. It avoids shell escaping issues entirely.\n  ...▌'(!call-now _ (io/str-replace \"/testbed/module.py\"\n        \"        for t in diophantine(eq, param)}\"\n        \"        for t in diophantine(eq, param, permute=permute)}\"))\n\nRecommended usage pattern: Write a script to a temp file and run it in one turn.\n\nWhen you need to run a multi-line Python script, write it to a file first to avoid shell heredoc escaping errors.\n  ...(def verify-script \"import sys\\nfrom pathlib import Path\\n...\")\n  ▌'(!call-now _ (io/write-file \"/tmp/verify.py\" verify-script) result (io/sh \"python /tmp/verify.py\"))\n\nDo NOT embed multi-line Python in io/sh heredocs — nested quoting between Spell strings, shell heredocs, and Python strings is fragile and causes SyntaxError.\n\nRecommended usage pattern: Read and replace by line number.\n\n1. Read the file to see current contents.\n  ...▌'(!call-now code (io/read-lines \"main.py\"))\n\n2. Next turn: code is bound. Identify the line range, replace it.\n  ...(def code [\"def greet():\" \"    print('hello')\" ...])\n  ▌(think \"Line 2 needs updating.\")\n  '(io/replace-lines \"main.py\" 2 3 \"    print('goodbye')\")\n\nRecommended usage pattern: Explore multiple files and persist relevant snippets.\n\n1. Peek full file with one-turn lifetime.\n  ...▌'(!peek-now file-lines (io/read-lines \"main.py\"))\n\n2. Next turn: file-lines is available. Persist relevant snippets and peek another file.\n  ...(def file-lines [\"... many lines ...\"])\n  (rethink 2 \"!peek-now call and binding(s) disappear unless you persist what you need.\")\n  ▌(persist fn-defn (subvec file-lines 99 111))\n  '(!peek-now test-lines (io/read-lines \"test_main.py\"))\n\n3. Next turn: fn-defn stays in context while the prior !peek-now call and file-lines disappear. test-lines is now available.\n  ...\n  (persist fn-defn [\"def target_fn(...):\" \"    ...\"])\n  '(!peek-now test-lines (io/read-lines \"test_main.py\"))\n  (def test-lines [\"... many lines ...\"])\n  (rethink 2 \"!peek-now call and binding(s) disappear unless you persist what you need.\")\n  ▌...\n\nRecommended usage pattern: Grep through large files.\n\n1. Read the file.\n  ...▌'(!call-now code (io/read-file \"big-module.py\"))\n\n2. Next turn: file was too large and got truncated. Rethink to discard it, then grep for what you need.\n  ...(def code \"1: import os\\n2: import sys\\n...\\n... [truncated, 58302 chars total]\")\n  ▌(rethink \"File too large to scan inline. Grep for the target instead.\")\n  '(!call-now matches (io/grep \"def handle_request\" \"big-module.py\"))\n" (think "Use a shell script to locate the archive, extract it with any available 7z-capable tool, write /app/solution.txt, and read it back for verification.") (def extract-script "set -e\narchive=$(find /app -type f -name 'secrets.7z' | head -n 1)\n[ -n \"$archive\" ]\nwork=/tmp/spell_secrets_extract\nrm -rf \"$work\"\nmkdir -p \"$work\"\nif command -v 7z >/dev/null 2>&1; then\n  7z x -y -o\"$work\" \"$archive\" >/tmp/7z_extract.log 2>/tmp/7z_extract.err\nelif command -v 7za >/dev/null 2>&1; then\n  7za x -y -o\"$work\" \"$archive\" >/tmp/7z_extract.log 2>/tmp/7z_extract.err\nelif command -v 7zr >/dev/null 2>&1; then\n  7zr x -y -o\"$work\" \"$archive\" >/tmp/7z_extract.log 2>/tmp/7z_extract.err\nelif command -v python3 >/dev/null 2>&1; then\n  ARCHIVE=\"$archive\" WORK=\"$work\" python3 - <<'PY'\nimport os\nimport py7zr\narchive = os.environ[\"ARCHIVE\"]\nwork = os.environ[\"WORK\"]\nwith py7zr.SevenZipFile(archive, mode=\"r\") as z:\n    z.extractall(path=work)\nPY\nelif command -v python >/dev/null 2>&1; then\n  ARCHIVE=\"$archive\" WORK=\"$work\" python - <<'PY'\nimport os\nimport py7zr\narchive = os.environ[\"ARCHIVE\"]\nwork = os.environ[\"WORK\"]\nwith py7zr.SevenZipFile(archive, mode=\"r\") as z:\n    z.extractall(path=work)\nPY\nelse\n  echo 'No 7z extractor available' >&2\n  exit 1\nfi\ntarget=$(find \"$work\" -type f -name 'secrete_file.txt' | head -n 1)\n[ -n \"$target\" ]\nword=$(tr -d '\\r\\n' < \"$target\")\nprintf '%s' \"$word\" > /app/solution.txt\nprintf 'archive=%s\\ntarget=%s\\nword=%s\\n' \"$archive\" \"$target\" \"$word\"") (quote (!call-now app-files (io/ls "/app") run (io/sh extract-script {:timeout 20}) solution (io/read-file "/app/solution.txt"))) (def app-files [{:name "john/", :size 4096} {:name "secrets.7z", :size 215}]) (def run {:exit 1, :out "", :err "Traceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nModuleNotFoundError: No module named 'py7zr'"}) (def solution {:error "File not found: /app/solution.txt"}) (think "The first extraction attempt failed because no 7z binary was available and python lacked py7zr. Next step: inspect what extraction helpers exist and whether the archive contents can be recovered another way.") (def inspect-script "set -e\nprintf 'commands\\n'\nfor c in 7z 7za 7zr bsdtar tar unar python3 python strings xxd file pip pip3; do\n  if command -v \"$c\" >/dev/null 2>&1; then\n    printf '%s=%s\\n' \"$c\" \"$(command -v \"$c\")\"\n  fi\ndone\nprintf 'archive-info\\n'\nfile /app/secrets.7z || true\nprintf 'strings\\n'\nstrings /app/secrets.7z || true\nprintf 'hex\\n'\nxxd /app/secrets.7z | head -n 40 || true") (quote (!call-now inspect (io/sh inspect-script {:timeout 20}))) (def inspect {:exit 0, :out "commands\ntar=/usr/bin/tar\npython3=/usr/bin/python3\nstrings=/usr/bin/strings\narchive-info\nstrings\n\"L-:\nhex", :err "bash: line 9: file: command not found\nbash: line 13: xxd: command not found"}) (think "Need a more capable inspection using python3 since file/xxd are unavailable. Check archive signature/hex, whether tar can list it, and whether python stdlib can identify or open it. If tar supports 7z, extract immediately; otherwise use the hex/signature to decide next manual recovery step.") (def probe-script "set -e\npython3 - <<'PY'\nfrom pathlib import Path\nimport binascii, tarfile, zipfile, lzma, gzip, bz2, os, subprocess, tempfile\np = Path('/app/secrets.7z')\ndata = p.read_bytes()\nprint('size', len(data))\nprint('hex', data.hex())\nprint('repr', repr(data))\nprint('prefix-bytes', list(data[:32]))\nprint('is_zipfile', zipfile.is_zipfile(p))\nprint('tarfile_is_tarfile', tarfile.is_tarfile(p))\nfor name, fn in [('lzma', lzma.decompress), ('gzip', gzip.decompress), ('bz2', bz2.decompress)]:\n    try:\n        out = fn(data)\n        print(name, 'ok', len(out), repr(out[:200]))\n    except Exception as e:\n        print(name, 'err', type(e).__name__, str(e))\ntry:\n    r = subprocess.run(['tar', '-tf', str(p)], capture_output=True, text=True)\n    print('tar_list_exit', r.returncode)\n    print('tar_list_out', repr(r.stdout))\n    print('tar_list_err', repr(r.stderr))\nexcept Exception as e:\n    print('tar_list_exc', type(e).__name__, str(e))\ntmp = Path('/tmp/tar7z_try')\ntmp.mkdir(exist_ok=True)\ntry:\n    r = subprocess.run(['tar', '-xf', str(p), '-C', str(tmp)], capture_output=True, text=True)\n    print('tar_extract_exit', r.returncode)\n    print('tar_extract_out', repr(r.stdout))\n    print('tar_extract_err', repr(r.stderr))\n    found = []\n    for root, dirs, files in os.walk(tmp):\n        for f in files:\n            q = Path(root)/f\n            found.append((str(q), q.read_bytes()))\n    print('extracted', found)\nexcept Exception as e:\n    print('tar_extract_exc', type(e).__name__, str(e))\nPY") (quote (!call-now probe (io/sh probe-script {:timeout 20}))) (def probe {:exit 0, :out "size 215\nhex 377abcaf271c00040d2b289895000000000000002200000000000000eb890c95703e06dc09b6c714749d8efc9fa554340000813307ae0fcef2b20c07b0c3daf75f458a98484af8919005198cafc116ee745bea5ed503a82bb16f74820626d382f9b11d54074728d8ec9bcfb000698c26e75b1e10d7258f5fbf0a92fb1d9338ecdc449e7b9bf620d54e598891179c322577add1882448a40afede7e8478b2323fc404572cb28c02bb43278113bb12a937bb0d0000001706100109808500070b01000123030101055d001000000c80a60a01224c2d3a0000\nrepr b'7z\\xbc\\xaf\\'\\x1c\\x00\\x04\\r+(\\x98\\x95\\x00\\x00\\x00\\x00\\x00\\x00\\x00\"\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\xeb\\x89\\x0c\\x95p>\\x06\\xdc\\t\\xb6\\xc7\\x14t\\x9d\\x8e\\xfc\\x9f\\xa5T4\\x00\\x00\\x813\\x07\\xae\\x0f\\xce\\xf2\\xb2\\x0c\\x07\\xb0\\xc3\\xda\\xf7_E\\x8a\\x98HJ\\xf8\\x91\\x90\\x05\\x19\\x8c\\xaf\\xc1\\x16\\xeet[\\xea^\\xd5\\x03\\xa8+\\xb1ot\\x82\\x06&\\xd3\\x82\\xf9\\xb1\\x1dT\\x07G(\\xd8\\xec\\x9b\\xcf\\xb0\\x00i\\x8c&\\xe7[\\x1e\\x10\\xd7%\\x8f_\\xbf\\n\\x92\\xfb\\x1d\\x938\\xec\\xdcD\\x9e{\\x9b\\xf6 \\xd5NY\\x88\\x91\\x17\\x9c2%w\\xad\\xd1\\x88$H\\xa4\\n\\xfe\\xde~\\x84x\\xb22?\\xc4\\x04W,\\xb2\\x8c\\x02\\xbbC\\'\\x81\\x13\\xbb\\x12\\xa97\\xbb\\r\\x00\\x00\\x00\\x17\\x06\\x10\\x01\\t\\x80\\x85\\x00\\x07\\x0b\\x01\\x00\\x01#\\x03\\x01\\x01\\x05]\\x00\\x10\\x00\\x00\\x0c\\x80\\xa6\\n\\x01\"L-:\\x00\\x00'\nprefix-bytes [55, 122, 188, 175, 39, 28, 0, 4, 13, 43, 40, 152, 149, 0, 0, 0, 0, 0, 0, 0, 34, 0, 0, 0, 0, 0, 0, 0, 235, 137, 12, 149]\nis_zipfile False\ntarfile_is_tarfile False\nlzma err LZMAError Input format not supported by decoder\ngzip err BadGzipFile Not a gzipped file (b'7z')\nbz2 err OSError Invalid data stream\ntar_list_exit 2\ntar_list_out ''\ntar_list_err 'tar: This does not look like a tar archive\\ntar: Exiting with failure status due to previous errors\\n'\ntar_extract_exit 2\ntar_extract_out ''\ntar_extract_err 'tar: This does not look like a tar archive\\ntar: Exiting with failure status due to previous errors\\n'\nextracted []", :err ""}) (think "The archive structure is recoverable from the raw bytes: the NextHeader is an encoded header compressed with raw LZMA. Decode that header, parse the minimal 7z metadata, decompress the sole file stream, and write /app/solution.txt.")
+(def solve-py "from pathlib import Path
+import lzma
+import struct
+
+archive = Path('/app/secrets.7z')
+data = archive.read_bytes()
+
+def read_uint64(buf, i):
+    first = buf[i]
+    i += 1
+    mask = 128
+    value = 0
+    for j in range(8):
+        if first & mask == 0:
+            return value | ((first & (mask - 1)) << (8 * j)), i
+        value |= buf[i] << (8 * j)
+        i += 1
+        mask >>= 1
+    return value, i
+
+def read_bitset(buf, count):
+    out = []
+    for n in range(count):
+        out.append(bool((buf[n // 8] >> (7 - (n % 8))) & 1))
+    return out
+
+def parse_folder(buf, i):
+    num_coders, i = read_uint64(buf, i)
+    coders = []
+    total_in = 0
+    total_out = 0
+    for _ in range(num_coders):
+        flags = buf[i]
+        i += 1
+        method_size = flags & 15
+        is_complex = bool(flags & 16)
+        has_attrs = bool(flags & 32)
+        method = bytes(buf[i:i + method_size])
+        i += method_size
+        if is_complex:
+            num_in, i = read_uint64(buf, i)
+            num_out, i = read_uint64(buf, i)
+        else:
+            num_in = 1
+            num_out = 1
+        props = b''
+        if has_attrs:
+            props_size, i = read_uint64(buf, i)
+            props = bytes(buf[i:i + props_size])
+            i += props_size
+        coders.append({'method': method, 'num_in': num_in, 'num_out': num_out, 'props': props})
+        total_in += num_in
+        total_out += num_out
+    bind_pairs = []
+    for _ in range(total_out - 1):
+        in_index, i = read_uint64(buf, i)
+        out_index, i = read_uint64(buf, i)
+        bind_pairs.append((in_index, out_index))
+    packed_streams = []
+    num_packed = total_in - (total_out - 1)
+    if num_packed == 1:
+        bound_inputs = {bp[0] for bp in bind_pairs}
+        for idx in range(total_in):
+            if idx not in bound_inputs:
+                packed_streams = [idx]
+                break
+    else:
+        for _ in range(num_packed):
+            idx, i = read_uint64(buf, i)
+            packed_streams.append(idx)
+    return {'coders': coders, 'bind_pairs': bind_pairs, 'packed_streams': packed_streams}, i
+
+def skip_crcs(buf, i, count):
+    all_defined = buf[i]
+    i += 1
+    if all_defined != 0:
+        i += 4 * count
+        return i
+    defined_bytes = (count + 7) // 8
+    bits = read_bitset(buf[i:i + defined_bytes], count)
+    i += defined_bytes
+    for bit in bits:
+        if bit:
+            i += 4
+    return i
+
+def parse_pack_info(buf, i):
+    pack_pos, i = read_uint64(buf, i)
+    num_pack_streams, i = read_uint64(buf, i)
+    pack_sizes = []
+    while True:
+        pid = buf[i]
+        i += 1
+        if pid == 0:
+            break
+        if pid == 9:
+            for _ in range(num_pack_streams):
+                size, i = read_uint64(buf, i)
+                pack_sizes.append(size)
+        elif pid == 10:
+            i = skip_crcs(buf, i, num_pack_streams)
+        else:
+            raise ValueError(f'Unsupported PackInfo property {pid}')
+    return {'pack_pos': pack_pos, 'pack_sizes': pack_sizes}, i
+
+def parse_unpack_info(buf, i):
+    if buf[i] != 11:
+        raise ValueError(f'Expected Folder property, got {buf[i]}')
+    i += 1
+    num_folders, i = read_uint64(buf, i)
+    external = buf[i]
+    i += 1
+    if external != 0:
+        raise ValueError('External folders unsupported')
+    folders = []
+    for _ in range(num_folders):
+        folder, i = parse_folder(buf, i)
+        folders.append(folder)
+    unpack_sizes = []
+    while True:
+        pid = buf[i]
+        i += 1
+        if pid == 0:
+            break
+        if pid == 12:
+            for folder in folders:
+                total_out = sum(coder['num_out'] for coder in folder['coders'])
+                sizes = []
+                for _ in range(total_out):
+                    size, i = read_uint64(buf, i)
+                    sizes.append(size)
+                unpack_sizes.append(sizes)
+        elif pid == 10:
+            i = skip_crcs(buf, i, num_folders)
+        else:
+            raise ValueError(f'Unsupported UnPackInfo property {pid}')
+    return {'folders': folders, 'unpack_sizes': unpack_sizes}, i
+
+def parse_substreams_info(buf, i, num_folders):
+    num_unpack_streams = [1] * num_folders
+    while True:
+        pid = buf[i]
+        i += 1
+        if pid == 0:
+            break
+        if pid == 13:
+            num_unpack_streams = []
+            for _ in range(num_folders):
+                n, i = read_uint64(buf, i)
+                num_unpack_streams.append(n)
+        elif pid == 9:
+            total = sum(max(0, n - 1) for n in num_unpack_streams)
+            for _ in range(total):
+                _, i = read_uint64(buf, i)
+        elif pid == 10:
+            total = sum(num_unpack_streams)
+            i = skip_crcs(buf, i, total)
+        else:
+            raise ValueError(f'Unsupported SubStreamsInfo property {pid}')
+    return {'num_unpack_streams': num_unpack_streams}, i
+
+def parse_streams_info(buf, i):
+    result = {}
+    while True:
+        pid = buf[i]
+        i += 1
+        if pid == 0:
+            break
+        if pid == 6:
+            parsed, i = parse_pack_info(buf, i)
+            result.update(parsed)
+        elif pid == 7:
+            parsed, i = parse_unpack_info(buf, i)
+            result.update(parsed)
+        elif pid == 8:
+            parsed, i = parse_substreams_info(buf, i, len(result.get('folders', [])))
+            result.update(parsed)
+        else:
+            raise ValueError(f'Unsupported StreamsInfo property {pid}')
+    if 'folders' in result and 'num_unpack_streams' not in result:
+        result['num_unpack_streams'] = [1] * len(result['folders'])
+    return result, i
+
+def parse_files_info(buf, i):
+    num_files, i = read_uint64(buf, i)
+    names = [''] * num_files
+    empty_streams = [False] * num_files
+    while True:
+        pid = buf[i]
+        i += 1
+        if pid == 0:
+            break
+        size, i = read_uint64(buf, i)
+        payload = buf[i:i + size]
+        i += size
+        if pid == 17:
+            external = payload[0]
+            if external != 0:
+                raise ValueError('External names unsupported')
+            text = bytes(payload[1:]).decode('utf-16le')
+            parts = text.split(chr(0))
+            names = parts[:num_files]
+        elif pid == 14:
+            empty_streams = read_bitset(payload, num_files)
+    files = []
+    for idx in range(num_files):
+        files.append({'name': names[idx], 'empty_stream': empty_streams[idx]})
+    return {'files': files}, i
+
+def skip_archive_properties(buf, i):
+    while True:
+        pid = buf[i]
+        i += 1
+        if pid == 0:
+            break
+        size, i = read_uint64(buf, i)
+        i += size
+    return i
+
+def parse_header(buf):
+    if buf[0] != 1:
+        raise ValueError(f'Expected Header marker 1, got {buf[0]}')
+    i = 1
+    main_streams = None
+    files_info = None
+    while True:
+        pid = buf[i]
+        i += 1
+        if pid == 0:
+            break
+        if pid == 2:
+            i = skip_archive_properties(buf, i)
+        elif pid == 3:
+            _, i = parse_streams_info(buf, i)
+        elif pid == 4:
+            main_streams, i = parse_streams_info(buf, i)
+        elif pid == 5:
+            files_info, i = parse_files_info(buf, i)
+        else:
+            raise ValueError(f'Unsupported Header property {pid}')
+    return main_streams, files_info
+
+def decode_lzma1_props(props):
+    first = props[0]
+    lc = first % 9
+    rest = first // 9
+    lp = rest % 5
+    pb = rest // 5
+    dict_size = int.from_bytes(props[1:5], 'little')
+    return {'id': lzma.FILTER_LZMA1, 'dict_size': dict_size, 'lc': lc, 'lp': lp, 'pb': pb}
+
+def decode_lzma2_props(props):
+    p = props[0]
+    if p > 40:
+        raise ValueError(f'Invalid LZMA2 property byte {p}')
+    if p == 40:
+        dict_size = 4294967295
+    else:
+        dict_size = (2 | (p & 1)) << (p // 2 + 11)
+    return {'id': lzma.FILTER_LZMA2, 'dict_size': dict_size}
+
+def decompress_one_coder(folder, packed, expected_size=None):
+    if len(folder['coders']) != 1:
+        raise ValueError('Only one-coder folders are supported')
+    coder = folder['coders'][0]
+    method = coder['method']
+    props = coder['props']
+    if method == bytes([0]):
+        out = packed
+    elif method == bytes([3, 1, 1]):
+        out = lzma.decompress(packed, format=lzma.FORMAT_RAW, filters=[decode_lzma1_props(props)])
+    elif method == bytes([33]):
+        out = lzma.decompress(packed, format=lzma.FORMAT_RAW, filters=[decode_lzma2_props(props)])
+    else:
+        raise ValueError(f'Unsupported coder method {method.hex()}')
+    if expected_size is not None and len(out) != expected_size:
+        raise ValueError(f'Unexpected output size: got {len(out)} expected {expected_size}')
+    return out
+
+if data[:6] != bytes([55, 122, 188, 175, 39, 28]):
+    raise ValueError('Not a 7z archive')
+next_header_offset, next_header_size, next_header_crc = struct.unpack('<QQI', data[12:32])
+next_header_pos = 32 + next_header_offset
+next_header = data[next_header_pos:next_header_pos + next_header_size]
+
+if next_header[0] == 23:
+    encoded_streams, _ = parse_streams_info(next_header, 1)
+    encoded_folder = encoded_streams['folders'][0]
+    encoded_size = encoded_streams['pack_sizes'][0]
+    encoded_pack_pos = 32 + encoded_streams['pack_pos']
+    encoded_packed = data[encoded_pack_pos:encoded_pack_pos + encoded_size]
+    header_bytes = decompress_one_coder(encoded_folder, encoded_packed, encoded_streams['unpack_sizes'][0][0])
+else:
+    header_bytes = next_header
+
+main_streams, files_info = parse_header(header_bytes)
+if main_streams is None or files_info is None:
+    raise ValueError('Missing main streams or files info')
+
+files = files_info['files']
+target_index = None
+for idx, info in enumerate(files):
+    if info['name'] == 'secrete_file.txt':
+        target_index = idx
+        break
+if target_index is None:
+    raise ValueError(f'Target file not found in archive names: {files!r}')
+
+nonempty = [idx for idx, info in enumerate(files) if not info['empty_stream']]
+if nonempty != [target_index]:
+    raise ValueError(f'Unexpected non-empty file layout: files={files!r} nonempty={nonempty!r}')
+
+folder = main_streams['folders'][0]
+pack_pos = 32 + main_streams['pack_pos']
+pack_size = main_streams['pack_sizes'][0]
+packed = data[pack_pos:pack_pos + pack_size]
+expected_size = main_streams['unpack_sizes'][0][0]
+content = decompress_one_coder(folder, packed, expected_size)
+
+word = content.decode('utf-8').strip()
+Path('/app/solution.txt').write_text(word, encoding='utf-8')
+print(f'files={files!r}')
+print(f'word={word}')
+print('wrote=/app/solution.txt')")
+'(!call-now _
+   (io/write-file "/tmp/solve7z_manual.py" solve-py)
+   solve (io/sh "python3 /tmp/solve7z_manual.py" {:timeout 20})
+   solution (io/read-file "/app/solution.txt"))
