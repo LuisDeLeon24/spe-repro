@@ -1,0 +1,84 @@
+{
+    "lockfile_version": "1.0",
+    "created_at": "2026-12-14T12:55:17.729434-06:00",
+    "invocation": {
+        "command": "tb",
+        "args": [
+            "run",
+            "--agent-import-path",
+            "spell_agent:SpellAgent",
+            "--model",
+            "openai-tc:gpt-5.4",
+            "--dataset",
+            "terminal-bench-core==0.1.1",
+            "--output-path",
+            "/workspace/spe-repro/repo/results/tb_runs",
+            "--run-id",
+            "rerunA-spell",
+            "--n-concurrent",
+            "1",
+            "--cleanup",
+            "--global-agent-timeout-sec",
+            "3600",
+            "-t",
+            "gpt2-codegolf",
+            "-k",
+            "budget=5.0",
+            "-k",
+            "sh_timeout=600",
+            "-k",
+            "agent_timeout=3600",
+            "-k",
+            "trace=true",
+            "-k",
+            "reasoning_effort=medium",
+            "--global-test-timeout-sec",
+            "600"
+        ]
+    },
+    "harness": {
+        "package": "terminal-bench",
+        "version": "0.2.18",
+        "is_editable_installation": false
+    },
+    "agent": {
+        "name": "spell",
+        "import_path": "spell_agent:SpellAgent",
+        "model_name": "openai-tc:gpt-5.4",
+        "extra_kwargs": {
+            "no_rebuild": false,
+            "budget": 5.0,
+            "sh_timeout": 600,
+            "agent_timeout": 3600,
+            "trace": "true",
+            "reasoning_effort": "medium",
+            "model_name": "openai-tc:gpt-5.4"
+        }
+    },
+    "run_config": {
+        "log_level": "info",
+        "livestream": false,
+        "n_concurrent_trials": 1,
+        "n_attempts": 1,
+        "no_rebuild": false,
+        "cleanup": true,
+        "global_timeout_multiplier": 1.0,
+        "global_agent_timeout_sec": 3600.0,
+        "global_test_timeout_sec": 600.0
+    },
+    "dataset": {
+        "name": "terminal-bench-core",
+        "version": "0.1.1",
+        "local_path": null,
+        "task_ids": [
+            "gpt2-codegolf"
+        ],
+        "registry_url": null,
+        "local_registry_path": null
+    },
+    "local_config": {
+        "output_path": "/workspace/spe-repro/repo/results/tb_runs",
+        "run_id": "rerunA-spell",
+        "upload_results": false
+    }
+}

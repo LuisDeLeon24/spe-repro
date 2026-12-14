@@ -47,6 +47,27 @@ Caveats on these numbers:
 - **SPELL token usage was not recorded for its two agent timeouts** (gpt2-codegolf, super-benchmark-upet; 3600 s cap, killed before SPELL wrote usage). Those runs did consume tokens, so the SPELL total (2.35M) is an undercount and 7.86x is an upper bound on the ratio. See AMENDMENTS.md.
 - cron-broken-network (parse_error: the verifier could not install uv because DNS failed inside the test container) and qemu-alpine-ssh (image build failed: Debian bullseye security packages returned 404) failed for **both** agents before/without usable agent output; counted as unresolved for both, as the paper does with errors.
 
+## Re-run of the 2 SPELL timeouts (amendment, separate from the verdict above)
+
+The verdict above is the preregistered one and is unchanged. After the main run, Luis approved re-running the two SPELL tasks whose usage was lost at the 3600 s cap, this time logging every API call. Same config: tb 0.2.18, terminal-bench-core==0.1.1, Spell v0.1.0, GPT-5.4 medium, budget 5.0, agent timeout 3600 s, the two tasks in parallel. Logging: Spell's base URL points at a host-side proxy (scripts/usage_proxy.py, patch in rerun/spell_proxy_base_url.patch) that appends one fsync'd JSON line per call to logs/rerun/usage_<task>.jsonl, so usage survives a kill. Validated before launch on hello-world: proxy totals = Spell's own summary (13,656 tokens, $0.0308), and the log kept the call of a run cut at a 25 s timeout. Spend cap 12 USD (proxy hard cap + watchdog); actual spend 1.02 USD.
+
+| Task | Outcome this time | Total tokens | Cost (USD) | API calls (failed) | Wall |
+|---|---|---|---|---|---|
+| gpt2-codegolf | unresolved (finished by itself, no timeout) | 55,243 | 0.27 | 9 (3) | 20 min |
+| super-benchmark-upet | unresolved (finished by itself, no timeout) | 347,850 | 0.75 | 21 (0) | 12 min |
+
+Neither task resolved this time (separate data point; the resolved column of the main run is unchanged: SPELL 12/30, Codex 14/30).
+
+**Recalculated** (0 tokens of the two tasks replaced by the measured ones; resolved column and sign test from the original run): SPELL 2,757,827 tokens ($8.11) vs Codex 18,514,384 => **6.71x**, sign test p = 0.5, verdict by the rule (ratio >= 3x and sign test): **VERIFIED**. Ratio range across the analyses: 6.71x (re-run tokens) to 7.86x (preregistered, 0 tokens); the worst case before the re-run was 2.13x.
+
+Launch note: the first two launch attempts failed within seconds with no API spend (run ids with uppercase letters are invalid docker compose project names); logs in logs/rerun/failed_launch1 and failed_launch2. The third launch is the one reported.
+
+Caveats:
+- SPELL is not deterministic: the re-run is a new execution, not the original one. Both tasks finished on their own this time (no 3600 s timeout), so these tokens need not equal what the original timed-out runs consumed (those ran the full 3600 s).
+- The 2.13x worst case (timed-out tasks cost SPELL as much as Codex) still bounds the original runs; the recalculated ratio uses the re-run tokens.
+- 1 re-run per task; N=30 subset; the resolved column and sign test are unchanged from the original run.
+- Calls that failed upstream (HTTP 599 from the proxy after 270 s) carry no usage and are not counted: 3 such calls.
+
 ## What we run (and how it differs from the paper)
 
 Official code: [lukejoconnor/spell-benchmarking](https://github.com/lukejoconnor/spell-benchmarking) @ `1c2885d5` and [lukejoconnor/spell](https://github.com/lukejoconnor/spell) @ `v0.1.0` (`a3ce161`, the version named in the paper's App. B). `scripts/run_tb.py` calls the upstream `build_terminalbench_command` and `terminalbench_records_from_run`, so agents, token accounting and pricing are the official ones.

@@ -1,0 +1,12 @@
+--- a/src/spell/benchmark_api.clj
++++ b/src/spell/benchmark_api.clj
+@@ -162,7 +162,8 @@
+       "openai-tc"
+       (provider/openai-provider (assoc base-opts
+                                        :use-responses-api true
+-                                       :force-tool-call true))
++                                       :force-tool-call true
++                                       :base-url "http://<PRIVATE-IP>:8801/v1"))
+ 
+       "fireworks"
+       (provider/fireworks-provider base-opts)

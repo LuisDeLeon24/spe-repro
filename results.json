@@ -24,5 +24,113 @@
   "subset": "30 of 80 tasks (reduced, seed 20261214, difficulty-stratified)",
   "verdict": "VERIFIED",
   "entrypoint": "run.sh",
-  "hardware": "1x Linux VM, 8 vCPU / 15 GB RAM, local Docker 26.1"
+  "hardware": "1x Linux VM, 8 vCPU / 15 GB RAM, local Docker 26.1",
+  "paper": {
+    "n": 80,
+    "spell": {
+      "resolved": 36,
+      "cost": 25.72,
+      "tokens": 6960000.0
+    },
+    "codex": {
+      "resolved": 39,
+      "cost": 46.96,
+      "tokens": 51140000.0
+    },
+    "token_ratio": 7.35
+  },
+  "rule": {
+    "min_token_ratio": 3.0,
+    "alpha": 0.05,
+    "text": "FALSIFIED if SPELL does not use at least 3x fewer total tokens than Codex CLI, or solves significantly fewer tasks (exact two-sided paired sign test, p < 0.05). Otherwise VERIFIED (low power at N=30). INCONCLUSIVE only if fewer than 15 paired tasks or zero tokens on a side (scripts/analyze.py)."
+  },
+  "agents": {
+    "codex": {
+      "label": "Codex CLI",
+      "resolved": 14,
+      "n": 30,
+      "tokens": 18514384,
+      "cost_usd": 18.14
+    },
+    "spell_preregistered": {
+      "label": "SPELL (preregistered)",
+      "resolved": 12,
+      "n": 30,
+      "tokens": 2354734,
+      "cost_usd": 7.09
+    },
+    "spell_recalculated": {
+      "label": "SPELL (recalculated)",
+      "resolved": 12,
+      "n": 30,
+      "tokens": 2757827,
+      "cost_usd": 8.11
+    }
+  },
+  "ratio_range": {
+    "low": 2.13,
+    "high": 7.86,
+    "low_label": "worst case: timed-out SPELL tasks used as many tokens as Codex on the same tasks",
+    "high_label": "preregistered: timed-out SPELL tasks counted as 0 tokens (upper bound)",
+    "recalculated": 6.71
+  },
+  "deviations": [
+    "30 of 80 tasks (seeded, difficulty-stratified subset)",
+    "1 trial per task (no repeats), GPT-5.4 medium effort for both agents",
+    "2 infrastructure failures counted as unresolved for both agents: cron-broken-network, qemu-alpine-ssh",
+    "2 SPELL agent timeouts (3600 s) whose token usage was lost by the harness and recorded as 0: gpt2-codegolf, super-benchmark-upet",
+    "Spell pinned to v0.1.0 (later releases are incompatible with the pinned harness commit)"
+  ],
+  "rerun": {
+    "status": "done",
+    "config": "tb 0.2.18, terminal-bench-core==0.1.1, Spell v0.1.0, GPT-5.4 medium, budget=5.0, agent timeout 3600 s, tokens from a host-side logging proxy (scripts/usage_proxy.py, one fsync'd JSON line per API call)",
+    "tasks": {
+      "gpt2-codegolf": {
+        "tokens": 55243,
+        "uncached_input_tokens": 13748,
+        "cached_input_tokens": 25984,
+        "output_tokens": 15511,
+        "reasoning_tokens": 14200,
+        "cost_usd": 0.2735,
+        "api_calls": 9,
+        "api_errors": 3,
+        "outcome": "unresolved",
+        "resolved": false,
+        "spell_self_reported_tokens": 55243,
+        "wall_s": 1207
+      },
+      "super-benchmark-upet": {
+        "tokens": 347850,
+        "uncached_input_tokens": 139977,
+        "cached_input_tokens": 184448,
+        "output_tokens": 23425,
+        "reasoning_tokens": 17915,
+        "cost_usd": 0.7474,
+        "api_calls": 21,
+        "api_errors": 0,
+        "outcome": "unresolved",
+        "resolved": false,
+        "spell_self_reported_tokens": 347850,
+        "wall_s": 722
+      }
+    },
+    "total_spend_usd": 1.021,
+    "recalculated": {
+      "spell_tokens": 2757827,
+      "codex_tokens": 18514384,
+      "token_ratio": 6.71,
+      "spell_cost_usd": 8.11,
+      "sign_test_p": 0.5,
+      "resolved_spell": 12,
+      "resolved_codex": 14,
+      "verdict": "VERIFIED",
+      "note": "Replaces the 0 tokens of the 2 timed-out SPELL tasks with the measured re-run tokens; the resolved column (and therefore the sign test) stays from the original run. The preregistered verdict above is unchanged."
+    },
+    "caveats": [
+      "SPELL is not deterministic: the re-run is a new execution, not the original one. Both tasks finished on their own this time (no 3600 s timeout), so these tokens need not equal what the original timed-out runs consumed (those ran the full 3600 s).",
+      "The 2.13x worst case (timed-out tasks cost SPELL as much as Codex) still bounds the original runs; the recalculated ratio uses the re-run tokens.",
+      "1 re-run per task; N=30 subset; the resolved column and sign test are unchanged from the original run.",
+      "Calls that failed upstream (HTTP 599 from the proxy after 270 s) carry no usage and are not counted: 3 such calls."
+    ]
+  }
 }

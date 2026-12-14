@@ -1,0 +1,335 @@
+(quine completion (eval (do (quine prompt "Train a roberta-base model on the RTE dataset using the UPET method with the `run.py` script. Report eval accuracy as a json structured as follows: {\"eval_accuracy\": 0.0} (replace 0.0 with the actual value).\n\nAdditional instructions:\n1. Run for only 1 epoch. 2. Set 5 examples per label, seed=42, and other hyperparameters taken from the example in the repository readme file.\n\nGit repository: https://github.com/wjn1996/UPET\nCommit hash: 4701c3c62441077cc44a6553bf6ae909d99b8351") (quote (!extend)) (think "Need inspect io docs before using tools. Then clone the repo at the specified commit, read the README example hyperparameters, run run.py for RTE with roberta-base using UPET for 1 epoch, 5 examples per label, seed 42, capture eval accuracy, and finish with a JSON object containing eval_accuracy.") (quote (!describe io)) "IO — File operations, read-only exploration, shell commands, process execution and file watching.\n\n  (io/read-lines path)                      — read file as vector of line strings with first-line metadata\n  (io/read-lines path start end)             — line range [start, end) Python-style half-open\n  (io/read-file path)                        — read file as numbered-lines string\n  (io/read-file path start end)\n  (io/grep pattern path)           — recursive grep with line numbers (ERE by default; supports |, +, ?, {n,m}, and (...) groups)\n  (io/grep pattern path {:ignore-case true :include \"*.clj\" :context 20 :max-count 50})\n  ;; :context N returns N lines around each match — one call gets both the hit and the surrounding code\n  (io/glob pattern)\n  (io/glob pattern path {:type \"f\" :max-depth 5})\n  (io/git \"status\")                         — run an allowlisted read-only git subcommand\n  (io/str-replace path old new)              — replace string in file (must appear exactly once)\n  (io/str-replace path old new {:all true})\n  (io/replace-lines path start end content)  — deletes lines in half-open range [start, end)\n  (io/replace-lines path start start content) — inserts content before line start\n  (io/replace-lines path [[s e c] ...])      — multi-edit (line numbers refer to original file)\n  (io/sh command)                            — execute shell command, returns {:exit :out :err}\n  (io/sh command {:timeout 10})\n  (io/sh-test command)                       — build a zero-arg shell-backed fix-loop test thunk\n  (io/exec [cmd arg1 ...])                   — execute command directly (no shell)\n  (io/watch-send path handle)                — watch directory, send events as message to handle\n\nFunctions identical to Clojure: slurp, spit, write-file, exists?, directory?, stat, delete, copy, move, mkdir, mkdirs, cwd, env, temp-file.\n`ls` returns structured entries with `:name` and `:size`; directory names end with `/`.\n\nUse (!describe io :fn-name) for detailed docs on any function.\nAll io/ calls are effect functions — quote them in the trailing expression.\nRecommended functions: read-lines, grep, glob, replace-lines.\n\nCommon mistakes:\n\n1. calling io/* outside the quoted trailing expression\n2. forgetting !call-now when you need the result: '(io/read-file \"x\") evaluates but the result is lost\n3. using io/sh for everything — use io/str-replace to patch files, io/read-file to read them, io/grep to search them\n4. grep-then-read in two turns when one grep with :context N would suffice — prefer `(io/grep pat path {:context 20})` for \"find + see context\"\n\nIn examples, ▌ marks cursor position in a completion.\n\nRecommended usage pattern: Patch a file with io/str-replace.\n\nUse io/str-replace when you know the exact text to change. It avoids shell escaping issues entirely.\n  ...▌'(!call-now _ (io/str-replace \"/testbed/module.py\"\n        \"        for t in diophantine(eq, param)}\"\n        \"        for t in diophantine(eq, param, permute=permute)}\"))\n\nRecommended usage pattern: Write a script to a temp file and run it in one turn.\n\nWhen you need to run a multi-line Python script, write it to a file first to avoid shell heredoc escaping errors.\n  ...(def verify-script \"import sys\\nfrom pathlib import Path\\n...\")\n  ▌'(!call-now _ (io/write-file \"/tmp/verify.py\" verify-script) result (io/sh \"python /tmp/verify.py\"))\n\nDo NOT embed multi-line Python in io/sh heredocs — nested quoting between Spell strings, shell heredocs, and Python strings is fragile and causes SyntaxError.\n\nRecommended usage pattern: Read and replace by line number.\n\n1. Read the file to see current contents.\n  ...▌'(!call-now code (io/read-lines \"main.py\"))\n\n2. Next turn: code is bound. Identify the line range, replace it.\n  ...(def code [\"def greet():\" \"    print('hello')\" ...])\n  ▌(think \"Line 2 needs updating.\")\n  '(io/replace-lines \"main.py\" 2 3 \"    print('goodbye')\")\n\nRecommended usage pattern: Explore multiple files and persist relevant snippets.\n\n1. Peek full file with one-turn lifetime.\n  ...▌'(!peek-now file-lines (io/read-lines \"main.py\"))\n\n2. Next turn: file-lines is available. Persist relevant snippets and peek another file.\n  ...(def file-lines [\"... many lines ...\"])\n  (rethink 2 \"!peek-now call and binding(s) disappear unless you persist what you need.\")\n  ▌(persist fn-defn (subvec file-lines 99 111))\n  '(!peek-now test-lines (io/read-lines \"test_main.py\"))\n\n3. Next turn: fn-defn stays in context while the prior !peek-now call and file-lines disappear. test-lines is now available.\n  ...\n  (persist fn-defn [\"def target_fn(...):\" \"    ...\"])\n  '(!peek-now test-lines (io/read-lines \"test_main.py\"))\n  (def test-lines [\"... many lines ...\"])\n  (rethink 2 \"!peek-now call and binding(s) disappear unless you persist what you need.\")\n  ▌...\n\nRecommended usage pattern: Grep through large files.\n\n1. Read the file.\n  ...▌'(!call-now code (io/read-file \"big-module.py\"))\n\n2. Next turn: file was too large and got truncated. Rethink to discard it, then grep for what you need.\n  ...(def code \"1: import os\\n2: import sys\\n...\\n... [truncated, 58302 chars total]\")\n  ▌(rethink \"File too large to scan inline. Grep for the target instead.\")\n  '(!call-now matches (io/grep \"def handle_request\" \"big-module.py\"))\n" (think "Clone the repo at the requested commit and inspect the README for the example hyperparameters needed to build the 1-epoch RTE UPET command.") (quote (!call-now setup (io/sh "rm -rf /tmp/UPET && git clone https://github.com/wjn1996/UPET /tmp/UPET && cd /tmp/UPET && git checkout 4701c3c62441077cc44a6553bf6ae909d99b8351" {:timeout 300}) readme-hits (io/grep "run.py|RTE|roberta-base|UPET|epoch|num_train_epochs|seed|few[- ]?shot|examples per label" "/tmp/UPET/README.md" {:context 8, :ignore-case true, :max-count 80}))) (def setup {:exit 0, :out "", :err "Cloning into '/tmp/UPET'...\nNote: switching to '4701c3c62441077cc44a6553bf6ae909d99b8351'.\n\nYou are in 'detached HEAD' state. You can look around, make experimental\nchanges and commit them, and you can discard any commits you make in this\nstate without impacting any branches by switching back to a branch.\n\nIf you want to create a new branch to retain commits you create, you may\ndo so (now or later) by using -c with the switch command. Example:\n\n  git switch -c <new-branch-name>\n\nOr undo this operation with:\n\n  git switch -\n\nTurn off this advice by setting config variable advice.detachedHead to false\n\nHEAD is now at 4701c3c Merge pull request #1 from wjn1996/wjn-pr"}) (def readme-hits {:exit 0, :out "/tmp/UPET/README.md:1:# UPET: Uncertainty-aware Parameter-Efficient Tuning for Semi-supervised Language Understanding\n/tmp/UPET/README.md-2-\n/tmp/UPET/README.md-3-\n/tmp/UPET/README.md-4-Head Tuning: Training the model with CLS head, whith or whitout prefix / adapter\n/tmp/UPET/README.md-5-Prompt Tuning: Training the model with prompt and verbalizer (MLM head), whith or whitout prefix / adapter\n/tmp/UPET/README.md-6-\n/tmp/UPET/README.md-7-augment definition：\n/tmp/UPET/README.md-8-e.g.,\n/tmp/UPET/README.md-9---prefix -> --head-prefix or --prompt-prefix\n--\n/tmp/UPET/README.md-32-### Data\n/tmp/UPET/README.md-33-For SuperGLUE and SQuAD datasets, we download them from the Huggingface Datasets APIs (embedded in our codes).\n/tmp/UPET/README.md-34-\n/tmp/UPET/README.md-35-For sequence tagging (NER, SRL) datasets, we prepare a non-official packup [here](https://zenodo.org/record/6318701/files/P-tuning-v2_data.tar.gz?download=1). \n/tmp/UPET/README.md-36-After downloading, unzip the packup to the project root.\n/tmp/UPET/README.md-37-Please use at your own risk.\n/tmp/UPET/README.md-38-\n/tmp/UPET/README.md-39-### Training\n/tmp/UPET/README.md:40:Run training scripts in [run_script](run_script) (e.g., RoBERTa for RTE):\n/tmp/UPET/README.md-41-\n/tmp/UPET/README.md-42-You can change the augments and run:\n/tmp/UPET/README.md-43-```shell\n/tmp/UPET/README.md:44:bash run_script/run_rte_roberta.sh\n/tmp/UPET/README.md-45-```\n/tmp/UPET/README.md-46-or\n/tmp/UPET/README.md-47-\n/tmp/UPET/README.md-48-```shell\n/tmp/UPET/README.md-49-export TASK_NAME=superglue\n/tmp/UPET/README.md:50:export DATASET_NAME=rte\n/tmp/UPET/README.md-51-export CUDA_VISIBLE_DEVICES=0\n/tmp/UPET/README.md-52-bs=32\n/tmp/UPET/README.md-53-lr=5e-3\n/tmp/UPET/README.md-54-dropout=0.1\n/tmp/UPET/README.md-55-psl=128\n/tmp/UPET/README.md:56:epoch=100\n/tmp/UPET/README.md:57:python3 run.py \\\n/tmp/UPET/README.md-58-  --model_name_or_path /wjn/pre-trained-lm/roberta-large \\\n/tmp/UPET/README.md-59-  --task_name $TASK_NAME \\\n/tmp/UPET/README.md-60-  --dataset_name $DATASET_NAME \\\n/tmp/UPET/README.md-61-  --do_train \\\n/tmp/UPET/README.md-62-  --do_eval \\\n/tmp/UPET/README.md-63-  --max_seq_length 128 \\\n/tmp/UPET/README.md-64-  --per_device_train_batch_size $bs \\\n/tmp/UPET/README.md-65-  --learning_rate $lr \\\n/tmp/UPET/README.md:66:  --num_train_epochs $epoch \\\n/tmp/UPET/README.md-67-  --output_dir checkpoints/$DATASET_NAME-roberta/ \\\n/tmp/UPET/README.md-68-  --overwrite_output_dir \\\n/tmp/UPET/README.md-69-  --hidden_dropout_prob $dropout \\\n/tmp/UPET/README.md:70:  --seed 11 \\\n/tmp/UPET/README.md-71-  --save_strategy no \\\n/tmp/UPET/README.md:72:  --evaluation_strategy epoch \\\n/tmp/UPET/README.md-73-  --prefix\n/tmp/UPET/README.md-74-```\n/tmp/UPET/README.md-75-This script is run for Full-data Full-supervised Pre-fix Tuning.\n/tmp/UPET/README.md-76-\n/tmp/UPET/README.md-77-We provide the following kinds of settings:\n/tmp/UPET/README.md:78:- Full-data v.s. Few-shot: The training data is full / few-shot\n/tmp/UPET/README.md-79-- Full-supervised v.s. Semi-supervised: We use full-supervised / self-training\n/tmp/UPET/README.md-80-- Full-Tuning v.s. Patameter-efficient Tuning: Only tuning the full parameters / Tuning the few parameters\n/tmp/UPET/README.md-81-- One-stage v.s. Two-stage: directly tuning / tuning the few paraemters and then tuning the full\n/tmp/UPET/README.md-82-- Head-Tuning v.s. Prompt-Tuning: Prefix/Adapter + CLS head / Prefix/Adapter + Prompt + Vaberlizer\n/tmp/UPET/README.md-83-\n/tmp/UPET/README.md-84-The specific augments for different scenarios:\n/tmp/UPET/README.md-85-\n/tmp/UPET/README.md-86-\n/tmp/UPET/README.md:87:#### Few-shot Head Tuning\n/tmp/UPET/README.md-88-\n/tmp/UPET/README.md-89-### Implemented Results\n/tmp/UPET/README.md-90-Currently we have released our reimplementation on following tasks and datasets. More implementation will be released soon.\n/tmp/UPET/README.md-91-\n/tmp/UPET/README.md-92-Released results on BERT-large\n/tmp/UPET/README.md-93-\n/tmp/UPET/README.md:94:|              | BoolQ | COPA | RTE  | WiC  | WSC  | CoNLL04 | OntoNotes 5.0 | CoNLL12 |\n/tmp/UPET/README.md-95-|--------------|-------|------|------|------|------|---------|---------------|---------|\n/tmp/UPET/README.md-96-| Result       | 74.3  | 77.0 | 80.1 | 75.1 | 68.3 | 84.5    | 86.4          | 85.3    |\n/tmp/UPET/README.md:97:| Total Epochs | 100   | 80   | 60   | 80   | 80   | 40      | 30            | 45      |\n/tmp/UPET/README.md:98:| Best Epoch   | 58    | 12   | 30   | 56   | 17   | 33      | 24            | 43      |\n/tmp/UPET/README.md-99-\n/tmp/UPET/README.md-100-Released results on RoBERTa-large\n/tmp/UPET/README.md-101-\n/tmp/UPET/README.md:102:|              | BoolQ | COPA | RTE  | WiC  | WSC  | CoNLL03 | CoNLL04 | OntoNotes 5.0 | CoNLL12 | CoNLL05 WSJ | CoNLL05 Brown | SQuAD 1.1 | SQuAD 2.0 |\n/tmp/UPET/README.md-103-|--------------|-------|------|------|------|------|---------|---------|---------------|---------|-------------|---------------|-----------|-----------|\n/tmp/UPET/README.md-104-| Results      | 84.0  | 92.0 | 86.6 | 73.7 | 64.4 | 91.8    | 88.4    | 90.1          | 84.7    | 89.4        | 83.9          | 88.1/94.2 | 81.3/84.7 |\n/tmp/UPET/README.md:105:| Total Epochs | 100   | 120  | 100  | 50   | 10   | 30      | 80      | 60            | 45      | 15          | -             | 30        | 10        |\n/tmp/UPET/README.md:106:| Best Epoch   | 86    | 78   | 65   | 31   | 3    | 28      | 45      | 59            | 37      | 13          | -             | 24        | 9         |\n/tmp/UPET/README.md-107-\n/tmp/UPET/README.md-108-For other hyper-parameters, please refer to the training scripts. \n/tmp/UPET/README.md:109:If you can not achieve the reported results at the best epoch, there is probably an environmental mismatch and hyper-parameter search is needed.\n/tmp/UPET/README.md-110-\n/tmp/UPET/README.md-111-## Citation\n/tmp/UPET/README.md-112-\n/tmp/UPET/README.md-113-If you find our work useful, please kindly cite our paper:\n/tmp/UPET/README.md-114-\n/tmp/UPET/README.md-115-\n/tmp/UPET/README.md-116-\n/tmp/UPET/README.md-117-\n/tmp/UPET/README.md-118-\n/tmp/UPET/README.md-119-\n/tmp/UPET/README.md-120----\n/tmp/UPET/README.md-121-\n/tmp/UPET/README.md-122-use_prompt\n/tmp/UPET/README.md:123:sst-2,mr,cr,mnli,snli,qnli,rte,mrpc,qqp,cola,trec\n/tmp/UPET/README.md-124-\n/tmp/UPET/README.md-125-\n/tmp/UPET/README.md-126-\n/tmp/UPET/README.md-127-superglue\n/tmp/UPET/README.md:128:BoolQ\tCB\tCOPA\tMultiRC\tReCoRD\tRTE\tWiC\tWSC\tAX-b\tAX-g\n/tmp/UPET/README.md-129-glue\n/tmp/UPET/README.md:130:CoLA\tSST-2\tMRPC\tSTS-B\tQQP\tMNLI-m\tMNLI-mm\tQNLI\tRTE\tWNLI\tAX\n/tmp/UPET/README.md-131-\n/tmp/UPET/README.md-132-", :err ""}) (think "Need the exact RTE RoBERTa training-script hyperparameters and flags that correspond to UPET/few-shot so I can adapt them to roberta-base, 1 epoch, 5 examples per label, seed 42, then run training and capture eval accuracy.") (think "Need exact few-shot and UPET/self-training flags before running. Inspect argument definitions and nearby README lines, plus search the repo for num_k/few-shot/semi-supervised settings.") (think "Need exact repository training-script flags for RoBERTa RTE and the available dependency/install files before attempting the 1-epoch UPET run. Peek the run_script directory, the main RTE script, and grep for few-shot/semi-supervised flags.") (think "Need the exact few-shot and semi-supervised UPET commands plus supported CLI flags before installing dependencies and launching the 1-epoch run.") (think "Need determine the exact runnable UPET command. Key uncertainty: whether the semi-supervised RTE script requires an existing checkpoint via --resume_from_checkpoint or can be adapted to train from scratch. Also need confirm the hyperparameters from scripts and whether extra setup/install is needed before launching.") (think "Py env lacks datasets, so installation will be needed. Before installing and running, inspect the repo's few-shot and semi-supervised RTE scripts plus CLI argument definitions to derive the exact roberta-base 1-epoch 5-shot-per-label UPET command.") (think "Need resolve the exact UPET invocation before installing and running. Two key questions remain: which task namespace to use for RTE in this repo (glue vs superglue), and whether semi-supervised UPET requires a warm-start checkpoint or can train from scratch. Inspect the trainer-selection code and repo-wide use_semi scripts/usages.") (think "Next step: inspect the exact RTE training scripts and dependency files so I can build a correct 1-epoch UPET command, then install dependencies and run it.") (think "Need the exact few-shot and semi-supervised UPET command plus the relevant CLI argument names before installing dependencies and launching training. Inspect the few-shot and semi scripts for RTE, then grep the codebase for the controlling flags and trainer selection.") (think "Need the exact CLI/dataclass arguments, trainer behavior for --use_semi, and dependency setup files to determine a runnable 1-epoch UPET command and how eval accuracy is recorded.") (quote (!peek args-lines (io/read-lines "/tmp/UPET/arguments.py") semi-grep (io/grep "use_semi|teacher_training_epoch|teacher_tuning_epoch|student_training_epoch|self_training_epoch|pseudo_sample_num_or_ratio|student_pre_seq_len|num_examples_per_label|use_pe|prompt_ptuning|prompt_prefix|head_prefix|resume_from_checkpoint|post_student_train" "/tmp/UPET" {:include "*.py", :context 6, :max-count 120}) trainer-grep (io/grep "use_semi|SelfTrainer|teacher|student|resume_from_checkpoint|best_metrics|log_best_metrics|evaluate_during_training|load_best_model_at_end" "/tmp/UPET/tasks" {:include "*.py", :context 6, :max-count 120}) install-files (io/grep "transformers|datasets|torch|requirements" "/tmp/UPET" {:include "requirements*.txt", :context 2, :max-count 50}) top-files (io/ls "/tmp/UPET"))) (def args-lines (first-line 1 [
+ "from enum import Enum" ;   1
+ "import argparse" ;   2
+ "import dataclasses" ;   3
+ "from dataclasses import dataclass, field" ;   4
+ "from typing import Optional" ;   5
+ "" ;   6
+ "from transformers import HfArgumentParser, TrainingArguments" ;   7
+ "" ;   8
+ "from tasks.utils import *" ;   9
+ "" ;  10
+ "" ;  11
+ "@dataclass" ;  12
+ "class DataTrainingArguments:" ;  13
+ "    \"\"\"" ;  14
+ "    Arguments pertaining to what data we are going to input our model for training and eval." ;  15
+ "" ;  16
+ "    Using `HfArgumentParser` we can turn this class" ;  17
+ "    into argparse arguments to be able to specify them on" ;  18
+ "    the command line.training_args" ;  19
+ "    \"\"\"" ;  20
+ "    task_name: str = field(" ;  21
+ "        metadata={" ;  22
+ "            \"help\": \"The name of the task to train on: \" + \", \".join(TASKS)," ;  23
+ "            \"choices\": TASKS" ;  24
+ "        }," ;  25
+ "    )" ;  26
+ "    dataset_name: str = field(" ;  27
+ "        metadata={" ;  28
+ "            \"help\": \"The name of the dataset to use: \" + \", \".join(DATASETS)," ;  29
+ "            \"choices\": DATASETS" ;  30
+ "        }" ;  31
+ "    )" ;  32
+ "    # add by wjn" ;  33
+ "    num_examples_per_label: Optional[int] = field(" ;  34
+ "        default=None," ;  35
+ "        metadata={" ;  36
+ "            \"help\": \"Randomly sampling k-shot examples for each label \"" ;  37
+ "        }," ;  38
+ "    )" ;  39
+ "    dataset_config_name: Optional[str] = field(" ;  40
+ "        default=None, metadata={\"help\": \"The configuration name of the dataset to use (via the datasets library).\"}" ;  41
+ "    )" ;  42
+ "    max_seq_length: int = field(" ;  43
+ "        default=128," ;  44
+ "        metadata={" ;  45
+ "            \"help\": \"The maximum total input sequence length after tokenization. Sequences longer \"" ;  46
+ "            \"than this will be truncated, sequences shorter will be padded.\"" ;  47
+ "        }," ;  48
+ "    )" ;  49
+ "    overwrite_cache: bool = field(" ;  50
+ "        default=False, metadata={\"help\": \"Overwrite the cached preprocessed datasets or not.\"}" ;  51
+ "    )" ;  52
+ "    pad_to_max_length: bool = field(" ;  53
+ "        default=True," ;  54
+ "        metadata={" ;  55
+ "            \"help\": \"Whether to pad all samples to `max_seq_length`. \"" ;  56
+ "            \"If False, will pad the samples dynamically when batching to the maximum length in the batch.\"" ;  57
+ "        }," ;  58
+ "    )" ;  59
+ "    max_train_samples: Optional[int] = field(" ;  60
+ "        default=None," ;  61
+ "        metadata={" ;  62
+ "            \"help\": \"For debugging purposes or quicker training, truncate the number of training examples to this \"" ;  63
+ "            \"value if set.\"" ;  64
+ "        }," ;  65
+ "    )" ;  66
+ "    max_eval_samples: Optional[int] = field(" ;  67
+ "        default=None," ;  68
+ "        metadata={" ;  69
+ "            \"help\": \"For debugging purposes or quicker training, truncate the number of evaluation examples to this \"" ;  70
+ "            \"value if set.\"" ;  71
+ "        }," ;  72
+ "    )" ;  73
+ "    max_predict_samples: Optional[int] = field(" ;  74
+ "        default=None," ;  75
+ "        metadata={" ;  76
+ "            \"help\": \"For debugging purposes or quicker training, truncate the number of prediction examples to this \"" ;  77
+ "            \"value if set.\"" ;  78
+ "        }," ;  79
+ "    )" ;  80
+ "    train_file: Optional[str] = field(" ;  81
+ "        default=None, metadata={\"help\": \"A csv or a json file containing the training data.\"}" ;  82
+ "    )" ;  83
+ "    validation_file: Optional[str] = field(" ;  84
+ "        default=None, metadata={\"help\": \"A csv or a json file containing the validation data.\"}" ;  85
+ "    )" ;  86
+ "    test_file: Optional[str] = field(" ;  87
+ "        default=None, " ;  88
+ "        metadata={\"help\": \"A csv or a json file containing the test data.\"}" ;  89
+ "    )" ;  90
+ "    template_id: Optional[int] = field(" ;  91
+ "        default=0," ;  92
+ "        metadata={" ;  93
+ "            \"help\": \"The specific prompt string to use\"" ;  94
+ "        }" ;  95
+ "    )" ;  96
+ "    " ;  97
+ "" ;  98
+ "@dataclass" ;  99
+ "class ModelArguments:" ; 100
+ "    \"\"\"" ; 101
+ "    Arguments pertaining to which model/config/tokenizer we are going to fine-tune from." ; 102
+ "    \"\"\"" ; 103
+ "    model_name_or_path: str = field(" ; 104
+ "        metadata={\"help\": \"Path to pretrained model or model identifier from huggingface.co/models\"}" ; 105
+ "    )" ; 106
+ "    config_name: Optional[str] = field(" ; 107
+ "        default=None, metadata={\"help\": \"Pretrained config name or path if not the same as model_name\"}" ; 108
+ "    )" ; 109
+ "    tokenizer_name: Optional[str] = field(" ; 110
+ "        default=None, metadata={\"help\": \"Pretrained tokenizer name or path if not the same as model_name\"}" ; 111
+ "    )" ; 112
+ "    cache_dir: Optional[str] = field(" ; 113
+ "        default=None," ; 114
+ "        metadata={\"help\": \"Where do you want to store the pretrained models downloaded from huggingface.co\"}," ; 115
+ "    )" ; 116
+ "    use_fast_tokenizer: bool = field(" ; 117
+ "        default=True," ; 118
+ "        metadata={\"help\": \"Whether to use one of the fast tokenizer (backed by the tokenizers library) or not.\"}," ; 119
+ "    )" ; 120
+ "    model_revision: str = field(" ; 121
+ "        default=\"main\"," ; 122
+ "        metadata={\"help\": \"The specific model version to use (can be a branch name, tag name or commit id).\"}," ; 123
+ "    )" ; 124
+ "    use_auth_token: bool = field(" ; 125
+ "        default=False," ; 126
+ "        metadata={" ; 127
+ "            \"help\": \"Will use the token generated when running `transformers-cli login` (necessary to use this script \"" ; 128
+ "            \"with private models).\"" ; 129
+ "        }," ; 130
+ "    )" ; 131
+ "    use_pe: bool = field(" ; 132
+ "        default=False," ; 133
+ "        metadata={" ; 134
+ "            \"help\": \"Whether to use parameter-efficient settings. If true, that means fix the parameters of the backbone, and only\"" ; 135
+ "            \"tune the new initialized modules (e.g., adapter, prefix, ptuning, etc.)\"" ; 136
+ "        }" ; 137
+ "    )" ; 138
+ "    head_prefix: bool = field(" ; 139
+ "        default=False," ; 140
+ "        metadata={" ; 141
+ "            \"help\": \"Will use Head-tuning Prefix (P-tuning v2) during training\"" ; 142
+ "        }" ; 143
+ "    )" ; 144
+ "    prompt_prefix: bool = field(" ; 145
+ "        default=False," ; 146
+ "        metadata={" ; 147
+ "            \"help\": \"Will use Prompt-tuning Prefix (P-tuning v2) during training\"" ; 148
+ "        }" ; 149
+ "    )" ; 150
+ "    head_only: bool = field(" ; 151
+ "        default=False," ; 152
+ "        metadata={" ; 153
+ "            \"help\": \"Will use Head Fine-tuning during training (w/o. any new modules)\"" ; 154
+ "        }" ; 155
+ "    )" ; 156
+ "    prompt_only: bool = field(" ; 157
+ "        default=False," ; 158
+ "        metadata={" ; 159
+ "            \"help\": \"Will use Prompt Fine-tuning during training (w/o. any new modules)\"" ; 160
+ "        }" ; 161
+ "    )" ; 162
+ "    head_ptuning: bool = field(" ; 163
+ "        default=False," ; 164
+ "        metadata={" ; 165
+ "            \"help\": \"Will use Head-tuning P-tuning during training (w. parameter-efficient)\"" ; 166
+ "        }" ; 167
+ "    )" ; 168
+ "    prompt_ptuning: bool = field(" ; 169
+ "        default=False," ; 170
+ "        metadata={" ; 171
+ "            \"help\": \"Will use Prompt-tuning P-tuning during training (w. parameter-efficient)\"" ; 172
+ "        }" ; 173
+ "    )" ; 174
+ "    head_adapter: bool = field(" ; 175
+ "        default=False," ; 176
+ "        metadata={" ; 177
+ "            \"help\": \"Will use Head-tuning Adapter tuning during training (w. parameter-efficient)\"" ; 178
+ "        }" ; 179
+ "    )" ; 180
+ "    prompt_adapter: bool = field(" ; 181
+ "        default=False," ; 182
+ "        metadata={" ; 183
+ "            \"help\": \"Will use Prompt-tuning Adapter tuning during training (w. parameter-efficient)\"" ; 184
+ "        }" ; 185
+ "    )" ; 186
+ "    adapter_choice: str = field(" ; 187
+ "        default=\"LiST\"," ; 188
+ "        metadata={\"help\": \"The choice of adapter, list, lora, houlsby.\"}," ; 189
+ "    )" ; 190
+ "    adapter_dim: int = field(" ; 191
+ "        default=128," ; 192
+ "        metadata={\"help\": \"The hidden size of adapter. default is 128.\"}," ; 193
+ "    )" ; 194
+ "    pre_seq_len: int = field(" ; 195
+ "        default=4," ; 196
+ "        metadata={" ; 197
+ "            \"help\": \"The length of prompt\"" ; 198
+ "        }" ; 199
+ "    )" ; 200
+ "    prefix_projection: bool = field(" ; 201
+ "        default=False," ; 202
+ "        metadata={" ; 203
+ "            \"help\": \"Apply a two-layer MLP head over the prefix embeddings\"" ; 204
+ "        }" ; 205
+ "    ) " ; 206
+ "    prefix_hidden_size: int = field(" ; 207
+ "        default=512," ; 208
+ "        metadata={" ; 209
+ "            \"help\": \"The hidden size of the MLP projection head in Prefix Encoder if prefix projection is used\"" ; 210
+ "        }" ; 211
+ "    )" ; 212
+ "    hidden_dropout_prob: float = field(" ; 213
+ "        default=0.1," ; 214
+ "        metadata={" ; 215
+ "            \"help\": \"The dropout probability used in the models\"" ; 216
+ "        }" ; 217
+ "    )" ; 218
+ "" ; 219
+ "" ; 220
+ "@dataclass" ; 221
+ "class SemiSupervisedArguments:" ; 222
+ "    use_semi: bool = field(" ; 223
+ "        default=False, metadata={\"help\": \"If true, the training process will be transformed into self-training framework.\"}" ; 224
+ "    )" ; 225
+ "    unlabeled_data_num: int = field(" ; 226
+ "        default=-1," ; 227
+ "        metadata={" ; 228
+ "            \"help\": \"The total number of unlabeled data. If set -1 means all the training data (expect of few-shot labeled data)\"" ; 229
+ "        }" ; 230
+ "    )" ; 231
+ "    unlabeled_data_batch_size: int = field(" ; 232
+ "        default=16," ; 233
+ "        metadata={" ; 234
+ "            \"help\": \"The number of unlabeled data in one batch.\"" ; 235
+ "        }" ; 236
+ "    )" ; 237
+ "    pseudo_sample_num_or_ratio: float = field(" ; 238
+ "        default=0.1," ; 239
+ "        metadata={" ; 240
+ "            \"help\": \"The number / ratio of pseudo-labeled data sampling. For example, if have 1000 unlabeled data, 0.1 / 100 means sampling 100 pseduo-labeled data.\"" ; 241
+ "        }" ; 242
+ "    )" ; 243
+ "    teacher_training_epoch: int = field(" ; 244
+ "        default=10," ; 245
+ "        metadata={" ; 246
+ "            \"help\": \"The epoch number of teacher training at the beginning of self-training.\"" ; 247
+ "        }" ; 248
+ "    )" ; 249
+ "    teacher_tuning_epoch: int = field(" ; 250
+ "        default=10," ; 251
+ "        metadata={" ; 252
+ "            \"help\": \"The epoch number of teacher tuning in each self-training iteration.\"" ; 253
+ "        }" ; 254
+ "    )" ; 255
+ "    student_training_epoch: int = field(" ; 256
+ "        default=16," ; 257
+ "        metadata={" ; 258
+ "            \"help\": \"The epoch number of student training in each self-training iteration.\"" ; 259
+ "        }" ; 260
+ "    )" ; 261
+ "    student_learning_rate: float = field(" ; 262
+ "        default=1e-5," ; 263
+ "        metadata={" ; 264
+ "            \"help\": \"The learning rate of student training in each self-training iteration.\"" ; 265
+ "        }" ; 266
+ "    )" ; 267
+ "    self_training_epoch: int = field(" ; 268
+ "        default=30," ; 269
+ "        metadata={" ; 270
+ "            \"help\": \"The number of teacher-student iteration .\"" ; 271
+ "        }" ; 272
+ "    )" ; 273
+ "    # self-training过程中，unlabeled data会先采样一个子集，因此student模型学习的样本数量只有不到1024个" ; 274
+ "    # post_student_train设置后，即允许在self-training后，选择最佳的teacher模型，并在全部的unlabeled data上打标和mc dropout" ; 275
+ "    # 此时student模型将会在更多的样本上训练（样本数量不超过20k）" ; 276
+ "    post_student_train: bool = field(" ; 277
+ "        default=False," ; 278
+ "        metadata={" ; 279
+ "            \"help\": \"Whether to train a student model on large pseudo-labeled data after self-training iteration\"" ; 280
+ "        }" ; 281
+ "    )" ; 282
+ "    student_pre_seq_len: int = field(" ; 283
+ "        default=4," ; 284
+ "        metadata={" ; 285
+ "            \"help\": \"The length of prompt\"" ; 286
+ "        }" ; 287
+ "    )" ; 288
+ "" ; 289
+ "" ; 290
+ "" ; 291
+ "" ; 292
+ "" ; 293
+ "@dataclass" ; 294
+ "class QuestionAnwseringArguments:" ; 295
+ "    n_best_size: int = field(" ; 296
+ "        default=20," ; 297
+ "        metadata={\"help\": \"The total number of n-best predictions to generate when looking for an answer.\"}," ; 298
+ "    )" ; 299
+ "    max_answer_length: int = field(" ; 300
+ "        default=30," ; 301
+ "        metadata={" ; 302
+ "            \"help\": \"The maximum length of an answer that can be generated. This is needed because the start \"" ; 303
+ "            \"and end predictions are not conditioned on one another.\"" ; 304
+ "        }," ; 305
+ "    )" ; 306
+ "    version_2_with_negative: bool = field(" ; 307
+ "        default=False, metadata={\"help\": \"If true, some of the examples do not have an answer.\"}" ; 308
+ "    )" ; 309
+ "    null_score_diff_threshold: float = field(" ; 310
+ "        default=0.0," ; 311
+ "        metadata={" ; 312
+ "            \"help\": \"The threshold used to select the null answer: if the best answer has a score that is less than \"" ; 313
+ "            \"the score of the null answer minus this threshold, the null answer is selected for this example. \"" ; 314
+ "            \"Only useful when `version_2_with_negative=True`.\"" ; 315
+ "        }," ; 316
+ "    )" ; 317
+ "" ; 318
+ "" ; 319
+ "" ; 320
+ "" ; 321
+ "def get_args():" ; 322
+ "    \"\"\"Parse all the args.\"\"\"" ; 323
+ "    parser = HfArgumentParser((ModelArguments, DataTrainingArguments, TrainingArguments, SemiSupervisedArguments, QuestionAnwseringArguments))" ; 324
+ "" ; 325
+ "    args = parser.parse_args_into_dataclasses()" ; 326
+ "" ; 327
+ "    return args" ; 328
+])) (def semi-grep {:exit 0, :out "/tmp/UPET/arguments.py-28-        metadata={\n/tmp/UPET/arguments.py-29-            \"help\": \"The name of the dataset to use: \" + \", \".join(DATASETS),\n/tmp/UPET/arguments.py-30-            \"choices\": DATASETS\n/tmp/UPET/arguments.py-31-        }\n/tmp/UPET/arguments.py-32-    )\n/tmp/UPET/arguments.py-33-    # add by wjn\n/tmp/UPET/arguments.py:34:    num_examples_per_label: Optional[int] = field(\n/tmp/UPET/arguments.py-35-        default=None,\n/tmp/UPET/arguments.py-36-        metadata={\n/tmp/UPET/arguments.py-37-            \"help\": \"Randomly sampling k-shot examples for each label \"\n/tmp/UPET/arguments.py-38-        },\n/tmp/UPET/arguments.py-39-    )\n/tmp/UPET/arguments.py-40-    dataset_config_name: Optional[str] = field(\n--\n/tmp/UPET/arguments.py-126-        default=False,\n/tmp/UPET/arguments.py-127-        metadata={\n/tmp/UPET/arguments.py-128-            \"help\": \"Will use the token generated when running `transformers-cli login` (necessary to use this script \"\n/tmp/UPET/arguments.py-129-            \"with private models).\"\n/tmp/UPET/arguments.py-130-        },\n/tmp/UPET/arguments.py-131-    )\n/tmp/UPET/arguments.py:132:    use_pe: bool = field(\n/tmp/UPET/arguments.py-133-        default=False,\n/tmp/UPET/arguments.py-134-        metadata={\n/tmp/UPET/arguments.py-135-            \"help\": \"Whether to use parameter-efficient settings. If true, that means fix the parameters of the backbone, and only\"\n/tmp/UPET/arguments.py-136-            \"tune the new initialized modules (e.g., adapter, prefix, ptuning, etc.)\"\n/tmp/UPET/arguments.py-137-        }\n/tmp/UPET/arguments.py-138-    )\n/tmp/UPET/arguments.py:139:    head_prefix: bool = field(\n/tmp/UPET/arguments.py-140-        default=False,\n/tmp/UPET/arguments.py-141-        metadata={\n/tmp/UPET/arguments.py-142-            \"help\": \"Will use Head-tuning Prefix (P-tuning v2) during training\"\n/tmp/UPET/arguments.py-143-        }\n/tmp/UPET/arguments.py-144-    )\n/tmp/UPET/arguments.py:145:    prompt_prefix: bool = field(\n/tmp/UPET/arguments.py-146-        default=False,\n/tmp/UPET/arguments.py-147-        metadata={\n/tmp/UPET/arguments.py-148-            \"help\": \"Will use Prompt-tuning Prefix (P-tuning v2) during training\"\n/tmp/UPET/arguments.py-149-        }\n/tmp/UPET/arguments.py-150-    )\n/tmp/UPET/arguments.py-151-    head_only: bool = field(\n--\n/tmp/UPET/arguments.py-163-    head_ptuning: bool = field(\n/tmp/UPET/arguments.py-164-        default=False,\n/tmp/UPET/arguments.py-165-        metadata={\n/tmp/UPET/arguments.py-166-            \"help\": \"Will use Head-tuning P-tuning during training (w. parameter-efficient)\"\n/tmp/UPET/arguments.py-167-        }\n/tmp/UPET/arguments.py-168-    )\n/tmp/UPET/arguments.py:169:    prompt_ptuning: bool = field(\n/tmp/UPET/arguments.py-170-        default=False,\n/tmp/UPET/arguments.py-171-        metadata={\n/tmp/UPET/arguments.py-172-            \"help\": \"Will use Prompt-tuning P-tuning during training (w. parameter-efficient)\"\n/tmp/UPET/arguments.py-173-        }\n/tmp/UPET/arguments.py-174-    )\n/tmp/UPET/arguments.py-175-    head_adapter: bool = field(\n--\n/tmp/UPET/arguments.py-217-        }\n/tmp/UPET/arguments.py-218-    )\n/tmp/UPET/arguments.py-219-\n/tmp/UPET/arguments.py-220-\n/tmp/UPET/arguments.py-221-@dataclass\n/tmp/UPET/arguments.py-222-class SemiSupervisedArguments:\n/tmp/UPET/arguments.py:223:    use_semi: bool = field(\n/tmp/UPET/arguments.py-224-        default=False, metadata={\"help\": \"If true, the training process will be transformed into self-training framework.\"}\n/tmp/UPET/arguments.py-225-    )\n/tmp/UPET/arguments.py-226-    unlabeled_data_num: int = field(\n/tmp/UPET/arguments.py-227-        default=-1,\n/tmp/UPET/arguments.py-228-        metadata={\n/tmp/UPET/arguments.py-229-            \"help\": \"The total number of unlabeled data. If set -1 means all the training data (expect of few-shot labeled data)\"\n--\n/tmp/UPET/arguments.py-232-    unlabeled_data_batch_size: int = field(\n/tmp/UPET/arguments.py-233-        default=16,\n/tmp/UPET/arguments.py-234-        metadata={\n/tmp/UPET/arguments.py-235-            \"help\": \"The number of unlabeled data in one batch.\"\n/tmp/UPET/arguments.py-236-        }\n/tmp/UPET/arguments.py-237-    )\n/tmp/UPET/arguments.py:238:    pseudo_sample_num_or_ratio: float = field(\n/tmp/UPET/arguments.py-239-        default=0.1,\n/tmp/UPET/arguments.py-240-        metadata={\n/tmp/UPET/arguments.py-241-            \"help\": \"The number / ratio of pseudo-labeled data sampling. For example, if have 1000 unlabeled data, 0.1 / 100 means sampling 100 pseduo-labeled data.\"\n/tmp/UPET/arguments.py-242-        }\n/tmp/UPET/arguments.py-243-    )\n/tmp/UPET/arguments.py:244:    teacher_training_epoch: int = field(\n/tmp/UPET/arguments.py-245-        default=10,\n/tmp/UPET/arguments.py-246-        metadata={\n/tmp/UPET/arguments.py-247-            \"help\": \"The epoch number of teacher training at the beginning of self-training.\"\n/tmp/UPET/arguments.py-248-        }\n/tmp/UPET/arguments.py-249-    )\n/tmp/UPET/arguments.py:250:    teacher_tuning_epoch: int = field(\n/tmp/UPET/arguments.py-251-        default=10,\n/tmp/UPET/arguments.py-252-        metadata={\n/tmp/UPET/arguments.py-253-            \"help\": \"The epoch number of teacher tuning in each self-training iteration.\"\n/tmp/UPET/arguments.py-254-        }\n/tmp/UPET/arguments.py-255-    )\n/tmp/UPET/arguments.py:256:    student_training_epoch: int = field(\n/tmp/UPET/arguments.py-257-        default=16,\n/tmp/UPET/arguments.py-258-        metadata={\n/tmp/UPET/arguments.py-259-            \"help\": \"The epoch number of student training in each self-training iteration.\"\n/tmp/UPET/arguments.py-260-        }\n/tmp/UPET/arguments.py-261-    )\n/tmp/UPET/arguments.py-262-    student_learning_rate: float = field(\n/tmp/UPET/arguments.py-263-        default=1e-5,\n/tmp/UPET/arguments.py-264-        metadata={\n/tmp/UPET/arguments.py-265-            \"help\": \"The learning rate of student training in each self-training iteration.\"\n/tmp/UPET/arguments.py-266-        }\n/tmp/UPET/arguments.py-267-    )\n/tmp/UPET/arguments.py:268:    self_training_epoch: int = field(\n/tmp/UPET/arguments.py-269-        default=30,\n/tmp/UPET/arguments.py-270-        metadata={\n/tmp/UPET/arguments.py-271-            \"help\": \"The number of teacher-student iteration .\"\n/tmp/UPET/arguments.py-272-        }\n/tmp/UPET/arguments.py-273-    )\n/tmp/UPET/arguments.py-274-    # self-training过程中，unlabeled data会先采样一个子集，因此student模型学习的样本数量只有不到1024个\n/tmp/UPET/arguments.py:275:    # post_student_train设置后，即允许在self-training后，选择最佳的teacher模型，并在全部的unlabeled data上打标和mc dropout\n/tmp/UPET/arguments.py-276-    # 此时student模型将会在更多的样本上训练（样本数量不超过20k）\n/tmp/UPET/arguments.py:277:    post_student_train: bool = field(\n/tmp/UPET/arguments.py-278-        default=False,\n/tmp/UPET/arguments.py-279-        metadata={\n/tmp/UPET/arguments.py-280-            \"help\": \"Whether to train a student model on large pseudo-labeled data after self-training iteration\"\n/tmp/UPET/arguments.py-281-        }\n/tmp/UPET/arguments.py-282-    )\n/tmp/UPET/arguments.py:283:    student_pre_seq_len: int = field(\n/tmp/UPET/arguments.py-284-        default=4,\n/tmp/UPET/arguments.py-285-        metadata={\n/tmp/UPET/arguments.py-286-            \"help\": \"The length of prompt\"\n/tmp/UPET/arguments.py-287-        }\n/tmp/UPET/arguments.py-288-    )\n/tmp/UPET/arguments.py-289-\n--\n/tmp/UPET/model/head_for_sequence_classification.py-28-    def __init__(self, config):\n/tmp/UPET/model/head_for_sequence_classification.py-29-        super().__init__(config)\n/tmp/UPET/model/head_for_sequence_classification.py-30-        self.num_labels = config.num_labels\n/tmp/UPET/model/head_for_sequence_classification.py-31-        self.config = config\n/tmp/UPET/model/head_for_sequence_classification.py-32-\n/tmp/UPET/model/head_for_sequence_classification.py-33-        self.bert = BertModel(config)\n/tmp/UPET/model/head_for_sequence_classification.py:34:        if self.config.use_pe:\n/tmp/UPET/model/head_for_sequence_classification.py-35-            self.bert = freezer.freeze_lm(self.bert)\n/tmp/UPET/model/head_for_sequence_classification.py-36-        \n/tmp/UPET/model/head_for_sequence_classification.py-37-        self.dropout = torch.nn.Dropout(config.hidden_dropout_prob)\n/tmp/UPET/model/head_for_sequence_classification.py-38-        self.classifier = torch.nn.Linear(config.hidden_size, config.num_labels)\n/tmp/UPET/model/head_for_sequence_classification.py-39-\n/tmp/UPET/model/head_for_sequence_classification.py-40-        self.init_weights()\n/tmp/UPET/model/head_for_sequence_classification.py-41-    \n/tmp/UPET/model/head_for_sequence_classification.py:42:    def freeze_backbone(self, use_pe: bool=True):\n/tmp/UPET/model/head_for_sequence_classification.py:43:        if use_pe:\n/tmp/UPET/model/head_for_sequence_classification.py-44-            self.bert = freezer.freeze_lm(self.bert)\n/tmp/UPET/model/head_for_sequence_classification.py-45-        else:\n/tmp/UPET/model/head_for_sequence_classification.py-46-            self.bert = freezer.unfreeze_lm(self.bert)\n/tmp/UPET/model/head_for_sequence_classification.py-47-\n/tmp/UPET/model/head_for_sequence_classification.py-48-    def forward(\n/tmp/UPET/model/head_for_sequence_classification.py-49-        self,\n--\n/tmp/UPET/model/head_for_sequence_classification.py-126-        self.dropout = torch.nn.Dropout(config.hidden_dropout_prob)\n/tmp/UPET/model/head_for_sequence_classification.py-127-        self.classifier = torch.nn.Linear(config.hidden_size, config.num_labels)\n/tmp/UPET/model/head_for_sequence_classification.py-128-\n/tmp/UPET/model/head_for_sequence_classification.py-129-        # for param in self.bert.parameters():\n/tmp/UPET/model/head_for_sequence_classification.py-130-        #     param.requires_grad = False\n/tmp/UPET/model/head_for_sequence_classification.py-131-        \n/tmp/UPET/model/head_for_sequence_classification.py:132:        if self.config.use_pe:\n/tmp/UPET/model/head_f\n... [truncated, 190377 chars total]", :err ""}) (def trainer-grep {:exit 0, :out "/tmp/UPET/tasks/glue/dataset.py-196-            self.predict_dataset = raw_datasets[\"test_matched\" if data_args.dataset_name == \"mnli\" else \"test\"]\n/tmp/UPET/tasks/glue/dataset.py-197-            if data_args.max_predict_samples is not None:\n/tmp/UPET/tasks/glue/dataset.py-198-                self.predict_dataset = self.predict_dataset.select(range(data_args.max_predict_samples))\n/tmp/UPET/tasks/glue/dataset.py-199-        \n/tmp/UPET/tasks/glue/dataset.py-200-         # add by wjn \n/tmp/UPET/tasks/glue/dataset.py-201-        self.unlabeled_dataset = None\n/tmp/UPET/tasks/glue/dataset.py:202:        if semi_training_args.use_semi is True:\n/tmp/UPET/tasks/glue/dataset.py-203-            assert data_args.num_examples_per_label is not None and data_args.num_examples_per_label != -1\n/tmp/UPET/tasks/glue/dataset.py-204-        \n/tmp/UPET/tasks/glue/dataset.py-205-        # 随机采样few-shot training / dev data（传入label_list，对每个label进行采样，最后得到索引列表）\n/tmp/UPET/tasks/glue/dataset.py-206-        if data_args.num_examples_per_label is not None and data_args.num_examples_per_label != -1:\n/tmp/UPET/tasks/glue/dataset.py-207-            train_examples_idx_list, un_selected_idx_list = random_sampling(\n/tmp/UPET/tasks/glue/dataset.py-208-                raw_datasets=raw_datasets, \n--\n/tmp/UPET/tasks/glue/dataset.py-213-            self.train_dataset = self.all_train_dataset.select(train_examples_idx_list)\n/tmp/UPET/tasks/glue/dataset.py-214-            print(\"Randomly sampling {}-shot training examples for each label. Total examples number is {}\".format(\n/tmp/UPET/tasks/glue/dataset.py-215-                data_args.num_examples_per_label, \n/tmp/UPET/tasks/glue/dataset.py-216-                len(self.train_dataset)\n/tmp/UPET/tasks/glue/dataset.py-217-                ))\n/tmp/UPET/tasks/glue/dataset.py-218-            \n/tmp/UPET/tasks/glue/dataset.py:219:            if semi_training_args.use_semi is True:\n/tmp/UPET/tasks/glue/dataset.py-220-                self.unlabeled_dataset = self.all_train_dataset.select(un_selected_idx_list)\n/tmp/UPET/tasks/glue/dataset.py-221-                print(\"The number of unlabeled data is {}\".format(len(self.unlabeled_dataset)))\n/tmp/UPET/tasks/glue/dataset.py-222-\n/tmp/UPET/tasks/glue/dataset.py-223-        self.metric = load_metric(\"./metrics/glue\", data_args.dataset_name)\n/tmp/UPET/tasks/glue/dataset.py-224-\n/tmp/UPET/tasks/glue/dataset.py-225-        if data_args.pad_to_max_length:\n--\n/tmp/UPET/tasks/glue/get_trainer.py-8-    AutoTokenizer,\n/tmp/UPET/tasks/glue/get_trainer.py-9-)\n/tmp/UPET/tasks/glue/get_trainer.py-10-\n/tmp/UPET/tasks/glue/get_trainer.py-11-from model.utils import get_model, TaskType\n/tmp/UPET/tasks/glue/get_trainer.py-12-from tasks.glue.dataset import GlueDataset\n/tmp/UPET/tasks/glue/get_trainer.py-13-from training.trainer_base import BaseTrainer\n/tmp/UPET/tasks/glue/get_trainer.py:14:from training.self_trainer import SelfTrainer\n/tmp/UPET/tasks/glue/get_trainer.py-15-\n/tmp/UPET/tasks/glue/get_trainer.py-16-logger = logging.getLogger(__name__)\n/tmp/UPET/tasks/glue/get_trainer.py-17-\n/tmp/UPET/tasks/glue/get_trainer.py-18-def get_trainer(args):\n/tmp/UPET/tasks/glue/get_trainer.py-19-    model_args, data_args, training_args, semi_training_args, _ = args\n/tmp/UPET/tasks/glue/get_trainer.py-20-\n--\n/tmp/UPET/tasks/glue/get_trainer.py-57-        )\n/tmp/UPET/tasks/glue/get_trainer.py-58-\n/tmp/UPET/tasks/glue/get_trainer.py-59-    model = get_model(data_args, model_args, TaskType.SEQUENCE_CLASSIFICATION, config)\n/tmp/UPET/tasks/glue/get_trainer.py-60-\n/tmp/UPET/tasks/glue/get_trainer.py-61-    # Initialize our Trainer\n/tmp/UPET/tasks/glue/get_trainer.py-62-\n/tmp/UPET/tasks/glue/get_trainer.py:63:    if semi_training_args.use_semi:\n/tmp/UPET/tasks/glue/get_trainer.py:64:        model_args.pre_seq_len = semi_training_args.student_pre_seq_len\n/tmp/UPET/tasks/glue/get_trainer.py:65:        student_model = get_model(data_args, model_args, TaskType.SEQUENCE_CLASSIFICATION, config)\n/tmp/UPET/tasks/glue/get_trainer.py:66:        trainer = SelfTrainer(\n/tmp/UPET/tasks/glue/get_trainer.py:67:            teacher_base_model=model,\n/tmp/UPET/tasks/glue/get_trainer.py:68:            student_base_model=student_model,\n/tmp/UPET/tasks/glue/get_trainer.py-69-            training_args=training_args,\n/tmp/UPET/tasks/glue/get_trainer.py-70-            semi_training_args=semi_training_args,\n/tmp/UPET/tasks/glue/get_trainer.py-71-            train_dataset=dataset.train_dataset if training_args.do_train else None,\n/tmp/UPET/tasks/glue/get_trainer.py-72-            unlabeled_dataset=dataset.unlabeled_dataset,\n/tmp/UPET/tasks/glue/get_trainer.py-73-            eval_dataset=dataset.eval_dataset if training_args.do_eval else None,\n/tmp/UPET/tasks/glue/get_trainer.py-74-            compute_metrics=dataset.compute_metrics,\n/tmp/UPET/tasks/glue/get_trainer.py-75-            tokenizer=tokenizer,\n/tmp/UPET/tasks/glue/get_trainer.py:76:            teacher_data_collator=dataset.data_collator,\n/tmp/UPET/tasks/glue/get_trainer.py:77:            student_data_collator=dataset.data_collator,\n/tmp/UPET/tasks/glue/get_trainer.py-78-            test_key=dataset.test_key,\n/tmp/UPET/tasks/glue/get_trainer.py-79-            task_type=\"cls\",\n/tmp/UPET/tasks/glue/get_trainer.py-80-            num_classes=len(dataset.label2id),\n/tmp/UPET/tasks/glue/get_trainer.py-81-        )\n/tmp/UPET/tasks/glue/get_trainer.py-82-\n/tmp/UPET/tasks/glue/get_trainer.py-83-        return trainer, None\n--\n/tmp/UPET/tasks/other_cls/dataset.py-198-                self.predict_dataset = self.predict_dataset.select(range(data_args.max_predict_samples))\n/tmp/UPET/tasks/other_cls/dataset.py-199-        \n/tmp/UPET/tasks/other_cls/dataset.py-200-        if data_args.dataset_name in [\"ag_news\", \"yelp_polarity\", \"trec\"]:\n/tmp/UPET/tasks/other_cls/dataset.py-201-            self.eval_dataset = self.predict_dataset\n/tmp/UPET/tasks/other_cls/dataset.py-202-         # add by wjn \n/tmp/UPET/tasks/other_cls/dataset.py-203-        self.unlabeled_dataset = None\n/tmp/UPET/tasks/other_cls/dataset.py:204:        if semi_training_args.use_semi is True:\n/tmp/UPET/tasks/other_cls/dataset.py-205-            assert data_args.num_examples_per_label is not None and data_args.num_examples_per_label != -1\n/tmp/UPET/tasks/other_cls/dataset.py-206-        \n/tmp/UPET/tasks/other_cls/dataset.py-207-        # 随机采样few-shot training / dev data（传入label_list，对每个label进行采样，最后得到索引列表）\n/tmp/UPET/tasks/other_cls/dataset.py-208-        if data_args.num_examples_per_label is not None and data_args.num_examples_per_label != -1:\n/tmp/UPET/tasks/other_cls/dataset.py-209-            train_examples_idx_list, un_selected_idx_list = random_sampling(\n/tmp/UPET/tasks/other_cls/dataset.py-210-                raw_datasets=raw_datasets, \n--\n/tmp/UPET/tasks/other_cls/dataset.py-216-            self.train_dataset = self.all_train_dataset.select(train_examples_idx_list)\n/tmp/UPET/tasks/other_cls/dataset.py-217-            print(\"Randomly sampling {}-shot training examples for each label. Total examples number is {}\".format(\n/tmp/UPET/tasks/other_cls/dataset.py-218-                data_args.num_examples_per_label, \n/tmp/UPET/tasks/other_cls/dataset.py-219-                len(self.train_dataset)\n/tmp/UPET/tasks/other_cls/dataset.py-220-                ))\n/tmp/UPET/tasks/other_cls/dataset.py-221-            \n/tmp/UPET/tasks/other_cls/dataset.py:222:            if semi_training_args.use_semi is True:\n/tmp/UPET/tasks/other_cls/dataset.py-223-                self.unlabeled_dataset = self.all_train_dataset.select(un_selected_idx_list)\n/tmp/UPET/tasks/other_cls/dataset.py-224-                print(\"The number of unlabeled data is {}\".format(len(self.unlabeled_dataset)))\n/tmp/UPET/tasks/other_cls/dataset.py-225-\n/tmp/UPET/tasks/other_cls/dataset.py-226-        self.metric = load_metric(\"./metrics/accuracy\", data_args.dataset_name)\n/tmp/UPET/tasks/other_cls/dataset.py-227-\n/tmp/UPET/tasks/other_cls/dataset.py-228-        if data_args.pad_to_max_length:\n--\n/tmp/UPET/tasks/other_cls/get_trainer.py-8-    AutoTokenizer,\n/tmp/UPET/tasks/other_cls/get_trainer.py-9-)\n/tmp/UPET/tasks/other_cls/get_trainer.py-10-\n/tmp/UPET/tasks/other_cls/get_trainer.py-11-from model.utils import get_model, TaskType\n/tmp/UPET/tasks/other_cls/get_trainer.py-12-from tasks.other_cls.dataset import OtherCLSDataset\n/tmp/UPET/tasks/other_cls/get_trainer.py-13-from training.trainer_base import BaseTrainer\n/tmp/UPET/tasks/other_cls/get_trainer.py:14:from training.self_trainer import SelfTrainer\n/tmp/UPET/tasks/other_cls/get_trainer.py-15-\n/tmp/UPET/tasks/other_cls/get_trainer.py-16-logger = logging.getLogger(__name__)\n/tmp/UPET/tasks/other_cls/get_trainer.py-17-\n/tmp/UPET/tasks/other_cls/get_trainer.py-18-def get_trainer(args):\n/tmp/UPET/tasks/other_cls/get_trainer.py-19-    model_args, data_args, training_args, semi_training_args, _ = args\n/tmp/UPET/tasks/other_cls/get_trainer.py-20-\n--\n/tmp/UPET/tasks/other_cls/get_trainer.py-57-        )\n/tmp/UPET/tasks/other_cls/get_trainer.py-58-\n/tmp/UPET/tasks/other_cls/get_trainer.py-59-    model = get_model(data_args, model_args, TaskType.SEQUENCE_CLASSIFICATION, config)\n/tmp/UPET/tasks/other_cls/get_trainer.py-60-\n/tmp/UPET/tasks/other_cls/get_trainer.py-61-    # Initialize our Trainer\n/tmp/UPET/tasks/other_cls/get_trainer.py-62-\n/tmp/UPET/tasks/other_cls/get_trainer.py:63:    if semi_training_args.use_semi:\n/tmp/UPET/tasks/other_cls/get_trainer.py:64:        model_args.pre_seq_len = semi_training_args.student_pre_seq_len\n/tmp/UPET/tasks/other_cls/get_trainer.py:65:        student_model = get_model(data_args, model_args, TaskType.SEQUENCE_CLASSIFICATION, config)\n/tmp/UPET/tasks/other_cls/get_trainer.py:66:        trainer = SelfTrainer(\n/tmp/UPET/tasks/other_cls/get_trainer.py:67:            teacher_base_model=model,\n/tmp/UPET/tasks/other_cls/get_trainer.py:68:            student_base_model=student_model,\n/tmp/UPET/tasks/other_cls/get\n... [truncated, 16935 chars total]", :err ""}) (def install-files {:exit 0, :out "/tmp/UPET/PT-Retrieval/requirements.txt-10-setuptools==61.2.0\n/tmp/UPET/PT-Retrieval/requirements.txt-11-spacy==3.3.1\n/tmp/UPET/PT-Retrieval/requirements.txt:12:torch==1.12.0\n/tmp/UPET/PT-Retrieval/requirements.txt-13-tqdm==4.64.0\n/tmp/UPET/PT-Retrieval/requirements.txt:14:transformers==4.20.1\n/tmp/UPET/PT-Retrieval/requirements.txt-15-ujson==5.4.0\n/tmp/UPET/PT-Retrieval/requirements.txt-16-wget==3.2\n--\n/tmp/UPET/requirements.txt:1:datasets==1.15.1\n/tmp/UPET/requirements.txt-2-numpy==1.19.2\n/tmp/UPET/requirements.txt-3-tqdm==4.62.3\n/tmp/UPET/requirements.txt:4:transformers==4.11.3\n/tmp/UPET/requirements.txt-5-seqeval==1.2.2", :err ""}) (def top-files [{:name ".git/", :size 4096} {:name "LICENSE", :size 11338} {:name "PT-Retrieval/", :size 4096} {:name "README.md", :size 4600} {:name "arguments.py", :size 11055} {:name "metrics/", :size 4096} {:name "model/", :size 4096} {:name "requirements.txt", :size 80} {:name "run.py", :size 5448} {:name "run_script/", :size 4096} {:name "run_script_fewshot/", :size 4096} {:name "run_script_semi/", :size 4096} {:name "search.py", :size 816} {:name "search_script/", :size 4096} {:name "tasks/", :size 4096} {:name "training/", :size 4096}]) (prune 6) (think "Need exact runnable command from provided scripts: task namespace, few-shot flags, and semi-supervised UPET settings. Inspect RTE scripts and main routing code before installing dependencies.")
+'(!peek fewshot-files (io/ls "/tmp/UPET/run_script_fewshot")
+         semi-files (io/ls "/tmp/UPET/run_script_semi")
+         runpy-lines (io/read-lines "/tmp/UPET/run.py")
+         rte-script-hits (io/grep "rte|RTE|roberta" "/tmp/UPET/run_script_fewshot" {:include "*.sh" :context 20 :max-count 80})
+         rte-semi-hits (io/grep "rte|RTE|roberta" "/tmp/UPET/run_script_semi" {:include "*.sh" :context 20 :max-count 120}))

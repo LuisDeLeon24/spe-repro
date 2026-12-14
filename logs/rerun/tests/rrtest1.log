@@ -1,0 +1,22 @@
+CMD: /workspace/spe-repro/repo/upstream/.venv/bin/tb run --agent-import-path spell_agent:SpellAgent --model openai-tc:gpt-5.4 --dataset terminal-bench-core==0.1.1 --output-path /workspace/spe-repro/repo/results/tb_runs --run-id rrtest1-spell --n-concurrent 1 --cleanup --global-agent-timeout-sec 3600 -t hello-world -k budget=5.0 -k sh_timeout=600 -k agent_timeout=3600 -k trace=true -k reasoning_effort=medium --global-test-timeout-sec 600
+Starting harness run
+Run ID: rrtest1-spell
+Docker buildx is not available. For better build cache cleanup, consider installing Docker buildx: https://docs.docker.com/buildx/working-with-buildx/
+  Running tasks (1/1, Accuracy: 100.00%) - Last: hello-world ✓ ━━━━━ 100% 0:01:…
+
+
+Results Summary:
++-------------------+---------+
+| Metric            | Value   |
++===================+=========+
+| Resolved Trials   | 1       |
++-------------------+---------+
+| Unresolved Trials | 0       |
++-------------------+---------+
+| Accuracy          | 100.00% |
++-------------------+---------+
+
+Results written to 
+/workspace/spe-repro/repo/results/tb_runs/rrtest1-spell/results.json
+tb exit=0 wall=85s
+wrote 1 records -> /workspace/spe-repro/repo/results/raw/rrtest1_spell.jsonl

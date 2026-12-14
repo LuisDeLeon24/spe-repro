@@ -1,0 +1,1 @@
+clojure.lang.ExceptionInfo: OpenAI API request failed {:status 599, :body "{\"error\": {\"message\": \"proxy upstream error: RemoteDisconnected\"}}"}

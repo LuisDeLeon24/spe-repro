@@ -21,7 +21,7 @@ python3 scripts/check_integrity.py
 # 1) stage publishable files (no clones, no dataset, no credentials)
 EXC=(--exclude upstream --exclude spell --exclude tbdata --exclude .git --exclude __pycache__ --exclude .env
      --exclude .codex-bench --exclude .codex --exclude .codex-clean-home --exclude auth.json --exclude '*.pem'
-     --exclude '*.key' --exclude id_rsa --exclude .netrc --exclude .git-credentials --exclude trace_dataset)
+     --exclude '*.key' --exclude id_rsa --exclude .netrc --exclude .git-credentials --exclude trace_dataset --exclude 'spell_rr_*')
 if [ "$PUBLISH_RESULTS" = 0 ]; then
   RES=(--include /results/ --include '/results/failed_runs/***' --exclude '/results/*' --exclude '/logs/*' --exclude /results.json)
 else

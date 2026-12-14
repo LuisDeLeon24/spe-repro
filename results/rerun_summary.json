@@ -1,0 +1,35 @@
+{
+  "status": "done",
+  "config": "tb 0.2.18, terminal-bench-core==0.1.1, Spell v0.1.0, GPT-5.4 medium, budget=5.0, agent timeout 3600 s, tokens from a host-side logging proxy (scripts/usage_proxy.py, one fsync'd JSON line per API call)",
+  "tasks": {
+    "gpt2-codegolf": {
+      "tokens": 55243,
+      "uncached_input_tokens": 13748,
+      "cached_input_tokens": 25984,
+      "output_tokens": 15511,
+      "reasoning_tokens": 14200,
+      "cost_usd": 0.2735,
+      "api_calls": 9,
+      "api_errors": 3,
+      "outcome": "unresolved",
+      "resolved": false,
+      "spell_self_reported_tokens": 55243,
+      "wall_s": 1207
+    },
+    "super-benchmark-upet": {
+      "tokens": 347850,
+      "uncached_input_tokens": 139977,
+      "cached_input_tokens": 184448,
+      "output_tokens": 23425,
+      "reasoning_tokens": 17915,
+      "cost_usd": 0.7474,
+      "api_calls": 21,
+      "api_errors": 0,
+      "outcome": "unresolved",
+      "resolved": false,
+      "spell_self_reported_tokens": 347850,
+      "wall_s": 722
+    }
+  },
+  "total_spend_usd": 1.021
+}
