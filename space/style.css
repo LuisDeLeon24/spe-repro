@@ -6,6 +6,9 @@ body, gradio-app, .gradio-container {
   max-width: none !important;
   padding: 0 !important;
 }
+.gradio-container .main {
+  padding: 0 !important;
+}
 
 #spe {
   --wine: #781E24;
@@ -25,7 +28,7 @@ body, gradio-app, .gradio-container {
 #spe, #spe * { box-sizing: border-box; }
 #spe :where(p, h1, h2, h3, ul, code, em, strong) { margin: 0; padding: 0; color: inherit; }
 #spe strong { font-weight: 650; }
-#spe :is(button, select, summary) {
+#spe button, #spe select, #spe summary {
   color: inherit;
   font: inherit;
   background: none;
@@ -33,11 +36,11 @@ body, gradio-app, .gradio-container {
   padding: 0;
   cursor: pointer;
 }
-#spe :is(button, select, summary, a):focus-visible {
-  outline: 2px solid var(--wine);
-  outline-offset: 3px;
+#spe button:focus-visible, #spe select:focus-visible, #spe summary:focus-visible, #spe a:focus-visible {
+  outline: 2px solid var(--wine) !important;
+  outline-offset: 3px !important;
 }
-#spe button:disabled { opacity: .55; cursor: default; }
+#spe button:disabled { opacity: .55 !important; cursor: default !important; }
 
 #spe header, #spe header a, #spe .controls, #spe .line, #spe .summary-heading {
   display: flex;
@@ -60,7 +63,7 @@ body, gradio-app, .gradio-container {
   text-decoration: none;
   color: var(--wine);
 }
-#spe header a:hover, #spe summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+#spe header a:hover, #spe summary:hover { text-decoration: underline !important; text-underline-offset: 4px !important; }
 #spe .intro { margin: 20px 0 23px; }
 #spe h1 { font: 400 clamp(40px, 4.65vw, 60px)/1.1 var(--serif); letter-spacing: -.043em; }
 #spe h1 em { font-style: italic; color: var(--wine); }
@@ -83,30 +86,30 @@ body, gradio-app, .gradio-container {
   padding: 3px;
   background: var(--paper);
 }
-#spe .mode button, #spe select { font-size: 14px; font-weight: 600; }
-#spe .mode button { border-radius: 4px; padding: 5px 14px; color: var(--muted); }
-#spe .mode button:hover { color: var(--wine); }
-#spe .mode button[aria-pressed=true] { background: var(--wine); color: white; }
+#spe .mode button, #spe select { font-size: 14px !important; font-weight: 600 !important; }
+#spe .mode button { border-radius: 4px !important; padding: 5px 14px !important; color: var(--muted) !important; }
+#spe .mode button:hover { color: var(--wine) !important; }
+#spe .mode button[aria-pressed=true] { background: var(--wine) !important; color: white !important; }
 #spe .picker { width: 42%; position: relative; }
 #spe select {
-  display: block;
-  appearance: none;
-  width: 100%;
-  height: 37px;
-  padding: 0 32px 0 12px;
-  text-overflow: ellipsis;
-  border-radius: 6px;
-  border: 1px solid #bbb2a7;
+  display: block !important;
+  appearance: none !important;
+  width: 100% !important;
+  height: 37px !important;
+  padding: 0 32px 0 12px !important;
+  text-overflow: ellipsis !important;
+  border-radius: 6px !important;
+  border: 1px solid #bbb2a7 !important;
 }
-#spe select:hover { border-color: var(--wine); }
+#spe select:hover { border-color: var(--wine) !important; }
 #spe .picker::after, #spe summary::after {
-  content: "";
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  border: solid var(--wine);
-  border-width: 0 1.6px 1.6px 0;
-  transform: rotate(45deg);
+  content: "" !important;
+  display: inline-block !important;
+  width: 7px !important;
+  height: 7px !important;
+  border: solid var(--wine) !important;
+  border-width: 0 1.6px 1.6px 0 !important;
+  transform: rotate(45deg) !important;
 }
 #spe .picker::after { position: absolute; right: 14px; top: 13px; pointer-events: none; }
 #spe .context { margin-top: 5px; font-size: 14px; color: var(--muted); }
@@ -146,16 +149,16 @@ body, gradio-app, .gradio-container {
   border-bottom: 1px solid var(--rule);
 }
 #spe .legend button {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 0 9px;
-  border-bottom: 2px solid transparent;
-  font-size: 14px;
-  font-weight: 500;
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  padding: 6px 0 9px !important;
+  border-bottom: 2px solid transparent !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
 }
-#spe .legend button:hover { color: var(--wine); border-color: #cf9695; }
-#spe .legend button[aria-pressed=true] { color: var(--wine); border-color: var(--wine); font-weight: 650; }
+#spe .legend button:hover { color: var(--wine) !important; border-color: #cf9695 !important; }
+#spe .legend button[aria-pressed=true] { color: var(--wine) !important; border-color: var(--wine) !important; font-weight: 650 !important; }
 #spe .legend i { width: 13px; height: 13px; border-radius: 2px; flex: none; }
 #spe .readout {
   display: flex;
@@ -176,10 +179,10 @@ body, gradio-app, .gradio-container {
 #spe .summary-heading { gap: 14px; padding-bottom: 10px; border-bottom: 1px solid black; }
 #spe .summary-heading span { font-size: 14px; color: var(--muted); }
 #spe details { margin-left: auto; position: relative; }
-#spe summary { display: flex; align-items: center; gap: 10px; color: var(--wine); font-size: 14px; font-weight: 600; }
-#spe summary::-webkit-details-marker { display: none; }
-#spe summary::after { margin: -3px 3px 0 0; }
-#spe details[open] summary::after { transform: rotate(225deg); margin-top: 4px; }
+#spe summary { display: flex !important; align-items: center !important; gap: 10px !important; color: var(--wine) !important; font-size: 14px !important; font-weight: 600 !important; }
+#spe summary::-webkit-details-marker { display: none !important; }
+#spe summary::after { margin: -3px 3px 0 0 !important; }
+#spe details[open] summary::after { transform: rotate(225deg) !important; margin-top: 4px !important; }
 #spe details ul {
   position: absolute;
   right: 0;
@@ -210,9 +213,9 @@ body, gradio-app, .gradio-container {
   #spe { padding-inline: 24px; }
   #spe .chart, #spe aside { padding: 20px; }
   #spe .picker { width: 37%; }
-  #spe .mode button { padding-inline: 9px; }
+  #spe .mode button { padding-inline: 9px !important; }
   #spe .ratios > div { padding-inline: 16px; }
-  #spe .legend button { font-size: 13px; }
+  #spe .legend button { font-size: 13px !important; }
 }
 @media (max-width: 980px) {
   #spe .comparison { grid-template-columns: 1fr; }
