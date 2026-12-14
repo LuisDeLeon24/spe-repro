@@ -1,166 +1,197 @@
-"""Gradio explainer for the SPE reproduction (arXiv 2605.06898, Table 6).
+"""Interactive Gradio explainer for the SPE reproduction."""
 
-One concept: why SPELL uses ~7x fewer tokens than Codex CLI with almost the same result.
-Every number is read from results.json (same folder, else ../results.json). No hardcoded results.
-"""
+import base64
 import json
-import os
+from html import escape
 from pathlib import Path
 
-import gradio as gr
-import pandas as pd
-
 HERE = Path(__file__).resolve().parent
-RESULTS = Path(os.environ.get("RESULTS_JSON", HERE / "results.json"))
-if not RESULTS.exists():
-    RESULTS = HERE.parent / "results.json"
-R = json.loads(RESULTS.read_text())
+TYPES = {
+    "cached_input_tokens": "Cached input",
+    "uncached_input_tokens": "Uncached input",
+    "visible_output_tokens": "Visible output",
+    "reasoning_output_tokens": "Reasoning output",
+}
 
 
-# Brand assets (Luis De Leon identity guide, draft Nov 2026): logo + palette. No brand text added.
-import base64
-LOGO = HERE / "assets" / "LDL-04-horizontal-burdeos.png"
-BURDEOS, MARFIL, NEGRO = "#781E24", "#F5F1E9", "#000000"
-CSS = """
-.gradio-container {background: %s !important;}
-.gradio-container h2, .gradio-container h3 {color: %s !important;}
-.gradio-container table th {border-bottom: 2px solid %s !important;}
-#brand-logo img {height: 34px; width: auto; display: block;}
-#brand-logo {display: flex; justify-content: flex-end; align-items: center;}
-""" % (MARFIL, BURDEOS, BURDEOS)
-
-def logo_html():
-    if not LOGO.exists():
-        return ""
-    b64 = base64.b64encode(LOGO.read_bytes()).decode()
-    return '<div id="brand-logo"><img alt="Luis De Le\u00f3n" src="data:image/png;base64,' + b64 + '"></div>'
-
-ALL = "All tasks (totals)"
-TYPES = [("uncached_input_tokens", "uncached input"), ("cached_input_tokens", "cached input"),
-         ("visible_output_tokens", "visible output"), ("reasoning_output_tokens", "reasoning output")]
+def read(name):
+    return (HERE / name).read_text(encoding="utf-8")
 
 
-def index():
-    d = {}
-    for t in R["tasks"]:
-        d.setdefault(t["task_id"], {})[(t["agent"], t["run"])] = t
-    return d
+def ratio(value):
+    return f"{value:.2f}×" if value is not None else "Unavailable"
 
 
-TASKS = index()
-TASK_IDS = sorted(TASKS)
+def outcome(row):
+    if row["infra_failure"]:
+        return "Infrastructure failure"
+    if row["timeout"]:
+        return "Timeout"
+    return "Solved" if row["resolved"] else "Unsolved"
 
 
-def fx(v):
-    return "n/a" if v is None else f"{v:.2f}x"
+def chart_options(results):
+    """Keep main-run outcomes even when a task's only token counts are from a re-run."""
+    agents = results["agents"]
+    totals = results["token_breakdown_main"]
+    codex, spell = agents["codex"], agents["spell_preregistered"]
+    indexed = {}
+    for row in results["tasks"]:
+        indexed.setdefault(row["task_id"], {})[row["agent"], row["run"]] = row
 
+    def series(counts, status):
+        return {"counts": [counts[key] for key in TYPES], "status": status}
 
-def spell_row(task):
-    """SPELL tokens for a task: re-run row if the main run lost them (timeout), else main row."""
-    m = TASKS[task].get(("SPELL", "main"))
-    rr = TASKS[task].get(("SPELL", "rerun"))
-    return (rr or m), (rr is not None)
+    def option(label, cx, sp, multiple, note):
+        view = {"series": [cx, sp], "ratio": ratio(multiple), "note": note}
+        return f'<option data-view="{escape(json.dumps(view))}">{escape(label)}</option>'
 
-
-def header_md():
-    rec = R.get("rerun", {}).get("recalculated")
-    rng = R["ratio_range"]
-    a = R["agents"]
-    rows = [f"| Paper (80 tasks) | {fx(R['reported'])} | n/a |",
-            f"| Preregistered (2 SPELL timeouts = 0 tokens, upper bound) | **{fx(R['measured'])}** | {R['verdict']} |"]
-    if rec:
-        rows.append(f"| Recalculated with re-run tokens of those 2 tasks | **{fx(rec['token_ratio'])}** | {rec['verdict']} |")
-    return (
-        f"## Why does SPELL use ~{R['reported']:.0f}x fewer tokens than Codex CLI with almost the same result?\n"
-        f"Claim, arXiv 2605.06898 Table 6: Codex/SPELL total tokens = **{fx(R['reported'])}**; resolved "
-        f"{R['reported_resolved']['spell']} vs {R['reported_resolved']['codex']}. "
-        f"Our reproduction: {R['subset']}.\n\n"
-        "| | Token ratio Codex/SPELL | Verdict |\n|---|---|---|\n" + "\n".join(rows) + "\n\n"
-        f"**Ratio range {fx(rng['low'])} to {fx(rng['high'])}**"
-        + (f"; recalculated {fx(rec['token_ratio'])}" if rec else "")
-        + f". Resolved: SPELL **{a['spell_preregistered']['resolved']}/{a['spell_preregistered']['n']}**, "
-        f"Codex CLI **{a['codex']['resolved']}/{a['codex']['n']}**."
+    yield option(
+        f"All {codex['n']} tasks",
+        series(totals["Codex CLI"], f"{codex['resolved']}/{codex['n']} solved"),
+        series(totals["SPELL"], f"{spell['resolved']}/{spell['n']} solved"),
+        results["measured"],
+        "Preregistered totals",
     )
+    for name, runs in sorted(indexed.items()):
+        cx = runs["Codex CLI", "main"]
+        main = runs["SPELL", "main"]
+        sp = runs.get(("SPELL", "rerun"), main) if main["timeout"] else main
+        multiple = cx["total_tokens"] / sp["total_tokens"] if sp["total_tokens"] else None
+        note = main["difficulty"].capitalize()
+        if sp is not main:
+            note = f"SPELL tokens from re-run ({outcome(sp).lower()})"
+        elif multiple is None:
+            note = "No usage recorded"
+        yield option(name, series(cx, outcome(cx)), series(sp, outcome(main)), multiple, note)
 
 
-def mechanism_md():
-    bd = R["token_breakdown_main"]
-    s, c = bd["SPELL"], bd["Codex CLI"]
-    share_s = s["cached_input_tokens"] / max(1, sum(s.values()))
-    share_c = c["cached_input_tokens"] / max(1, sum(c.values()))
-    return (
-        "### The mechanism (from the paper)\n"
-        "- The paper says the token reduction is \"due at least in part to SPELL's context-management features, which sharply reduce "
-        "repeated input context\" and that GPT-5.4 \"used !peek heavily\" (arXiv 2605.06898, main text).\n"
-        "- In a conventional agent loop the harness maintains the conversation history across turns (paper, Fig. 1a); in SPELL the model itself decides what stays in context. "
-        "The paper notes the dollar gap is smaller than the token gap because output and reasoning tokens cost more than cached input.\n"
-        f"- **Our data (main run):** cached input is {share_c:.0%} of Codex CLI tokens vs {share_s:.0%} of SPELL tokens. "
-        "SPELL's own traces use \x60!peek\x60 in 25 of the 26 tasks that produced a trace.\n"
-        "- Paper Table 12 (per task, 80 tasks): SPELL 20k uncached / 49k cached / 17k output; Codex CLI 48k / 586k / 5k."
+def page(results):
+    logo = base64.b64encode((HERE / "assets/LDL-04-horizontal-burdeos.png").read_bytes()).decode()
+    paper_id, table = results["claim_id"].split("/")
+    benchmark, model, effort = results["metric"].partition("(")[2].rstrip(")").split(", ")
+    paper = results["paper"]
+    solved = results["reported_resolved"]
+    bounds = results["ratio_range"]
+    totals = results["token_breakdown_main"]
+    cx, sp = totals["Codex CLI"], totals["SPELL"]
+    cached_gap = cx["cached_input_tokens"] - sp["cached_input_tokens"]
+    share = cached_gap / (sum(cx.values()) - sum(sp.values()))
+    timeouts = [
+        row for row in results["tasks"]
+        if row["agent"] == "SPELL" and row["run"] == "main" and row["timeout"]
+    ]
+    legend = "".join(
+        f'<button type="button" data-key="{key}" aria-pressed="false"><i></i>{label}</button>'
+        for key, label in TYPES.items()
     )
+    segments = "".join(f'<i data-key="{key}"></i>' for key in TYPES)
+    rows = "".join(
+        f"""<div class="agent">
+          <div class="line"><strong>{agent}</strong><span class="status"></span><b></b></div>
+          <div class="track" role="img">{segments}</div>
+        </div>"""
+        for agent in ("Codex CLI", "SPELL")
+    )
+    deviations = "".join(f"<li>{escape(item)}</li>" for item in results["deviations"])
+    return f"""
+    <article id="spe" lang="en">
+      <header>
+        <img alt="Luis De León" src="data:image/png;base64,{logo}">
+        <span class="kicker">SPE reproduction</span>
+        <a href="https://arxiv.org/abs/{escape(paper_id)}" target="_blank" rel="noopener">
+          arXiv {escape(paper_id)} · {escape(table.replace('-', ' ').title())}
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+        </a>
+      </header>
+
+      <section class="intro">
+        <h1>Why does SPELL use <em>~{results['reported']:.0f}× fewer tokens?</em></h1>
+        <p>In the paper, SPELL solved <strong>{escape(solved['spell'])}</strong> tasks and Codex CLI solved
+          <strong>{escape(solved['codex'])}</strong> on {escape(benchmark)}.
+          Both used {escape(model)} at {escape(effort)}.</p>
+      </section>
+
+      <div class="comparison">
+        <section class="chart" aria-label="Reproduction results">
+          <div class="controls">
+            <h2>Token breakdown</h2>
+            <div class="mode" role="group" aria-label="Bar scale">
+              <button type="button" aria-pressed="true">Totals</button>
+              <button type="button" aria-pressed="false">Shares</button>
+            </div>
+            <label class="picker">
+              <select aria-label="Reproduction task">{"".join(chart_options(results))}</select>
+            </label>
+          </div>
+          <div class="context" aria-live="polite"></div>
+          <div class="bars">{rows}</div>
+          <div class="legend" role="group" aria-label="Inspect a token type">{legend}</div>
+          <div class="readout" aria-live="polite"></div>
+        </section>
+
+        <aside>
+          <h2>Less repeated input</h2>
+          {read("assets/peek.svg")}
+          <p>With <code>!peek</code>, SPELL can read a file for one turn.
+            Later turns keep the call without repeating the file contents.
+            The paper reports that {escape(model)} used <code>!peek</code> often
+            and credits context management for part of the savings.</p>
+          <p class="finding">In our main run, the difference in cached input accounts for
+            <strong>{share:.0%} of the token gap.</strong></p>
+        </aside>
+      </div>
+
+      <section class="summary" aria-label="Overall token ratios">
+        <div class="summary-heading">
+          <h2>Token ratio</h2><span>Codex CLI ÷ SPELL</span>
+          <details>
+            <summary>Deviations from the paper</summary>
+            <ul>{deviations}</ul>
+          </details>
+        </div>
+        <div class="ratios">
+          <div>
+            <h3>Paper</h3>
+            <b>{ratio(results['reported'])}</b>
+            <p>{paper['codex']['tokens']/1e6:.2f}M vs {paper['spell']['tokens']/1e6:.2f}M tokens across
+              {paper['n']} tasks.</p>
+          </div>
+          <div>
+            <h3>Preregistered</h3>
+            <b>{ratio(results['measured'])}</b>
+            <p>Upper bound. The {len(timeouts)} SPELL timeouts count as {sum(t["total_tokens"] for t in timeouts)} tokens.</p>
+          </div>
+          <div>
+            <h3>Recalculated</h3>
+            <b>{ratio(results['rerun']['recalculated']['token_ratio'])}</b>
+            <p>A separate re-run supplies the missing counts. Original outcomes stay fixed.</p>
+          </div>
+          <div>
+            <h3>Reproduction range</h3>
+            <b>{ratio(bounds['low'])}–{ratio(bounds['high'])}</b>
+            <p>Worst case assumes SPELL used as many tokens as Codex CLI on the timed-out tasks.</p>
+          </div>
+        </div>
+      </section>
+    </article>
+    """
 
 
-def deviations_md():
-    return "\n".join(f"- {d}" for d in R["deviations"])
+def build_demo():
+    import gradio as gr
 
+    with gr.Blocks(title="SPE | Why SPELL uses fewer tokens", fill_width=True) as demo:
+        gr.HTML(
+            value=page(json.loads(read("results.json"))),
+            js_on_load=read("chart.js"),
+            apply_default_css=False,
+            padding=False,
+        )
+    return demo
 
-def view(choice):
-    rows, info = [], []
-    if choice == ALL:
-        bd = R["token_breakdown_main"]
-        for agent in ("SPELL", "Codex CLI"):
-            for key, lab in TYPES:
-                rows.append({"agent": agent, "token type": lab, "thousand tokens per task": bd[agent][key] / 1e3 / len(TASK_IDS)})
-        st = R["agents"]["spell_preregistered"]["tokens"]; ct = R["agents"]["codex"]["tokens"]
-        info = [f"**All {len(TASK_IDS)} tasks.** SPELL {st/1e6:.2f}M tokens (preregistered, 2 timeouts = 0) vs Codex CLI {ct/1e6:.2f}M, "
-                f"ratio **{fx(ct/st)}**."]
-        rec = R.get("rerun", {}).get("recalculated")
-        if rec:
-            info.append(f"With the re-run tokens: SPELL {rec['spell_tokens']/1e6:.2f}M, ratio **{fx(rec['token_ratio'])}**.")
-        title = "Token breakdown, all tasks (main run)"
-    else:
-        sp, from_rr = spell_row(choice)
-        cx = TASKS[choice][("Codex CLI", "main")]
-        for agent, t in (("SPELL", sp), ("Codex CLI", cx)):
-            for key, lab in TYPES:
-                rows.append({"agent": agent, "token type": lab, "thousand tokens per task": (t[key] or 0) / 1e3})
-        ratio = cx["total_tokens"] / sp["total_tokens"] if sp["total_tokens"] else None
-        main_sp = TASKS[choice][("SPELL", "main")]
-        info = [f"**{choice}** ({sp['difficulty']}). SPELL {sp['total_tokens']:,} tokens"
-                + (" (from the re-run; the main run recorded 0 because the agent hit the 3600 s timeout)" if from_rr else "")
-                + f", ${sp['cost_usd']:.2f}; Codex CLI {cx['total_tokens']:,} tokens, ${cx['cost_usd']:.2f}. "
-                + (f"Ratio **{fx(ratio)}**." if ratio else "Ratio n/a (SPELL tokens missing: " + ("infrastructure failure" if main_sp["infra_failure"] else "no usage recorded") + ").")]
-        res = lambda t: "resolved" if t["resolved"] else ("timeout" if t["timeout"] else ("infra failure" if t["infra_failure"] else "unresolved"))
-        info.append(f"Outcome (main run): SPELL {res(main_sp)}, Codex CLI {res(cx)}."
-                    + (f" Re-run: SPELL {res(sp)}." if from_rr else ""))
-        title = f"Token breakdown: {choice}"
-    return pd.DataFrame(rows), "\n\n".join(info), title
-
-
-with gr.Blocks(title="SPE repro: why SPELL uses fewer tokens") as demo:
-    with gr.Row():
-        with gr.Column(scale=5):
-            gr.Markdown(header_md())
-        with gr.Column(scale=1, min_width=180):
-            gr.HTML(logo_html())
-    with gr.Row():
-        with gr.Column(scale=3):
-            pick = gr.Dropdown([ALL] + TASK_IDS, value=ALL, label="Task")
-            df0, info0, title0 = view(ALL)
-            plot = gr.BarPlot(df0, x="agent", y="thousand tokens per task", color="token type",
-                              height=260, title=title0)
-            detail = gr.Markdown(info0)
-        with gr.Column(scale=2):
-            gr.Markdown(mechanism_md())
-            with gr.Accordion("Deviations from the paper setup", open=False):
-                gr.Markdown(deviations_md())
-            gr.Markdown("_Explainer text (why this concept, what was confusing, how this Space explains it): written by Luis; see the Space README._")
-
-    def on_pick(choice):
-        df, info, title = view(choice)
-        return gr.BarPlot(df, x="agent", y="thousand tokens per task", color="token type", height=260, title=title), info
-
-    pick.change(on_pick, pick, [plot, detail])
 
 if __name__ == "__main__":
-    demo.launch(css=CSS)
+    build_demo().launch(css=read("style.css"), footer_links=[])

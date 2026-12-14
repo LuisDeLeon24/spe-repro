@@ -1,0 +1,26 @@
+<svg viewBox="0 0 364 110" role="img" aria-label="With !peek, the call and result are visible this turn. Only the call remains in later turns." xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <g id="spe-page" stroke="currentColor" stroke-width="1.25" fill="white">
+      <rect x="5" y="4" width="126" height="72" rx="4" fill="#F5F1E9"/>
+      <rect width="126" height="72" rx="4"/>
+      <path d="M0 15H126"/>
+      <path d="M9 8h.1m6 0h.1m6 0h.1" stroke-width="3" stroke-linecap="round"/>
+      <path d="m11 24 4 4-4 4" fill="none" stroke-width="1.7"/>
+      <text x="22" y="33" font-family="Consolas, monospace" font-size="14" font-weight="bold" stroke="none" fill="currentColor">!peek</text>
+    </g>
+  </defs>
+  <g transform="translate(5 4)">
+    <use href="#spe-page"/>
+    <rect x="10" y="40" width="106" height="24" rx="2" fill="#781E24"/>
+    <path d="M16 46h25m4 0h34m4 0h23M16 52h56m4 0h18M16 58h17m4 0h25" stroke="white" stroke-width="1.6"/>
+  </g>
+  <path d="M150 42q32-22 63 0m-5-11 6 12-14 1" fill="none" stroke="#781E24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(227 4)">
+    <use href="#spe-page"/>
+    <rect x="10" y="40" width="106" height="24" rx="2" fill="none" stroke="#781E24" stroke-dasharray="4 3"/>
+  </g>
+  <g text-anchor="middle" fill="currentColor" font-size="13" font-weight="600">
+    <text x="70" y="102">This turn</text>
+    <text x="292" y="102">Later turns</text>
+  </g>
+</svg>
