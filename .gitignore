@@ -1,0 +1,6 @@
+.env
+*.key
+upstream
+spell
+tbdata/
+__pycache__/

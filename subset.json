@@ -1,0 +1,175 @@
+{
+  "dataset": "terminal-bench-core==0.1.1",
+  "seed": 20261214,
+  "n": 30,
+  "population": 80,
+  "excluded_shared_test_timeout": [
+    "build-initramfs-qemu",
+    "swe-bench-astropy-1",
+    "swe-bench-astropy-2",
+    "swe-bench-fsspec",
+    "swe-bench-langcodes"
+  ],
+  "allocation": {
+    "hard": 9,
+    "medium": 16,
+    "easy": 5
+  },
+  "strata_sizes": {
+    "hard": 22,
+    "medium": 41,
+    "easy": 12
+  },
+  "tasks": [
+    {
+      "task_id": "blind-maze-explorer-algorithm",
+      "difficulty": "medium",
+      "category": "software-engineering"
+    },
+    {
+      "task_id": "blind-maze-explorer-algorithm.hard",
+      "difficulty": "medium",
+      "category": "software-engineering"
+    },
+    {
+      "task_id": "crack-7z-hash",
+      "difficulty": "medium",
+      "category": "security"
+    },
+    {
+      "task_id": "crack-7z-hash.hard",
+      "difficulty": "medium",
+      "category": "security"
+    },
+    {
+      "task_id": "cron-broken-network",
+      "difficulty": "medium",
+      "category": "system-administration"
+    },
+    {
+      "task_id": "csv-to-parquet",
+      "difficulty": "easy",
+      "category": "data-science"
+    },
+    {
+      "task_id": "eval-mteb.hard",
+      "difficulty": "medium",
+      "category": "data-science"
+    },
+    {
+      "task_id": "extract-safely",
+      "difficulty": "easy",
+      "category": "security"
+    },
+    {
+      "task_id": "fibonacci-server",
+      "difficulty": "medium",
+      "category": "software-engineering"
+    },
+    {
+      "task_id": "git-multibranch",
+      "difficulty": "hard",
+      "category": "system-administration"
+    },
+    {
+      "task_id": "gpt2-codegolf",
+      "difficulty": "hard",
+      "category": "software-engineering"
+    },
+    {
+      "task_id": "hello-world",
+      "difficulty": "easy",
+      "category": "file-operations"
+    },
+    {
+      "task_id": "hf-model-inference",
+      "difficulty": "medium",
+      "category": "data-science"
+    },
+    {
+      "task_id": "intrusion-detection",
+      "difficulty": "hard",
+      "category": "system-administration"
+    },
+    {
+      "task_id": "nginx-request-logging",
+      "difficulty": "medium",
+      "category": "system-administration"
+    },
+    {
+      "task_id": "oom",
+      "difficulty": "hard",
+      "category": "data-science"
+    },
+    {
+      "task_id": "openssl-selfsigned-cert",
+      "difficulty": "medium",
+      "category": "security"
+    },
+    {
+      "task_id": "organization-json-generator",
+      "difficulty": "hard",
+      "category": "file-operations"
+    },
+    {
+      "task_id": "password-recovery",
+      "difficulty": "hard",
+      "category": "security"
+    },
+    {
+      "task_id": "path-tracing",
+      "difficulty": "hard",
+      "category": "software-engineering"
+    },
+    {
+      "task_id": "processing-pipeline",
+      "difficulty": "easy",
+      "category": "system-administration"
+    },
+    {
+      "task_id": "qemu-alpine-ssh",
+      "difficulty": "medium",
+      "category": "system-administration"
+    },
+    {
+      "task_id": "raman-fitting",
+      "difficulty": "medium",
+      "category": "scientific-computing"
+    },
+    {
+      "task_id": "reshard-c4-data",
+      "difficulty": "medium",
+      "category": "data-science"
+    },
+    {
+      "task_id": "sanitize-git-repo",
+      "difficulty": "medium",
+      "category": "security"
+    },
+    {
+      "task_id": "sanitize-git-repo.hard",
+      "difficulty": "medium",
+      "category": "security"
+    },
+    {
+      "task_id": "security-vulhub-minio",
+      "difficulty": "easy",
+      "category": "security"
+    },
+    {
+      "task_id": "sqlite-db-truncate",
+      "difficulty": "medium",
+      "category": "debugging"
+    },
+    {
+      "task_id": "super-benchmark-upet",
+      "difficulty": "hard",
+      "category": "model-training"
+    },
+    {
+      "task_id": "write-compressor",
+      "difficulty": "hard",
+      "category": "software-engineering"
+    }
+  ]
+}

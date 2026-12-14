@@ -1,5 +1,74 @@
-# spe-repro
+---
+title: SPE repro - SPELL vs Codex CLI (Terminal-Bench 1.1)
+emoji: 🧪
+colorFrom: indigo
+colorTo: gray
+sdk: gradio
+sdk_version: 6.33.0
+app_file: app.py
+pinned: false
+tags:
+  - neurips-2026
+  - reproducibility
+  - arxiv:2605.06898
+  - explainer
+---
 
-Reproduction of "Self-Programmed Execution for Language-Model Agents" (arXiv 2605.06898), Table 6: SPELL vs Codex CLI on Terminal-Bench 1.1 (GPT-5.4, medium effort).
+# Reproduction: Self-Programmed Execution for Language-Model Agents (arXiv 2605.06898), Table 6
 
-The harness, logs and verdict live in the PR branch spe-harness until reviewed.
+**Status: harness ready; experiment results pending.** The verdict below is filled in by `scripts/analyze.py` once the run finishes. Nothing in this repo reports a number that was not measured.
+
+## Claim
+
+Table 6 (Terminal-Bench 1.1, 80 tasks, GPT-5.4, medium reasoning effort):
+
+| System | Resolved | Cost | Total tokens |
+|---|---|---|---|
+| SPELL (default, `'(!extend)`) | 36/80 | $25.72 | 6.96M |
+| Codex CLI v0.120.0 | 39/80 | $46.96 | 51.14M |
+
+**Falsified if** SPELL does not use at least 3x fewer total tokens than Codex CLI, or solves significantly fewer tasks (exact two-sided paired sign test on decisive tasks, p < 0.05).
+
+## Verdict
+
+_Pending: see `results/summary.md` and `results.json` after the run._
+
+## What we run (and how it differs from the paper)
+
+Official code: [lukejoconnor/spell-benchmarking](https://github.com/lukejoconnor/spell-benchmarking) @ `1c2885d5` and [lukejoconnor/spell](https://github.com/lukejoconnor/spell) @ `v0.1.0` (`a3ce161`, the version named in the paper's App. B). `scripts/run_tb.py` calls the upstream `build_terminalbench_command` and `terminalbench_records_from_run`, so agents, token accounting and pricing are the official ones.
+
+Same as the paper (App. C.3.1): `terminal-bench-core==0.1.1`, 1 trial per task, Docker, GPT-5.4 at medium effort for both agents, 3600 s agent cap, 600 s verifier cap, $5/task cap for SPELL only, web search disabled, SPELL agent `io-tc.agent.edn` with trailing `'(!extend)`, Codex CLI pinned to v0.120.0.
+
+Deviations:
+
+1. **Reduced subset (main limitation).** We run **30 of 80 tasks** (`subset.txt`), chosen by `scripts/select_subset.py` with seed 20261214, stratified by task difficulty (easy 5, medium 16, hard 9). The 5 tasks that ended in `test_timeout` for **both** systems at every effort in the paper (Table 10: build-initramfs-qemu, swe-bench-astropy-1/2, swe-bench-fsspec, swe-bench-langcodes) are excluded because they are unscorable for both and only add cost. Reason: time budget of a single day (hackathon deadline).
+2. **Low statistical power.** With N = 30 the paired sign test can only detect large accuracy gaps; a "not significantly fewer" result is weak evidence of parity. The token-ratio criterion is much less affected by N.
+3. **Hardware / concurrency.** One 8 vCPU / 15 GB Linux VM with local Docker, SPELL and Codex running at the same time with 2 tasks in flight each (paper: e2-standard-8 VMs, 4 tasks in flight, one system at a time). This can change wall-clock-bound outcomes (timeouts) but not token accounting.
+4. **Model snapshot.** We call `gpt-5.4` through the OpenAI API today (Dec 2026); the paper ran earlier in 2026, so the served snapshot may differ.
+5. **terminal-bench** CLI 0.2.18 (paper does not pin a version).
+
+## How to run
+
+```bash
+./setup.sh                                   # docker, uv, upstream @1c2885d5, spell @v0.1.0, tb 0.2.18, dataset
+export OPENAI_API_KEY=...                    # never committed
+TASKS=smoke.txt RUN_ID=smoke ./run.sh        # 2-task smoke test, both agents
+./run.sh                                     # full 30-task subset -> results/summary.{json,md}, results.json
+python app.py                                # local viewer
+```
+
+Outputs: `results/raw/*.jsonl` (one record per task and agent, with token breakdown, cost, pass/fail), `results/tb_runs/` (full Terminal-Bench logs per task), `results/traces/` (SPELL traces), `logs/` (runner output), `results/summary.*`, `results/per_task.csv`, `results.json`.
+
+Total tokens = uncached input + cached input + cache-write input + visible output + reasoning output (paper App. C.6).
+
+## Build entry: Explainer
+
+`app.py` is a single-page Gradio explainer: why a ~7x token gap is only a <2x cost gap (cached input is billed at 1/10), with the paper's per-task token breakdown (Table 12) next to our measured per-task tokens, cost and pass/fail for both agents. Before results exist it shows an explicit placeholder.
+
+### Why I chose this concept
+
+_TODO (Luis): in your own words, why this concept, what was confusing about it, and how the Space explains it._
+
+## Environment
+
+`upstream/uv.lock` (pinned upstream env), terminal-bench 0.2.18, Docker 26.1.5, Codex CLI 0.120.0 (installed inside each task container), Spell v0.1.0 (Clojure, installed inside each task container), Space: `requirements.txt`.
