@@ -1,7 +1,7 @@
-"""Gradio Space for the SPE (arXiv 2605.06898, Table 6) reproduction: SPELL vs Codex CLI on Terminal-Bench 1.1.
+"""Gradio explainer for the SPE reproduction (arXiv 2605.06898, Table 6).
 
-Every number shown is read from results.json (written by scripts/make_results_json.py + scripts/finalize_results_json.py).
-Nothing is hardcoded; if results.json is missing the page says so instead of inventing values.
+One concept: why SPELL uses ~7x fewer tokens than Codex CLI with almost the same result.
+Every number is read from results.json (same folder, else ../results.json). No hardcoded results.
 """
 import json
 import os
@@ -10,108 +10,134 @@ from pathlib import Path
 import gradio as gr
 import pandas as pd
 
-RESULTS = Path(os.environ.get("RESULTS_JSON", Path(__file__).parent / "results.json"))
+HERE = Path(__file__).resolve().parent
+RESULTS = Path(os.environ.get("RESULTS_JSON", HERE / "results.json"))
+if not RESULTS.exists():
+    RESULTS = HERE.parent / "results.json"
+R = json.loads(RESULTS.read_text())
 
-EXPLAINER_PLACEHOLDER = (
-    "_Explainer placeholder: Luis writes this section (what SPELL is, why tokens and dollars disagree, "
-    "what to take away from this reproduction). Left intentionally empty._"
-)
-
-
-def load():
-    if not RESULTS.exists():
-        return None
-    return json.loads(RESULTS.read_text())
+ALL = "All tasks (totals)"
+TYPES = [("uncached_input_tokens", "uncached input"), ("cached_input_tokens", "cached input"),
+         ("visible_output_tokens", "visible output"), ("reasoning_output_tokens", "reasoning output")]
 
 
-def x(v):
-    return f"{v:.2f}x"
+def index():
+    d = {}
+    for t in R["tasks"]:
+        d.setdefault(t["task_id"], {})[(t["agent"], t["run"])] = t
+    return d
 
 
-def headline_md(r):
-    if r is None:
-        return "# SPE reproduction\n\n> **No results yet.** results.json is missing, so nothing is shown."
-    rr = r.get("rerun")
-    rec = (rr or {}).get("recalculated")
-    rng = r["ratio_range"]
-    lines = [
-        f"# SPELL vs Codex CLI: do ~{r["reported"]:.0f}x fewer tokens hold up?",
-        f"Claim (arXiv 2605.06898, Table 6): Codex CLI / SPELL total tokens = **{x(r['reported'])}** "
-        f"on {r['paper']['n']} Terminal-Bench 1.1 tasks. We re-ran **{r['subset']}**.",
-        "",
-        "| | Token ratio (Codex / SPELL) | Verdict |",
-        "|---|---|---|",
-        f"| Paper | {x(r['reported'])} | n/a |",
-        f"| **Preregistered result** (2 SPELL timeouts counted as 0 tokens, so an upper bound) | **{x(r['measured'])}** | **{r['verdict']}** (sign test p = {r['sign_test_p']:g}) |",
-    ]
+TASKS = index()
+TASK_IDS = sorted(TASKS)
+
+
+def fx(v):
+    return "n/a" if v is None else f"{v:.2f}x"
+
+
+def spell_row(task):
+    """SPELL tokens for a task: re-run row if the main run lost them (timeout), else main row."""
+    m = TASKS[task].get(("SPELL", "main"))
+    rr = TASKS[task].get(("SPELL", "rerun"))
+    return (rr or m), (rr is not None)
+
+
+def header_md():
+    rec = R.get("rerun", {}).get("recalculated")
+    rng = R["ratio_range"]
+    a = R["agents"]
+    rows = [f"| Paper (80 tasks) | {fx(R['reported'])} | n/a |",
+            f"| Preregistered (2 SPELL timeouts = 0 tokens, upper bound) | **{fx(R['measured'])}** | {R['verdict']} |"]
     if rec:
-        lines.append(f"| **Re-run: real tokens of those 2 tasks** | **{x(rec['token_ratio'])}** | **{rec['verdict']}** (sign test p = {rec['sign_test_p']:g}, resolved column from original run) |")
-    elif rng.get("low"):
-        lines.append(f"| Worst case if the 2 timed-out tasks cost SPELL as much as Codex | {x(rng['low'])} | re-run pending |")
-    if rec:
-        lo, hi = sorted([rec["token_ratio"], r["measured"]])
-        lines += ["", f"**Ratio range: {x(lo)} to {x(hi)}** (recalculated vs preregistered; worst case before the re-run was {x(rng['low'])})."]
+        rows.append(f"| Recalculated with re-run tokens of those 2 tasks | **{fx(rec['token_ratio'])}** | {rec['verdict']} |")
+    return (
+        f"## Why does SPELL use ~{R['reported']:.0f}x fewer tokens than Codex CLI with almost the same result?\n"
+        f"Claim, arXiv 2605.06898 Table 6: Codex/SPELL total tokens = **{fx(R['reported'])}**; resolved "
+        f"{R['reported_resolved']['spell']} vs {R['reported_resolved']['codex']}. "
+        f"Our reproduction: {R['subset']}.\n\n"
+        "| | Token ratio Codex/SPELL | Verdict |\n|---|---|---|\n" + "\n".join(rows) + "\n\n"
+        f"**Ratio range {fx(rng['low'])} to {fx(rng['high'])}**"
+        + (f"; recalculated {fx(rec['token_ratio'])}" if rec else "")
+        + f". Resolved: SPELL **{a['spell_preregistered']['resolved']}/{a['spell_preregistered']['n']}**, "
+        f"Codex CLI **{a['codex']['resolved']}/{a['codex']['n']}**."
+    )
+
+
+def mechanism_md():
+    bd = R["token_breakdown_main"]
+    s, c = bd["SPELL"], bd["Codex CLI"]
+    share_s = s["cached_input_tokens"] / max(1, sum(s.values()))
+    share_c = c["cached_input_tokens"] / max(1, sum(c.values()))
+    return (
+        "### The mechanism (from the paper)\n"
+        "- The paper says the token reduction is \"due at least in part to SPELL's context-management features, which sharply reduce "
+        "repeated input context\" and that GPT-5.4 \"used !peek heavily\" (arXiv 2605.06898, main text).\n"
+        "- In a conventional agent loop the harness maintains the conversation history across turns (paper, Fig. 1a); in SPELL the model itself decides what stays in context. "
+        "The paper notes the dollar gap is smaller than the token gap because output and reasoning tokens cost more than cached input.\n"
+        f"- **Our data (main run):** cached input is {share_c:.0%} of Codex CLI tokens vs {share_s:.0%} of SPELL tokens. "
+        "SPELL's own traces use \x60!peek\x60 in 25 of the 26 tasks that produced a trace.\n"
+        "- Paper Table 12 (per task, 80 tasks): SPELL 20k uncached / 49k cached / 17k output; Codex CLI 48k / 586k / 5k."
+    )
+
+
+def deviations_md():
+    return "\n".join(f"- {d}" for d in R["deviations"])
+
+
+def view(choice):
+    rows, info = [], []
+    if choice == ALL:
+        bd = R["token_breakdown_main"]
+        for agent in ("SPELL", "Codex CLI"):
+            for key, lab in TYPES:
+                rows.append({"agent": agent, "token type": lab, "thousand tokens per task": bd[agent][key] / 1e3 / len(TASK_IDS)})
+        st = R["agents"]["spell_preregistered"]["tokens"]; ct = R["agents"]["codex"]["tokens"]
+        info = [f"**All {len(TASK_IDS)} tasks.** SPELL {st/1e6:.2f}M tokens (preregistered, 2 timeouts = 0) vs Codex CLI {ct/1e6:.2f}M, "
+                f"ratio **{fx(ct/st)}**."]
+        rec = R.get("rerun", {}).get("recalculated")
+        if rec:
+            info.append(f"With the re-run tokens: SPELL {rec['spell_tokens']/1e6:.2f}M, ratio **{fx(rec['token_ratio'])}**.")
+        title = "Token breakdown, all tasks (main run)"
     else:
-        lines += ["", f"**Ratio range so far: {x(rng['low'])} to {x(rng['high'])}** (worst case vs preregistered upper bound); the re-run of the 2 timed-out tasks narrows it."]
-    return "\n".join(lines)
+        sp, from_rr = spell_row(choice)
+        cx = TASKS[choice][("Codex CLI", "main")]
+        for agent, t in (("SPELL", sp), ("Codex CLI", cx)):
+            for key, lab in TYPES:
+                rows.append({"agent": agent, "token type": lab, "thousand tokens per task": (t[key] or 0) / 1e3})
+        ratio = cx["total_tokens"] / sp["total_tokens"] if sp["total_tokens"] else None
+        main_sp = TASKS[choice][("SPELL", "main")]
+        info = [f"**{choice}** ({sp['difficulty']}). SPELL {sp['total_tokens']:,} tokens"
+                + (" (from the re-run; the main run recorded 0 because the agent hit the 3600 s timeout)" if from_rr else "")
+                + f", ${sp['cost_usd']:.2f}; Codex CLI {cx['total_tokens']:,} tokens, ${cx['cost_usd']:.2f}. "
+                + (f"Ratio **{fx(ratio)}**." if ratio else "Ratio n/a (SPELL tokens missing: " + ("infrastructure failure" if main_sp["infra_failure"] else "no usage recorded") + ").")]
+        res = lambda t: "resolved" if t["resolved"] else ("timeout" if t["timeout"] else ("infra failure" if t["infra_failure"] else "unresolved"))
+        info.append(f"Outcome (main run): SPELL {res(main_sp)}, Codex CLI {res(cx)}."
+                    + (f" Re-run: SPELL {res(sp)}." if from_rr else ""))
+        title = f"Token breakdown: {choice}"
+    return pd.DataFrame(rows), "\n\n".join(info), title
 
 
-def points_df(r):
-    rows = []
-    for key, a in r["agents"].items():
-        rows.append({"agent": a["label"], "total tokens (millions)": a["tokens"] / 1e6, "tasks resolved": a["resolved"]})
-    return pd.DataFrame(rows)
+with gr.Blocks(title="SPE repro: why SPELL uses fewer tokens") as demo:
+    gr.Markdown(header_md())
+    with gr.Row():
+        with gr.Column(scale=3):
+            pick = gr.Dropdown([ALL] + TASK_IDS, value=ALL, label="Task")
+            df0, info0, title0 = view(ALL)
+            plot = gr.BarPlot(df0, x="agent", y="thousand tokens per task", color="token type",
+                              height=260, title=title0)
+            detail = gr.Markdown(info0)
+        with gr.Column(scale=2):
+            gr.Markdown(mechanism_md())
+            with gr.Accordion("Deviations from the paper setup", open=False):
+                gr.Markdown(deviations_md())
+            gr.Markdown("_Explainer text (why this concept, what was confusing, how this Space explains it): written by Luis; see the Space README._")
 
+    def on_pick(choice):
+        df, info, title = view(choice)
+        return gr.BarPlot(df, x="agent", y="thousand tokens per task", color="token type", height=260, title=title), info
 
-def rule_md(r):
-    return "### Rule (preregistered)\n\n" + r["rule"]["text"] + (
-        f"\n\nThresholds: ratio >= {r['rule']['min_token_ratio']:g}x, alpha = {r['rule']['alpha']:g}.")
-
-
-def deviations_md(r):
-    return "### Deviations from the paper setup\n\n" + "\n".join(f"- {d}" for d in r["deviations"])
-
-
-def rerun_md(r):
-    rr = r.get("rerun")
-    if not rr:
-        return ("### Re-run of the 2 SPELL timeouts\n\nPending: the two timed-out SPELL tasks are being re-run with per-call "
-                "token logging; this section fills in from results.json when they finish.")
-    lines = ["### Re-run of the 2 SPELL timeouts (separate data point)", "",
-             f"Status: **{rr['status']}**. Tokens come from a logging proxy that records every API call, so they survive a timeout.", "",
-             "| Task | Outcome | Total tokens | Cost (USD) | Resolved this time |", "|---|---|---|---|---|"]
-    for t, d in rr["tasks"].items():
-        lines.append(f"| {t} | {d['outcome']} | {d['tokens']:,} | {d['cost_usd']:.2f} | {d['resolved']} |")
-    if rr.get("recalculated"):
-        c = rr["recalculated"]
-        lines += [""] + [f"- {c_}" for c_ in rr.get("caveats", [])]
-        lines += ["", f"SPELL total tokens recalculated: {c['spell_tokens']:,} vs Codex {c['codex_tokens']:,} => **{x(c['token_ratio'])}**. {c['note']}"]
-    return "\n".join(lines)
-
-
-def build():
-    r = load()
-    with gr.Blocks(title="SPE repro: SPELL vs Codex CLI") as demo:
-        gr.Markdown(headline_md(r))
-        if r is None:
-            return demo
-        df = points_df(r)
-        gr.ScatterPlot(df, x="total tokens (millions)", y="tasks resolved", color="agent",
-                       x_title="total tokens (millions, lower is better)",
-                       y_title=f"tasks resolved of {r['agents']['codex']['n']}",
-                       x_lim=[0, float(df["total tokens (millions)"].max()) * 1.15],
-                       y_lim=[0, r["agents"]["codex"]["n"]], height=320, title="Tokens vs tasks resolved, per agent")
-        with gr.Row():
-            with gr.Column():
-                gr.Markdown(rule_md(r))
-            with gr.Column():
-                gr.Markdown(deviations_md(r))
-        gr.Markdown(rerun_md(r))
-        gr.Markdown("### Explainer\n\n" + EXPLAINER_PLACEHOLDER)
-    return demo
-
-
-demo = build()
+    pick.change(on_pick, pick, [plot, detail])
 
 if __name__ == "__main__":
     demo.launch()

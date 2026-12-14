@@ -81,5 +81,27 @@ if rp.exists():
     out["agents"]["spell_recalculated"] = {"label": "SPELL (recalculated)", "resolved": s["spell"]["resolved"], "n": n,
                                           "tokens": tok, "cost_usd": rr["recalculated"]["spell_cost_usd"]}
     out["ratio_range"].update(recalculated=round(ratio, 2))
+
+# per-task rows for the Space (from the open-artifact table if present, else built on the fly)
+import subprocess as _sp
+_ds = root / "space" / "per_task_agent.csv"
+if not _ds.exists():
+    _sp.run([sys.executable, str(root / "scripts" / "make_per_task_dataset.py"), str(root / "space")], check=True)
+_tasks = []
+for r_ in csv.DictReader(_ds.open()):
+    def _i(v):
+        return int(float(v)) if v not in ("", None) else None
+    _tasks.append({"task_id": r_["task_id"], "agent": r_["agent"], "run": r_["run"], "difficulty": r_["difficulty"],
+                   "uncached_input_tokens": _i(r_["uncached_input_tokens"]), "cached_input_tokens": _i(r_["cached_input_tokens"]),
+                   "visible_output_tokens": _i(r_["visible_output_tokens"]), "reasoning_output_tokens": _i(r_["reasoning_output_tokens"]),
+                   "total_tokens": int(r_["total_tokens"]), "cost_usd": float(r_["cost_usd"]), "resolved": r_["resolved"] == "True",
+                   "timeout": r_["timeout"] == "True", "infra_failure": r_["infra_failure"] == "True",
+                   "tokens_from_rerun": r_["tokens_from_rerun"] == "True"})
+out["tasks"] = _tasks
+_bd = {}
+for a_ in ("SPELL", "Codex CLI"):
+    sel = [t for t in _tasks if t["agent"] == a_ and t["run"] == "main"]
+    _bd[a_] = {k: sum(t[k] or 0 for t in sel) for k in ("uncached_input_tokens", "cached_input_tokens", "visible_output_tokens", "reasoning_output_tokens")}
+out["token_breakdown_main"] = _bd
 (root / "results.json").write_text(json.dumps(out, indent=2))
 print("results.json updated; keys:", ", ".join(out))
