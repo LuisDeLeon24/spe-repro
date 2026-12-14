@@ -16,7 +16,7 @@ tags:
 
 # Reproduction: Self-Programmed Execution for Language-Model Agents (arXiv 2605.06898), Table 6
 
-**Status: harness ready; experiment results pending.** The verdict below is filled in by `scripts/analyze.py` once the run finishes. Nothing in this repo reports a number that was not measured.
+**Status: main run launched 2026-12-14 09:59 GT (30 tasks, both agents); results pending.** The verdict below is filled in by `scripts/analyze.py` once the run finishes. Nothing in this repo reports a number that was not measured.
 
 ## Claim
 
@@ -31,7 +31,7 @@ Table 6 (Terminal-Bench 1.1, 80 tasks, GPT-5.4, medium reasoning effort):
 
 ## Verdict
 
-_Pending: see `results/summary.md` and `results.json` after the run._
+**Verdict: PENDING** (the main run is in progress; this line is replaced with VERIFIED, FALSIFIED or INCONCLUSIVE from results.json after scripts/analyze.py runs. publish.sh refuses to publish if it disagrees with results.json.)
 
 ## What we run (and how it differs from the paper)
 
@@ -60,6 +60,20 @@ python app.py                                # local viewer
 Outputs: `results/raw/*.jsonl` (one record per task and agent, with token breakdown, cost, pass/fail), `results/tb_runs/` (full Terminal-Bench logs per task), `results/traces/` (SPELL traces), `logs/` (runner output), `results/summary.*`, `results/per_task.csv`, `results.json`.
 
 Total tokens = uncached input + cached input + cache-write input + visible output + reasoning output (paper App. C.6).
+
+## Failed runs
+
+Everything that did not count is kept, not deleted:
+
+- results/failed_runs/smoke-429/: the 2-task smoke (hello-world, fibonacci-server) run on 2026-12-14 ~09:42-09:51 GT with a first OpenAI key on the **free tier** (10,000 tokens/min for gpt-5.4). Both agents hit HTTP 429 mid-run and tasks were recorded as unknown_agent_error (SPELL hello-world passed its tests before the error). The result of this smoke is not part of the verdict. Cause: rate limit of the API key, not the method.
+- Any task in the main run that ends in error or timeout is kept in results/tb_runs and counted as unresolved, as in the paper.
+
+## Integrity
+
+- PREREGISTRATION.md + PREREG.sha256: claim, falsification rule, subset and analysis code were frozen (SHA-256) before any main-run result was read. The preregistration was written ~6 minutes after the run launched, and the frozen files predate the launch. Changes would be listed in AMENDMENTS.md.
+- publish.sh runs scripts/check_integrity.py (hashes unchanged; README verdict == results.json verdict) and scripts/scan.py (removes auth.json/.codex*/.env/keys; redacts API-key shapes, Bearer tokens, JWTs, org-/user- ids, e-mails, private IPs and home paths; fails on any leftover or long base64 blob) before anything leaves the machine. The redaction counts are published in REDACTION_REPORT.md.
+- scripts/export_traces.py builds a redacted agent-trace dataset folder (tag format:agent-traces) from the SPELL traces and Codex/SPELL agent logs. It does not upload unless run with --upload.
+- The session trace of the AI agent that wrote this harness is not included here; it has to be exported from that agent's own session file.
 
 ## Build entry: Explainer
 

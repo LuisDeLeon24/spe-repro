@@ -1,0 +1,61 @@
+{
+    "id": "ab999e74-7291-49e5-8c73-130f41241408",
+    "results": [
+        {
+            "id": "fbbfdc55-f5db-42ed-ad66-e98b46ce39ec",
+            "trial_name": "fibonacci-server.1-of-1.smoke-spell",
+            "task_id": "fibonacci-server",
+            "instruction": "Create and run a server on port 3000 that has a single GET endpoint: /fib.\n\nIt should expect a query param /fib?n={some number} and return the nth Fibonacci number as a JSON object with a key 'result'.\n\nIf the query param is not provided, it should return a 400 Bad Request error.\nIf the query param is not an integer, it should return a 400 Bad Request error.",
+            "is_resolved": false,
+            "failure_mode": "unknown_agent_error",
+            "parser_results": {
+                "test_server_running": "failed",
+                "test_fibonacci_endpoint_small_numbers": "failed",
+                "test_fibonacci_large_number": "failed",
+                "test_negative_number": "failed",
+                "test_missing_parameter": "failed",
+                "test_non_integer_parameter": "failed"
+            },
+            "recording_path": "smoke-spell/fibonacci-server/fibonacci-server.1-of-1.smoke-spell/sessions/agent.cast",
+            "total_input_tokens": 0,
+            "total_output_tokens": 0,
+            "trial_started_at": "2026-12-14T15:40:45.932042+00:00",
+            "trial_ended_at": "2026-12-14T15:42:08.805492+00:00",
+            "agent_started_at": "2026-12-14T15:40:52.611562+00:00",
+            "agent_ended_at": "2026-12-14T15:41:44.908011+00:00",
+            "test_started_at": "2026-12-14T15:41:48.379619+00:00",
+            "test_ended_at": "2026-12-14T15:41:57.282447+00:00"
+        },
+        {
+            "id": "5832473f-3689-47c7-a1bf-a7807eccdad8",
+            "trial_name": "hello-world.1-of-1.smoke-spell",
+            "task_id": "hello-world",
+            "instruction": "Create a file called hello.txt in the current directory. Write \"Hello, world!\" to it. Make sure it ends in a newline. Don't make any other files or folders.",
+            "is_resolved": true,
+            "failure_mode": "unknown_agent_error",
+            "parser_results": {
+                "test_hello_file_exists": "passed",
+                "test_hello_file_content": "passed"
+            },
+            "recording_path": "smoke-spell/hello-world/hello-world.1-of-1.smoke-spell/sessions/agent.cast",
+            "total_input_tokens": 10867,
+            "total_output_tokens": 2193,
+            "trial_started_at": "2026-12-14T15:40:45.937465+00:00",
+            "trial_ended_at": "2026-12-14T15:43:25.593778+00:00",
+            "agent_started_at": "2026-12-14T15:40:50.436893+00:00",
+            "agent_ended_at": "2026-12-14T15:43:06.945205+00:00",
+            "test_started_at": "2026-12-14T15:43:10.427440+00:00",
+            "test_ended_at": "2026-12-14T15:43:14.320073+00:00"
+        }
+    ],
+    "pass_at_k": {},
+    "n_resolved": 1,
+    "n_unresolved": 1,
+    "resolved_ids": [
+        "hello-world"
+    ],
+    "unresolved_ids": [
+        "fibonacci-server"
+    ],
+    "accuracy": 0.5
+}

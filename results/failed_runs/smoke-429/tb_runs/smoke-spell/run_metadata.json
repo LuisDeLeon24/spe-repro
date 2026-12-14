@@ -1,0 +1,31 @@
+{
+    "run_id": "smoke-spell",
+    "uuid": "ae692ef4-0178-4f21-a0ca-78284e380392",
+    "dataset_path": null,
+    "dataset_name": "terminal-bench-core",
+    "dataset_version": "0.1.1",
+    "output_path": "/workspace/spe-repro/repo/results/tb_runs",
+    "agent_name": "spell",
+    "no_rebuild": false,
+    "cleanup": true,
+    "log_level": 20,
+    "task_ids": [
+        "fibonacci-server",
+        "hello-world"
+    ],
+    "exclude_task_ids": null,
+    "n_tasks": null,
+    "n_concurrent_trials": 2,
+    "n_attempts": 1,
+    "dataset_size": 2,
+    "accuracy": 0.5,
+    "model_name": "openai-tc:gpt-5.4",
+    "start_time": "2026-12-14T15:40:45.927672+00:00",
+    "end_time": "2026-12-14T15:43:25.601664+00:00",
+    "commit_hash": "1c2885d5ac99f4a320e575b989686cc8bd31154a",
+    "username": "box",
+    "s3_bucket": null,
+    "agent_kwargs": null,
+    "pass_at_k": {},
+    "resumed_at": null
+}

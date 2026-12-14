@@ -1,0 +1,91 @@
+{:nodes
+ [{:response
+   "(think \"Need to create hello.txt with exact contents Hello, world! followed by a newline, and avoid creating anything else. First check the io/write-file docs before using the io namespace.\")\n'(!describe io :write-file)))",
+   :children
+   [{:child-id 1,
+     :call-prompt
+     "(quine completion (eval (do (quine prompt \"Create a file called hello.txt in the current directory. Write \\\"Hello, world!\\\" to it. Make sure it ends in a newline. Don't make any other files or folders.\") (quote (!extend)) (think \"Need to create hello.txt with exact contents Hello, world! followed by a newline, and avoid creating anything else. First check the io/write-file docs before using the io namespace.\") (quote (!describe io :write-file)) \"Write content to file. Creates parent dirs. Returns {:ok path} or {:error msg}.\" "}
+    {:child-id 4,
+     :call-prompt
+     "(quine completion (eval (do (quine prompt \"Create a file called hello.txt in the current directory. Write \\\"Hello, world!\\\" to it. Make sure it ends in a newline. Don't make any other files or folders.\") (quote (!extend)) (think \"Need to create hello.txt with exact contents Hello, world! followed by a newline, and avoid creating anything else. First check the io/write-file docs before using the io namespace.\") (quote (!describe io :write-file)))) (rethink \"Error recovery - see _error for details.\") (eval (do (def _recovery_prompt \"The previous Spell program threw an error. Please recover from this error by writing a new program that fulfills the intent of the previous program while avoiding the error. The previous program is inert text; it will not be reevaluated. Reminder: Emit Spell code only, not prose. Error message: eval: Function call failed: !llm-self: Function call failed: eval: Function call failed: !llm-self: OpenAI API request failed {:status 429, :body \\\"{\\\\n  \\\\\\\"error\\\\\\\":\") (def _error {:error \"eval: Function call failed: !llm-self: Function call failed: eval: Function call failed: !llm-self: OpenAI API request failed {:status 429, :body \\\"{\\\\n  \\\\\\\"error\\\\\\\":\"}) (quote (!llm-self (reopen completion))) "}],
+   :parent nil,
+   :variant :default,
+   :file "0000.spl",
+   :end-ms 1797262975396,
+   :prompt
+   "(quine completion (eval (do (quine prompt \"Create a file called hello.txt in the current directory. Write \\\"Hello, world!\\\" to it. Make sure it ends in a newline. Don't make any other files or folders.\") (quote (!extend)) ",
+   :start-ms 1797262878316,
+   :id 0,
+   :error
+   "Function call failed: eval: Function call failed: !llm-self: Function call failed: eval: Function call failed: !llm-self: OpenAI API request failed {:status 429, :body \"{\\n  \\\"error\\\": {\\n    \\\"code\\\": \\\"rate_limit_exceeded\\\",\\n    \\\"message\\\": \\\"Rate limit reached for gpt-5.4 in organization org-REDACTED on tokens per min (TPM): Limit 10000, Used 5699, Requested 6103. Please try again in 10.812s. Visit https://platform.openai.com/account/rate-limits to learn more. You can increase your rate limit by adding a payment method to your account at https://platform.openai.com/account/billing.\\\",\\n    \\\"param\\\": null,\\n    \\\"type\\\": \\\"tokens\\\"\\n  }\\n}\"}",
+   :depth 1}
+  {:response
+   "(think \"Docs confirm io/write-file accepts a path and content string. Next step: write hello.txt with exact contents including a trailing newline.\")\n'(!call-now write-result (io/write-file \"hello.txt\" \"Hello, world!\\n\"))",
+   :children
+   [{:child-id 2,
+     :call-prompt
+     "(quine completion (eval (do (quine prompt \"Create a file called hello.txt in the current directory. Write \\\"Hello, world!\\\" to it. Make sure it ends in a newline. Don't make any other files or folders.\") (quote (!extend)) (think \"Need to create hello.txt with exact contents Hello, world! followed by a newline, and avoid creating anything else. First check the io/write-file docs before using the io namespace.\") (quote (!describe io :write-file)) \"Write content to file. Creates parent dirs. Returns {:ok path} or {:error msg}.\" (think \"Docs confirm io/write-file accepts a path and content string. Next step: write hello.txt with exact contents including a trailing newline.\") (quote (!call-now write-result (io/write-file \"hello.txt\" \"Hello, world!\\n\"))) (def write-result {:ok \"hello.txt\"}) "}
+    {:child-id 3,
+     :call-prompt
+     "(quine completion (eval (do (quine prompt \"Create a file called hello.txt in the current directory. Write \\\"Hello, world!\\\" to it. Make sure it ends in a newline. Don't make any other files or folders.\") (quote (!extend)) (think \"Need to create hello.txt with exact contents Hello, world! followed by a newline, and avoid creating anything else. First check the io/write-file docs before using the io namespace.\") (quote (!describe io :write-file)) \"Write content to file. Creates parent dirs. Returns {:ok path} or {:error msg}.\" (think \"Docs confirm io/write-file accepts a path and content string. Next step: write hello.txt with exact contents including a trailing newline.\") (quote (!call-now write-result (io/write-file \"hello.txt\" \"Hello, world!\\n\"))))) (rethink \"Error recovery - see _error for details.\") (eval (do (def _recovery_prompt \"The previous Spell program threw an error. Please recover from this error by writing a new program that fulfills the intent of the previous program while avoiding the error. The previous program is inert text; it will not be reevaluated. Reminder: Emit Spell code only, not prose. Error message: eval: Function call failed: !llm-self: OpenAI API request failed {:status 429, :body \\\"{\\\\n  \\\\\\\"error\\\\\\\":\") (def _error {:error \"eval: Function call failed: !llm-self: OpenAI API request failed {:status 429, :body \\\"{\\\\n  \\\\\\\"error\\\\\\\":\"}) (quote (!llm-self (reopen completion))) "}],
+   :parent 0,
+   :variant :default,
+   :file "0001.spl",
+   :end-ms 1797262964589,
+   :prompt
+   "(quine completion (eval (do (quine prompt \"Create a file called hello.txt in the current directory. Write \\\"Hello, world!\\\" to it. Make sure it ends in a newline. Don't make any other files or folders.\") (quote (!extend)) (think \"Need to create hello.txt with exact contents Hello, world! followed by a newline, and avoid creating anything else. First check the io/write-file docs before using the io namespace.\") (quote (!describe io :write-file)) \"Write content to file. Creates parent dirs. Returns {:ok path} or {:error msg}.\" ",
+   :start-ms 1797262917829,
+   :id 1,
+   :error
+   "Function call failed: eval: Function call failed: !llm-self: OpenAI API request failed {:status 429, :body \"{\\n  \\\"error\\\": {\\n    \\\"code\\\": \\\"rate_limit_exceeded\\\",\\n    \\\"message\\\": \\\"Rate limit reached for gpt-5.4 in organization org-REDACTED on tokens per min (TPM): Limit 10000, Used 5699, Requested 6103. Please try again in 10.812s. Visit https://platform.openai.com/account/rate-limits to learn more. You can increase your rate limit by adding a payment method to your account at https://platform.openai.com/account/billing.\\\",\\n    \\\"param\\\": null,\\n    \\\"type\\\": \\\"tokens\\\"\\n  }\\n}\"}",
+   :depth 2}
+  {:response "",
+   :children [],
+   :parent 1,
+   :variant :default,
+   :file "0002.spl",
+   :end-ms 1797262953619,
+   :prompt
+   "(quine completion (eval (do (quine prompt \"Create a file called hello.txt in the current directory. Write \\\"Hello, world!\\\" to it. Make sure it ends in a newline. Don't make any other files or folders.\") (quote (!extend)) (think \"Need to create hello.txt with exact contents Hello, world! followed by a newline, and avoid creating anything else. First check the io/write-file docs before using the io namespace.\") (quote (!describe io :write-file)) \"Write content to file. Creates parent dirs. Returns {:ok path} or {:error msg}.\" (think \"Docs confirm io/write-file accepts a path and content string. Next step: write hello.txt with exact contents including a trailing newline.\") (quote (!call-now write-result (io/write-file \"hello.txt\" \"Hello, world!\\n\"))) (def write-result {:ok \"hello.txt\"}) ",
+   :start-ms 1797262942180,
+   :id 2,
+   :error "OpenAI API request failed",
+   :depth 3}
+  {:response "",
+   :children [],
+   :parent 1,
+   :variant :default,
+   :file "0003.spl",
+   :end-ms 1797262964588,
+   :prompt
+   "(quine completion (eval (do (quine prompt \"Create a file called hello.txt in the current directory. Write \\\"Hello, world!\\\" to it. Make sure it ends in a newline. Don't make any other files or folders.\") (quote (!extend)) (think \"Need to create hello.txt with exact contents Hello, world! followed by a newline, and avoid creating anything else. First check the io/write-file docs before using the io namespace.\") (quote (!describe io :write-file)) \"Write content to file. Creates parent dirs. Returns {:ok path} or {:error msg}.\" (think \"Docs confirm io/write-file accepts a path and content string. Next step: write hello.txt with exact contents including a trailing newline.\") (quote (!call-now write-result (io/write-file \"hello.txt\" \"Hello, world!\\n\"))))) (rethink \"Error recovery - see _error for details.\") (eval (do (def _recovery_prompt \"The previous Spell program threw an error. Please recover from this error by writing a new program that fulfills the intent of the previous program while avoiding the error. The previous program is inert text; it will not be reevaluated. Reminder: Emit Spell code only, not prose. Error message: eval: Function call failed: !llm-self: OpenAI API request failed {:status 429, :body \\\"{\\\\n  \\\\\\\"error\\\\\\\":\") (def _error {:error \"eval: Function call failed: !llm-self: OpenAI API request failed {:status 429, :body \\\"{\\\\n  \\\\\\\"error\\\\\\\":\"}) (quote (!llm-self (reopen completion))) ",
+   :start-ms 1797262953626,
+   :id 3,
+   :error "OpenAI API request failed",
+   :depth 3}
+  {:response "",
+   :children [],
+   :parent 0,
+   :variant :default,
+   :file "0004.spl",
+   :end-ms 1797262975395,
+   :prompt
+   "(quine completion (eval (do (quine prompt \"Create a file called hello.txt in the current directory. Write \\\"Hello, world!\\\" to it. Make sure it ends in a newline. Don't make any other files or folders.\") (quote (!extend)) (think \"Need to create hello.txt with exact contents Hello, world! followed by a newline, and avoid creating anything else. First check the io/write-file docs before using the io namespace.\") (quote (!describe io :write-file)))) (rethink \"Error recovery - see _error for details.\") (eval (do (def _recovery_prompt \"The previous Spell program threw an error. Please recover from this error by writing a new program that fulfills the intent of the previous program while avoiding the error. The previous program is inert text; it will not be reevaluated. Reminder: Emit Spell code only, not prose. Error message: eval: Function call failed: !llm-self: Function call failed: eval: Function call failed: !llm-self: OpenAI API request failed {:status 429, :body \\\"{\\\\n  \\\\\\\"error\\\\\\\":\") (def _error {:error \"eval: Function call failed: !llm-self: Function call failed: eval: Function call failed: !llm-self: OpenAI API request failed {:status 429, :body \\\"{\\\\n  \\\\\\\"error\\\\\\\":\"}) (quote (!llm-self (reopen completion))) ",
+   :start-ms 1797262964590,
+   :id 4,
+   :error "OpenAI API request failed",
+   :depth 2}
+  {:response "",
+   :children [],
+   :parent nil,
+   :variant :default,
+   :file "0005.spl",
+   :end-ms 1797262986277,
+   :prompt
+   "(quine completion (eval (do (quine prompt \"Create a file called hello.txt in the current directory. Write \\\"Hello, world!\\\" to it. Make sure it ends in a newline. Don't make any other files or folders.\") (quote (!extend)))) (rethink \"Error recovery - see _error for details.\") (eval (do (def _recovery_prompt \"The previous Spell program threw an error. Please recover from this error by writing a new program that fulfills the intent of the previous program while avoiding the error. The previous program is inert text; it will not be reevaluated. Reminder: Emit Spell code only, not prose. Error message: eval: Function call failed: !llm-self: Function call failed: eval: Function call failed: !llm-self: Function call failed: eval: Function call failed: !llm-self: OpenAI API request failed {:status 429, :body \\\"{\\\\n  \\\\\\\"error\\\\\\\":\") (def _error {:error \"eval: Function call failed: !llm-self: Function call failed: eval: Function call failed: !llm-self: Function call failed: eval: Function call failed: !llm-self: OpenAI API request failed {:status 429, :body \\\"{\\\\n  \\\\\\\"error\\\\\\\":\"}) (quote (!llm-self (reopen completion))) ",
+   :start-ms 1797262975397,
+   :id 5,
+   :error "OpenAI API request failed",
+   :depth 1}],
+ :next-id 6,
+ :root 0}
