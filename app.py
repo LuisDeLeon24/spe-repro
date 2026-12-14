@@ -16,6 +16,25 @@ if not RESULTS.exists():
     RESULTS = HERE.parent / "results.json"
 R = json.loads(RESULTS.read_text())
 
+
+# Brand assets (Luis De Leon identity guide, draft Nov 2026): logo + palette. No brand text added.
+import base64
+LOGO = HERE / "assets" / "LDL-04-horizontal-burdeos.png"
+BURDEOS, MARFIL, NEGRO = "#781E24", "#F5F1E9", "#000000"
+CSS = """
+.gradio-container {background: %s !important;}
+.gradio-container h2, .gradio-container h3 {color: %s !important;}
+.gradio-container table th {border-bottom: 2px solid %s !important;}
+#brand-logo img {height: 34px; width: auto; display: block;}
+#brand-logo {display: flex; justify-content: flex-end; align-items: center;}
+""" % (MARFIL, BURDEOS, BURDEOS)
+
+def logo_html():
+    if not LOGO.exists():
+        return ""
+    b64 = base64.b64encode(LOGO.read_bytes()).decode()
+    return '<div id="brand-logo"><img alt="Luis De Le\u00f3n" src="data:image/png;base64,' + b64 + '"></div>'
+
 ALL = "All tasks (totals)"
 TYPES = [("uncached_input_tokens", "uncached input"), ("cached_input_tokens", "cached input"),
          ("visible_output_tokens", "visible output"), ("reasoning_output_tokens", "reasoning output")]
@@ -119,7 +138,11 @@ def view(choice):
 
 
 with gr.Blocks(title="SPE repro: why SPELL uses fewer tokens") as demo:
-    gr.Markdown(header_md())
+    with gr.Row():
+        with gr.Column(scale=5):
+            gr.Markdown(header_md())
+        with gr.Column(scale=1, min_width=180):
+            gr.HTML(logo_html())
     with gr.Row():
         with gr.Column(scale=3):
             pick = gr.Dropdown([ALL] + TASK_IDS, value=ALL, label="Task")
@@ -140,4 +163,4 @@ with gr.Blocks(title="SPE repro: why SPELL uses fewer tokens") as demo:
     pick.change(on_pick, pick, [plot, detail])
 
 if __name__ == "__main__":
-    demo.launch()
+    demo.launch(css=CSS)
